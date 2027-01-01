@@ -25,7 +25,7 @@ class Forecast(Retail):
     month: Literal["2011-11-01"]
 
 
-async def score(request: Request, task: str, schema: type[Customer]):
+async def read_operator_json(request: Request, schema: type[BaseModel], limit=MAX_BODY):
     if request.state.actor != "operator":
         raise HTTPException(403)
     if request.query_params:
@@ -35,13 +35,17 @@ async def score(request: Request, task: str, schema: type[Customer]):
         raise HTTPException(415)
     body = bytearray()
     async for chunk in request.stream():
-        if len(body) + len(chunk) > MAX_BODY:
+        if len(body) + len(chunk) > limit:
             raise HTTPException(413)
         body.extend(chunk)
     try:
-        record = schema.model_validate_json(body)
+        return schema.model_validate_json(body)
     except ValidationError:
         raise HTTPException(422) from None
+
+
+async def score(request: Request, task: str, schema: type[Customer]):
+    record = await read_operator_json(request, schema)
     try:
         result = await run_in_threadpool(request.app.state.registry.predict, task, record.customer_id)
     except KeyError:

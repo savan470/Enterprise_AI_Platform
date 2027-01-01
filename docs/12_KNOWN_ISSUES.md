@@ -46,3 +46,15 @@ the service emits sanitized fallback warnings. These do not create database rows
 
 The pre-existing Starlette warning and local kernel transport warning remain.
 They did not prevent any tests or notebook cells from running.
+
+## Phase 3 · 2027-01-01 UTC
+
+|ID and severity|Observation|Impact and recovery|
+|---|---|---|
+|R11 · medium before real use|Bitext is synthetic. Normalization and transitive single-token grouping can merge distinct requests or miss paraphrases. The filtered group sample is not a prevalence estimate.|Keep the frozen test partition sealed for selection. Check real-world performance separately with reviewed, independently labelled examples.|
+|R11 · medium for interpretation|Priority and sentiment have no ground truth. Entity detection is pattern based. Names after labels are masked and offsets refer to the original input.|Rules can miss irony, unlabelled names or indirect requests. Review critical cases. Avoid real personal data. No claim of supervised accuracy for the rules.|
+|R12 · scope|The local vector pilot uses one development fold and 32 dimensions.|Treat its scores as exploratory. It does not measure pretrained vectors or a second independent test.|
+|R13 and R14 · recovery|A model directory by itself need not contain a completed fit. The versioned directory and fold assignments are local only.|Use [checkpoint recovery](../README.md#phase-3--support-ticket-triage). Verify complete receipts, hashes and parity before restarting the worker.|
+|R11 · medium, example failure|The supplied urgent refund with labelled name, date and amount was classified as ORDER / change_order. Urgency, masking, date and amount were correct. A shorter refund request mapped correctly.|High synthetic accuracy does not guarantee transfer to multi-entity requests. Review predictions before acting. Evaluate such requests on new independently labelled examples before changing preprocessing.|
+|R14 · high, open assessment gate|The best transformer schedule reached 0.9321 category macro-F1 on the common holdout. Logistic reached 0.9929. The strict improvement requirement failed.|Keep the validation-selected baseline. Short templated requests and only one epoch limit the comparison. Any further model design needs a new independent final evaluation. Do not retune on these 240 examples.|
+|R14 · scoring defect resolved|Duplicate labels during metric assembly interrupted the original job after fitting. The miniature test reproduced the exception.|Corrected the merge and reused all receipts, pilot and frozen selection. The new scoring process, fresh reload and full suites passed. See [progress](10_PROGRESS.md).|

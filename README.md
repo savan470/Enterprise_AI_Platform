@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 2
+# Yoho customer intelligence · Phase 3
 
-The local service exposes protected health, analytics and three prediction endpoints. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected health, analytics and four prediction endpoints. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -160,6 +160,63 @@ PY
 ```
 
 Use `X-Request-ID` to correlate a response with the sanitized audit record. During database outages a sanitized warning records that persistence failed. The API never accepts query credentials. Public schema and interactive documentation endpoints are disabled.
+
+## Phase 3 · Support ticket triage
+
+Use the same Linux core shell, prepared public data and pinned model cache.
+The [ticket report](reports/tickets.md) and [executed notebook](notebooks/03_NLP_Models.ipynb)
+contain aggregate evidence. The local bundles include sensitive preprocessing
+state and must stay outside Git.
+
+```bash
+source .core/bin/activate
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+python -u -m scripts.train_tickets --seed 42 --folds 3 >train-tickets.log 2>&1
+python -m scripts.train_tickets --verify
+python -m scripts.report_tickets
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/03_NLP_Models.ipynb
+jupyter nbconvert --to python notebooks/03_NLP_Models.ipynb
+python notebooks/03_NLP_Models.py
+python -m pytest -q tests/phase3
+```
+
+Run one training writer. If interrupted, check the PID and tail the ignored
+log first. Once stopped, resume in the same environment with
+`python -u -m scripts.train_tickets --seed 42 --folds 3 >ticket-resume.log 2>&1`.
+The job checks the pinned Bitext data and reproduces the byte-identical
+`artifacts/nlp/folds.csv`. A fold of -1 means holdout. Keep the entire
+version directory. Each job with a completed `result.json` is reused.
+An interrupted transformer job resumes from its latest Trainer checkpoint
+under `artifacts/nlp/<version>/{distilbert,balanced}/{fold0,fold1,fold2,refit}/checkpoints/`.
+An unfinished short MLP or logistic job restarts independently. Preserve
+the selection and holdout receipts. Never load untrusted joblib or training
+checkpoints. Restore damaged files from a trusted local copy before resuming.
+
+On a new installation the baseline becomes available after both logistic
+fits. The job verifies the selected version in a fresh process before final
+promotion. Restart the one-worker API after promotion. Missing or incompatible
+ticket artifacts give 503 for this route. With the server on loopback, use
+the operator role and 1–4,000 characters of synthetic text.
+
+```bash
+python - <<'PY'
+import httpx
+from app.config import Settings
+
+with httpx.Client(base_url="http://127.0.0.1:8000", trust_env=False) as client:
+    response = client.post("/predict/ticket",
+        headers={"x-api-key": Settings().operator_api_key.get_secret_value()},
+        json={"text": "Name: Demo User. Urgent refund of INR 500 by 2026-12-31."})
+    response.raise_for_status()
+    print(response.json())
+PY
+```
+
+Category and intent use independent models. Priority, sentiment and
+entity spans are rules. Person values are masked. ISO dates and currency
+amounts are returned as specified in the contract. Avoid real personal
+information. No ticket is written to the business database.
 
 ## Docker Desktop with no Ubuntu distribution
 
