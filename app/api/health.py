@@ -15,16 +15,19 @@ class Health(BaseModel):
     llm: Literal["configured", "unavailable"]
 
 
-@router.get("/health")
-async def health(request: Request) -> Health:
-    if request.query_params:
-        raise HTTPException(422)
-    # This endpoint accepts zero bytes, including chunked requests.
+async def require_empty_body(request: Request):
     if request.headers.get("content-length", "0") != "0":
         raise HTTPException(413)
     async for chunk in request.stream():
         if chunk:
             raise HTTPException(413)
+
+
+@router.get("/health")
+async def health(request: Request) -> Health:
+    if request.query_params:
+        raise HTTPException(422)
+    await require_empty_body(request)
     if not await run_in_threadpool(request.app.state.db.ready):
         raise HTTPException(503)
     settings = request.app.state.settings

@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 0
+# Yoho customer intelligence · Phase 1
 
-This branch supplies one protected endpoint, `GET /health`, and the initial PostgreSQL schema. It has no training, indexing, provider requests or business actions. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected `GET /health` and `GET /analytics`. Data preparation runs offline from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -38,10 +38,44 @@ The generator creates a private ignored `.env` from [.env.example](.env.example)
 
 PostgreSQL 16 listens on `127.0.0.1:15432`. The persistent `pgdata` volume initializes the restricted `yoho_app` login once via [init_role.sql](scripts/init_role.sql). Preserve the corresponding credentials when reusing the volume. The service uses `DATABASE_URL`. Only setup and the isolated test fixture use `MIGRATION_DATABASE_URL`. The second migration should print `Schema current`. On drift, restore the original committed SQL, back up the database and use a new numbered forward migration. Never edit the ledger to force a match.
 
+## Prepare the four public snapshots
+
+After migration, use the active core interpreter from the repository root.
+On Docker Desktop run these commands inside the Python container. The first
+run downloads the [pinned inputs](reports/sources.json), validates their
+digests and required columns, and stages canonical tables in PostgreSQL
+using the setup connection. Only run against the local project database.
+
+```bash
+python -m scripts.prepare --seed 42
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=240 notebooks/eda.ipynb
+jupyter nbconvert --to python notebooks/eda.ipynb
+```
+
+- `--raw-dir data/raw` selects the snapshot directory. Keep each file with
+  its JSON receipt. To recover a corrupted file move the affected input
+  and its receipt aside and rerun the online command.
+- `--offline` requires verified snapshots. The JSONPlaceholder task flag
+  is stale or missing offline. Only the separately tagged demo ticket
+  uses this mock response. The linked `telco:demo` account starts at CRM
+  version zero and repeated imports preserve its status.
+- `--demo --offline` is a file-only fixture run in `data/demo/`. It cannot
+  populate the service or overwrite the public dataset report.
+- Ignored `data/processed/` contains the manifest, cleaned tables, split
+  IDs, quarantine ordinals and join outputs. Keep raw and row-level data
+  local. The IBM HR mirror declares no repository license. See the
+  [analysis](reports/eda.md) for exclusions and scope. No training runs here.
+
+The operator can request `/analytics` with optional `source=all`,
+`source=telco` or `source=retail`. The JSON includes chart names and
+inline PNGs under `chart_png_base64`. The reviewer receives 403. Missing
+or inconsistent report assets give 503. No reports directory is mounted.
+
 ## Test and run
 
 ```bash
 python -m pytest -q tests/phase0
+python -m pytest -q tests/phase1
 python -m pytest -q
 python -m pytest -q --cov=app --cov-report=term-missing
 python -m uvicorn app.main:app --host 127.0.0.1 --workers 1 --no-proxy-headers --no-access-log

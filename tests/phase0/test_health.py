@@ -26,7 +26,8 @@ def check_failure(response, status):
 
 def test_protected_inventory(client, operator):
     paths = client.app.openapi()["paths"]
-    assert {(method.upper(), path) for path in paths for method in paths[path]} == set(ROUTES)
+    expected = set(ROUTES) | {("GET", "/analytics")}
+    assert {(method.upper(), path) for path in paths for method in paths[path]} == expected
     for path in ["/docs", "/redoc", "/openapi.json"]:
         check_failure(client.get(path, headers=operator), 404)
     check_failure(client.post("/health", headers=operator), 405)

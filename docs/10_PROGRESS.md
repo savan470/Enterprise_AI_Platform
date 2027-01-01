@@ -1,11 +1,11 @@
 # Progress ledger
 
-Integrated planning baseline `c6476f1`. Phase 0 is complete locally. No later phase has started.
+Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f`.
 
 |Phase|State|Branch / PR|Commands and evidence|Next gate|
 |---|---|---|---|---|
-|0 foundation|R01 and R02 pass locally|feat/0-foundation · PR pending|[Test results](../reports/release.md) and setup below|Integrate branch and confirm source access|
-|1 data|Unstarted|—|—|Doc 07 phase 1|
+|0 foundation|R01 and R02 integrated|feat/0-foundation · [PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1)|[Test results](../reports/release.md) and setup below|Complete|
+|1 data|R03–R05 pass locally|feat/1-data · PR pending|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Review and integrate before Phase 2|
 |2 models|Unstarted|—|—|Doc 07 phase 2|
 |3 tickets|Unstarted|—|—|Doc 07 phase 3|
 |4 documents|Unstarted|—|—|Doc 07 phase 4|
@@ -55,8 +55,59 @@ Integrated planning baseline `c6476f1`. Phase 0 is complete locally. No later ph
 
 ### PR log
 
-**Pending · feat/0-foundation · R01, R02** — Bootstrap a protected local
+**Merged · feat/0-foundation · R01, R02** — Bootstrap a protected local
 service. Adds reproducible CPU and evaluation setup, a PostgreSQL migration,
 two-role health, request limits, sanitized audit and isolated tests. All
 20 checks pass. [Open items](12_KNOWN_ISSUES.md) include the conditional
-Gemini probe and TestClient warning. No push or PR creation was authorized.
+Gemini probe and TestClient warning.
+
+## Integration and Phase 1 · 2027-01-01 UTC
+
+Verified `origin` as `savan470/Enterprise_AI_Platform` via GitHub and
+`git ls-remote`. Checked both reachable commits against local credential values,
+key patterns and sensitive paths. The remote was empty with default branch main.
+Pushed `c6476f1` as main, then `git push -u origin feat/0-foundation`.
+Created [PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1).
+No GitHub check runs, statuses or branch protection were configured. Local
+foundation and regression runs each passed 20 tests. Merged the verified
+head `2396ee9` via GitHub. Ran `git switch --track origin/main`,
+`git pull --ff-only origin main` and `git switch -c feat/1-data` at
+`2e40d7f15614b1e09aa03d948a6e782036dcf3f6`.
+
+- Validated public repository revisions and terms. Original UCI transfers
+  were stopped after checking the workbook mirror against its archive.
+  [Source receipts](../reports/sources.json) give URLs, fetch times, sizes,
+  SHA-256 hashes, licenses and required fields. The ignored manifest adds
+  seed, exclusion counts, task freshness and join evidence.
+- Ran `python -m scripts.prepare --seed 42` in the existing Linux core environment.
+  The first import (shell PID 714) exposed four sub-penny rows. After a targeted
+  rollback of those generated rows, moved the eligibility check to the
+  database price scale and reran preparation (shell PID 1030, ignored
+  `prepare.log`). The fresh live REST flag affects only the isolated ticket.
+  No demo substitution. See [decisions](11_DECISIONS.md).
+- Ran `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=240 notebooks/eda.ipynb`
+  and `jupyter nbconvert --to python notebooks/eda.ipynb`. The
+  [notebook](../notebooks/eda.ipynb) uses the same report code as the CLI.
+  [Export](../notebooks/eda.py) and [five charts](../reports/charts/) accompany
+  the aggregate report. The ignored notebook log is `notebook.log`.
+  After trimming nbconvert's extra final blank line, `python notebooks/eda.py`
+  reproduced all five embedded PNGs byte for byte (`export-check.log`).
+  The Git index scan covered 75 paths and found no generated credentials,
+  key patterns or private snapshot files.
+- Final `python -m pytest -q tests/phase0` and `python -m pytest -q tests/phase1`
+  passed 20 each. `python -m pytest -q` and
+  `python -m pytest -q --cov=app --cov-report=term-missing` each passed 40
+  with zero skips, one TestClient warning and 99% measured statement coverage.
+  Verified `python -m scripts.prepare --seed 42 --demo --offline` separately.
+  Loopback smoke confirmed the live service still served public totals and
+  all five PNGs after the demo fixture run.
+
+### Phase 1 PR summary · pending
+
+**feat/1-data · R03–R05** — Download and validate four pinned public inputs.
+Normalize and reconcile independent populations, publish PostgreSQL tables
+transactionally, render the analysis and expose operator-only `GET /analytics`.
+[Tests](../reports/release.md) include malformed data, replay, rollback,
+transient REST failures, access control and chart integrity. See the
+[mirror and licensing caveats](12_KNOWN_ISSUES.md). Publication authorization
+covered Phase 0 only.

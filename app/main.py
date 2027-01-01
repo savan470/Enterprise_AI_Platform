@@ -11,6 +11,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 
+from app.api.analytics import router as analytics_router
 from app.api.errors import failure
 from app.api.health import router
 from app.config import Settings
@@ -43,6 +44,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
 
     app = FastAPI(lifespan=lifespan, openapi_url=None, redirect_slashes=False)
     app.include_router(router)
+    app.include_router(analytics_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
@@ -73,8 +75,8 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         # Use only registered operation names. Paths, query strings, bodies,
         # credentials and exception messages must never reach the audit trail.
         event = getattr(request.scope.get("route"), "name", "http")
-        if request.scope["path"] == "/health":
-            event = "health"
+        if request.scope["path"] in {"/health", "/analytics"}:
+            event = request.scope["path"][1:]
         outcome = "allowed" if response.status_code < 400 else "denied"
         details = {
             "status": response.status_code,
