@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 4
+# Yoho customer intelligence · Phase 5
 
-The local service exposes protected health, analytics, four prediction endpoints and document analysis. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected health, analytics, four prediction endpoints, document analysis and a streaming knowledge assistant. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -113,7 +113,7 @@ python -m pytest -q --cov=app --cov-report=term-missing
 python -m uvicorn app.main:app --host 127.0.0.1 --workers 1 --no-proxy-headers --no-access-log
 ```
 
-The integration tests create and drop randomly named test databases on the configured local cluster. Without a migration URL these tests skip and database verification stays open. Use one worker for the sliding windows and future embedded Qdrant owner. Stop Uvicorn with Ctrl+C and the database with `docker compose stop db`.
+The integration tests create and drop randomly named test databases on the configured local cluster. Without a migration URL these tests skip and database verification stays open. Use one worker for the sliding windows and embedded Qdrant owner. Stop Uvicorn with Ctrl+C and the database with `docker compose stop db`.
 
 From a second activated shell in the same network namespace, check health without putting a key in command history or a URL.
 
@@ -129,7 +129,7 @@ print(response.status_code, response.json())
 PY
 ```
 
-Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three Phase 2 bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit applies to document analysis. Limits reset on restart.
+Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three Phase 2 bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit covers document analysis, chat and HyDE search. Limits reset on restart.
 
 ### Score locally
 
@@ -280,6 +280,54 @@ missing configuration or dependencies. Match the request ID to usage
 and audit rows. Scores measure explicit skill coverage only. Human review
 is required. See [examples and limitations](reports/document_analysis.md)
 and the [transformer brief](reports/transformer.md).
+
+## Phase 5 · Knowledge assistant
+
+Use the Linux core environment, migrated PostgreSQL, model caches from
+Install and the Phase 4 tokenizer. Keep the reviewed free-tier settings
+for generation. Local indexing and ordinary search need no Gemini calls.
+Use a single worker and run the following from the repository root.
+
+```bash
+source .core/bin/activate
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=3
+python -m scripts.migrate
+python -m scripts.build_corpus
+python -m uvicorn app.main:app --host 127.0.0.1 --workers 1 --no-proxy-headers --no-access-log
+```
+
+In another shell of the same environment run `python -m scripts.index_corpus`.
+It reads the operator credential locally, submits the 50 manifest files to
+`POST /documents/ingest` and waits on rate limits. Repeating ingestion
+returns duplicate receipts. Stop Uvicorn with Ctrl+C before the next
+commands. Each offline process must own the embedded store exclusively.
+
+```bash
+python -m scripts.benchmark_retrieval
+python -m pytest -q tests/phase5
+python -m pytest -q
+python -m pytest -q --cov=app --cov-report=term-missing
+```
+
+Keep `RAG_MIN_LOGIT` blank for the generation-specific calibration.
+The [retrieval report](reports/retrieval.md) explains the scores and
+failure modes. Only with permission and confirmed free quota, use
+`python -m scripts.export_answers --limit 1` for a first live case and
+`python -m scripts.export_answers` to resume. Each command starts and
+stops its own loopback service. Successful cases stay in ignored
+`reports/answers.jsonl`. Use `python -m scripts.verify_knowledge` on
+the completed local export with the same database and configuration
+to verify all 20 sessions without further provider traffic.
+
+Restart the single worker for interactive use. Send the operator key
+as the server-side `x-api-key` header. For `POST /search` try
+`{"query":"IT-HAN-100 handover","mode":"hybrid","k":4}` or set mode
+to `vector`. For `POST /chat` send
+`{"message":"How much annual leave do full-time staff receive?"}`.
+Read SSE until done or error. Send the returned `session_id` on follow-up
+turns and use `GET /sessions/{session_id}/messages` to restore history.
+Adding `"hyde":true` to hybrid search or chat enables an extra metered
+generation. Leave it disabled to conserve quota. See the [wire examples](docs/05_API_CONTRACTS.md).
 
 ## Docker Desktop with no Ubuntu distribution
 

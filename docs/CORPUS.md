@@ -1,6 +1,6 @@
 # Synthetic enterprise corpus
 
-All policies and names are fictional. No documents have been indexed yet. Freeze docs/golden.csv before evaluation. Its 20 rows specify authoritative facts, exact filenames and page numbers. Have a human review each fact against the rendered source. Keep question wording, IDs and reference files outside the index.
+All policies and names are fictional. The [Phase 5 report](../reports/retrieval.md) records the generated index and automated checks. Freeze docs/golden.csv before evaluation. Its 20 rows specify authoritative facts, exact filenames and page numbers. Have a human review each fact against the rendered source. Keep question wording, IDs and reference files outside the index.
 
 For each row write a distinct 120–180 word policy with a title, owner, effective date 2026-01-01, scope, a rule preserving the exact fact, an example and an exception path. Put the rule on page 1. For CSV use columns section, owner, effective_date, rule, example. Render actual PDFs via reportlab and DOCX via python-docx. TXT is UTF-8. Use physical pages for PDF and logical pages for other formats, split at explicit page breaks or 30 CSV records. Preserve section and date on all chunks.
 

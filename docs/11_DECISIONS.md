@@ -143,3 +143,26 @@ No automated employment recommendation.
 
 The owner authorized one pre-merge full-schema document verification.
 It passed without repair. Keep the stack, prices and contract unchanged.
+
+## Phase 5 · Knowledge
+
+The runtime role could not read or write the approved document and chat
+tables. Migration 003 grants scoped record access and no deletion or
+business writes. Keep the existing contract and locked stack. One worker
+owns the embedded index, with a filesystem lock and immutable generations.
+Publish the verified generation by replacing the active manifest. Restore
+the last good generation or rebuild via HTTP from canonical sources.
+
+Use the existing Gemini gate and usage ledger. Do not send history or
+HyDE text as evidence. Quote and check supplied source spans before SSE
+release. Capture contexts for offline export inside the same chat process
+without exposing private diagnostic fields on the wire. No RAGAS here.
+
+Calibrate on ten separate development probes, then freeze the threshold,
+prompt, model, index and golden CSV for export. Use positive logits above
+0 plus lexical support for hybrid evidence. Reranking adds latency but
+supports rejection. Keep HyDE off by default. The owner authorized the
+20-case free-tier export subject to quota. Preserve its local checkpoint
+and commit aggregate verification only. Refresh memory extractively
+every fourth completed turn to avoid extra generation and keep the six
+most recent messages separate. No stack, lock or API changes.

@@ -1,9 +1,20 @@
-# Phase 4 handoff · 2027-01-01 UTC
+# Phase 5 handoff · 2027-01-02 local
 
-Working branch `feat/4-documents` from `047a602` after [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4).
-Local commit subject `feat(documents): extract grounded fields from evaluation text`.
-Resolve with `git log -1 --format=%H feat/4-documents -- app/api/document.py`.
-No Phase 4 push or PR. [Progress](10_PROGRESS.md) and [test evidence](../reports/release.md).
+[PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5) integrated
+Phase 4 at `44aadfb`. Its remote branch remains at `6264228`.
+`feat/5-knowledge` starts from that merge and remains local. Resolve
+the implementation with `git log -1 --format=%H feat/5-knowledge -- app/rag/index.py`.
+[Progress and PR summary](10_PROGRESS.md) · [retrieval](../reports/retrieval.md) ·
+[verification](../reports/release.md).
+
+Migration 003 is current. Keep the generated 50 files in `data/corpus`,
+85 active chunks in `artifacts/knowledge`, local model caches, the
+PostgreSQL volume and `reports/answers.jsonl` together. Do not commit
+these local inputs or stores. All 20 cases are complete. Use
+`python -m scripts.verify_knowledge` with the worker stopped for a
+provider-free recheck. Follow the [runbook](../README.md#phase-5--knowledge-assistant)
+for a clean rebuild. All test and temporary server jobs finished.
+34 Phase 5 tests and 187 regression tests passed, 97% app coverage.
 
 **Permanent constraints.** Use the Ryzen 7 5800HS, 8 cores, 16 threads,
 15.4 GiB host RAM and 7.46 GiB Docker RAM. Preserve CPU-only PyTorch
@@ -16,7 +27,7 @@ The preferred model `gemini-3.1-flash-lite` was listed and passed one
 synthetic structured SDK probe. Owner-confirmed Free project, 48 actual
 tokens, USD 0. The pre-merge live endpoint also passed with 503 tokens at zero cost.
 The [analysis report](../reports/document_analysis.md) distinguishes these.
-Keep the tokenizer under `artifacts/tiktoken/`. Migration 002 is current.
+Keep the tokenizer under `artifacts/tiktoken/`. Phase 4 applied migration 002.
 `python -m pytest -q tests/phase4` passed 56. Both full runs passed 153
 with 99% app coverage. No server or test jobs were left running.
 
@@ -109,8 +120,8 @@ Resolve with `git log -1 --format=%H feat/2-models -- scripts/train_ml.py`.
 
 ## Next gate
 
-Review the Phase 4 evidence before authorizing publication and integration.
-Phase 5 has not started. Recheck tier and quota before any later provider
-work. The runtime role can read the migration ledger, insert and select
-audit rows, and reserve and settle usage through limited grants.
-Keep setup privileges separate from HTTP requests.
+Review R17–R22 and the outstanding human review of rendered policies.
+Phase 5 is ready for integration review. No push, PR or Phase 6 work
+without authorization. Preserve the remaining free quota. Verify project
+status before further provider work. Keep setup privileges separate from
+the runtime role, which only has scoped grants for documents and memory.

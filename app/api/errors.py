@@ -33,6 +33,9 @@ class ErrorEnvelope(BaseModel):
 
 def failure(request: Request, status: int, retry_after: int = 0) -> JSONResponse:
     code, message = ERRORS.get(status, ERRORS[500])
+    if status == 409 and (getattr(request.state, "conflict", False)
+                          or request.scope["path"] == "/documents/ingest"):
+        code, message = "CONFLICT", "Conflicting document or active session"
     if status == 422 and getattr(request.state, "no_text", False):
         code, message = "NO_TEXT", "No extractable PDF text. Supply a text-layer PDF or plain text."
     request.state.failure_code = code

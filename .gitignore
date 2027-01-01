@@ -17,4 +17,5 @@ htmlcov/
 artifacts/
 /data/
 reports/answers.jsonl
+reports/answers.jsonl.tmp
 .local/

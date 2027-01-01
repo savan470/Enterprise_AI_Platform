@@ -8,8 +8,8 @@ Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f` and Phase 1 
 |1 data|R03–R05 integrated|feat/1-data · [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2)|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Complete|
 |2 models|R06–R10 integrated|feat/2-models · [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)|[Model report](../reports/ml.md), [tests](../reports/release.md)|Complete|
 |3 tickets|Integrated. R14 remains partial.|feat/3-tickets · [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4)|[Benchmark](../reports/tickets.md) and [verification](../reports/release.md)|93.33% DistilBERT accuracy accepted with recorded limitation|
-|4 documents|R15 and R16 implemented locally|feat/4-documents · publication pending|[Analysis](../reports/document_analysis.md), [brief](../reports/transformer.md) and [tests](../reports/release.md)|Review before integration|
-|5 knowledge|Unstarted|—|—|Doc 07 phase 5|
+|4 documents|R15 and R16 integrated|feat/4-documents · [PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5)|[Live PDF](../reports/document_analysis.md), [brief](../reports/transformer.md) and [tests](../reports/release.md)|Complete|
+|5 knowledge|R17–R22 verified locally|feat/5-knowledge · local only|[Retrieval](../reports/retrieval.md), [verification](../reports/knowledge_verification.json) and [tests](../reports/release.md)|Review, then authorize integration|
 |6 operations|Unstarted|—|—|Doc 07 phase 6|
 |7 dashboard|Unstarted|—|—|Doc 07 phase 7|
 |8 release|Unstarted|—|—|Doc 07 phase 8|
@@ -277,11 +277,65 @@ All 97 tests passed. Review [results](../reports/tickets.md) and
 
 R15 supports protected PDF and JSON analysis with evidence verification,
 deterministic scoring and reserved usage. R16 adds two examples, schema
-repair controls and a transformer brief. Only the small structured probe
-was live. Endpoint results use provider doubles. Limitations include
+repair controls and a transformer brief. Initial endpoint tests used
+provider doubles. The live pre-merge check is recorded below. Limitations include
 heuristic masking, no OCR, conservative token admission and no guarantee
 of free quota. Review the [handoff](13_HANDOFF.md) before publication.
 
-Pre-merge verification used one real Gemini request via the authenticated
-endpoint with the synthetic partial PDF. HTTP 200, score 75, verified usage
-and sanitized audit. See [evidence](../reports/document_analysis.md).
+## Phase 5 · 2027-01-02 local
+
+Authenticated live PDF request before integration scored 75 with three
+quotes and Docker missing. Usage 308 + 195 tokens, USD 0. Reran all 153
+tests with the provider mocked. Scanned 135 indexed files. Committed live
+evidence at `6264228`, pushed and merged PR #5 after GitHub reported a
+clean merge with no checks or statuses. Verified the remote branch still
+exists. Switched to main, pulled with `--ff-only`, created `feat/5-knowledge`
+at `44aadfb`.
+
+### Index checkpoint
+
+- Container memory available before model load was 6.35 GiB. Both local
+  pinned weights were present. No dependency changes. Ran
+  `python -m scripts.migrate` twice. Applied 003 then schema current.
+- `python -m scripts.build_corpus` rendered 50 distinct files. Revised
+  wording until normalized exact reference spans passed 20/20 filename
+  and page checks. Golden CSV unchanged. Human review is separate.
+- One-worker loopback PID 3897 ran `python -m scripts.index_corpus`.
+  The ignored `knowledge-index.log` recorded 50 new documents, 85 points
+  and a clean shutdown. Reopened the embedded store only after release.
+- `python -m scripts.benchmark_retrieval` passed after correcting the
+  frozen fingerprint to hash LF-normalized CSV bytes. Measured all 20
+  questions after 10 separate calibration probes. Checked 35 overlap
+  boundaries, complete page coverage and matching BM25 and vector IDs.
+- PID 3996 restored 85 points and verified local vector and hybrid search
+  plus an exact zero-token unknown response. PID 4008 ran
+  `python -m scripts.export_answers --limit 1` to check real streaming.
+  PID 4030 resumed `python -m scripts.export_answers` on remaining cases.
+  See ignored `knowledge-smoke.log`, `knowledge-first.log` and
+  `knowledge-export.log`. Keep the existing ignored answer file.
+
+### Verification and proposed PR summary
+
+- All 20 cases completed in separate sessions. No errors. Real
+  `gemini-3.1-flash-lite` results used 6,675 input and 520 output tokens,
+  USD 0. `python -m scripts.verify_knowledge` restored all 40 messages
+  after restart and matched 20 supplied spans, file/page pairs,
+  reconciled usage rows and allowed audits. See ignored
+  `knowledge-restart.log` and [aggregates](../reports/knowledge_verification.json).
+- `python -m pytest -q tests/phase5` passed 34. The disconnect fixture
+  initially lacked HTTP scope. Corrected it, verified summary recovery
+  and added missing-key and split-frame tests. `python -m pytest -q` and
+  `python -m pytest -q --cov=app --cov-report=term-missing` each passed
+  187, with 97% app coverage. One TestClient warning. Used `--tb=line`.
+- Regenerated all files in temporary storage and matched all 50 manifest
+  entries. Reopened the active index and rechecked 35 overlaps. Scanned
+  154 indexed paths and text for local credentials, key patterns and
+  sensitive artifacts. No matches. `git diff --cached --check` passed.
+  `git check-ignore` confirmed the answer checkpoint, temporary export,
+  environment, active index and rendered corpus remain local.
+- Proposed local change for R17–R22 adds protected ingestion, ranked
+  search, verified Gemini SSE and PostgreSQL memory. Review
+  [rankings and diagrams](../reports/retrieval.md) and
+  [limitations](12_KNOWN_ISSUES.md). Human corpus review, live optional
+  HyDE and RAGAS remain outside the measured results. No Phase 5
+  publication authorized. Next gate is review and integration approval.

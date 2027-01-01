@@ -25,12 +25,13 @@ async def bounded(request, limit):
         yield chunk
 
 
-def parse_pdf(data):
+def parse_pdf(data, paged=False):
     if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
         raise HTTPException(422)
     try:
         result = subprocess.run(
-            [sys.executable, "-I", str(Path(__file__).resolve().parents[1] / "llm" / "pdf.py")],
+            [sys.executable, "-I", str(Path(__file__).resolve().parents[1] / "llm" / "pdf.py"),
+             *(["--pages"] if paged else [])],
             input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             env={}, timeout=6, check=True)
         return result.stdout.decode("utf-8")
@@ -38,7 +39,7 @@ def parse_pdf(data):
         raise HTTPException(422) from None
 
 
-async def upload(request):
+async def multipart(request, fields=2):
     # Buffer a bounded message in memory so an oversize upload never creates a spool file.
     parts = [chunk async for chunk in bounded(request, PDF_LIMIT + 32 * 1024)]
 
@@ -46,9 +47,13 @@ async def upload(request):
         yield b"".join(parts)
         yield b""
 
-    parser = MultiPartParser(request.headers, stream(), max_files=1, max_fields=2, max_part_size=8192)
+    parser = MultiPartParser(request.headers, stream(), max_files=1, max_fields=fields, max_part_size=8192)
     parser.spool_max_size = PDF_LIMIT + 32 * 1024
-    form = await parser.parse()
+    return await parser.parse()
+
+
+async def upload(request):
+    form = await multipart(request)
     try:
         if set(form) != {"file", "required_skills", "kind"}:
             raise HTTPException(422)

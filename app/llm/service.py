@@ -66,7 +66,7 @@ class Gemini:
         if self.client is not None:
             await self.client.aclose()
 
-    async def generate(self, system, content, schema):
+    def connect(self):
         s = self.settings
         gate(s)
         if self.client is None:
@@ -76,18 +76,42 @@ class Gemini:
                     base_url="https://generativelanguage.googleapis.com",
                     timeout=int(s.gemini_timeout_seconds * 1000),
                     retry_options=types.HttpRetryOptions(attempts=1))).aio
-        config = types.GenerateContentConfig(
+        return self.client
+
+    def config(self, system, **options):
+        s = self.settings
+        return types.GenerateContentConfig(
             system_instruction=system, temperature=s.gemini_temperature, top_p=s.gemini_top_p,
-            max_output_tokens=s.gemini_max_output_tokens, response_mime_type="application/json",
-            response_json_schema=schema, thinking_config=types.ThinkingConfig(thinking_level="MINIMAL"),
+            **options, thinking_config=types.ThinkingConfig(thinking_level="MINIMAL"),
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
+
+    async def generate(self, system, content, schema):
+        s = self.settings
+        config = self.config(system, max_output_tokens=s.gemini_max_output_tokens,
+                             response_mime_type="application/json", response_json_schema=schema)
         try:
-            result = await self.client.models.generate_content(
+            result = await self.connect().models.generate_content(
                 model=s.gemini_model, contents=content, config=config)
         except errors.APIError as exc:
             raise ProviderFailure(exc.code) from None
         except httpx.TimeoutException:
             raise TimeoutError from None
+        return self.reply(result)
+
+    async def stream(self, system, content, limit):
+        try:
+            stream = await self.connect().models.generate_content_stream(
+                model=self.settings.gemini_model, contents=content,
+                config=self.config(system, max_output_tokens=limit))
+            async for part in stream:
+                yield self.reply(part)
+        except errors.APIError as exc:
+            raise ProviderFailure(exc.code) from None
+        except httpx.TimeoutException:
+            raise TimeoutError from None
+
+    @staticmethod
+    def reply(result):
         info = result.usage_metadata
         usage = None
         if info and info.prompt_token_count is not None:
@@ -108,6 +132,50 @@ class GenerationService:
 
     async def close(self):
         await self.provider.close()
+
+    async def stream_text(self, request, system, content, limit=384):
+        """Yield real provider fragments. Meter all calls under the same request ID."""
+        gate(self.settings)
+        state = request.state
+        state.model_version = self.settings.gemini_model
+        limit = min(limit, self.settings.gemini_max_output_tokens)
+        text = system + content
+        count = await run_in_threadpool(estimate, text)
+        reserve = Usage(max(count, len(text.encode())) + 128, limit, True)
+        try:
+            async with asyncio.timeout(30), self.slot:
+                for i in range(MAX_ATTEMPTS):
+                    key = await run_in_threadpool(self.ledger.reserve, state.request_id, reserve)
+                    state.input_estimate = getattr(state, "input_estimate", 0) + count
+                    sent, final, status, usage = False, "uncertain", 0, reserve
+                    try:
+                        async with asyncio.timeout(self.settings.gemini_timeout_seconds):
+                            async for reply in self.provider.stream(system, content, limit):
+                                if reply.usage:
+                                    usage = reply.usage
+                                if reply.text:
+                                    sent = True
+                                    yield reply.text
+                        final = "reconciled"
+                    except ProviderFailure as exc:
+                        status = exc.status
+                        if not sent and status in (400,401,403,404,429):
+                            final, usage = "failed", Usage(0, 0, True)
+                    finally:
+                        if final == "uncertain":
+                            usage = reserve
+                        await asyncio.shield(run_in_threadpool(self.ledger.finish, key, final, usage))
+                    if final == "reconciled":
+                        if usage.tokens > reserve.tokens:
+                            raise HTTPException(409)
+                        return
+                    if sent or i+1 == MAX_ATTEMPTS or not (status == 429 or 500 <= status < 600):
+                        raise HTTPException(429 if status == 429 else 502)
+                    await self.sleep(2**i + random.uniform(0, .25))
+        except HTTPException:
+            raise
+        except Exception:
+            raise HTTPException(502) from None
 
     async def analyze(self, doc, request):
         gate(self.settings)

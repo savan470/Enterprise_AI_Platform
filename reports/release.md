@@ -1,5 +1,28 @@
 # Verification evidence
 
+## Phase 5 · 2027-01-02 local
+
+[PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5) merged
+Phase 4 at `44aadfb` after 153 passing tests, a clean 135-path sensitive
+file check and [one live PDF verification](document_analysis.md).
+GitHub showed a clean merge and no configured checks or statuses.
+The Phase 5 changes remain local on `feat/5-knowledge`.
+
+|Check|Result|
+|---|---|
+|Migration and storage|003 applied. Second run current. All 50 generated documents reproduced byte-for-byte. Qdrant reopened with 85 active chunks and matching BM25 IDs.|
+|Git review|40 intended files changed. Scanned 154 indexed paths and contents for configured secrets, key patterns and private artifacts. No matches. Staged whitespace check passed.|
+|Local retrieval|20/20 expected sources and pages at rank one for BM25, fusion and reranking. Vector 19/20. All four had 20/20 at four. [Metrics](retrieval_metrics.json).|
+|Live chat and restart|20/20 first citations, exact supported sentences and original contexts verified. Zero-token refusal for the unknown question. Restored 40 messages. 20 allowed audits and 7,195 reconciled tokens, USD 0. [Results](knowledge_verification.json).|
+|Phase 5|34 passed with `python -m pytest -q tests/phase5`.|
+|Regression|187 passed with `python -m pytest -q`, including all 153 earlier tests.|
+|Coverage|187 passed with `python -m pytest -q --cov=app --cov-report=term-missing`. 2,848 of 2,928 app statements covered (97%).|
+
+All three runs used `--tb=line` and mocked Gemini. No failures or skips.
+One existing Starlette TestClient warning per suite. Logs remain local
+as `knowledge-phase5.log`, `knowledge-all.log` and `knowledge-coverage.log`.
+See [design, evidence and limits](retrieval.md). No Phase 6 work or RAGAS.
+
 ## Phase 4 · 2027-01-01 UTC
 
 Local `feat/4-documents` began at [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4)

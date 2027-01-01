@@ -68,3 +68,14 @@ They did not prevent any tests or notebook cells from running.
 |R15 · human review required|PII and injection detection are pattern based. A real quote can be ambiguous. Unlabelled names, indirect instructions or protected proxies may evade detection.|Use only fictional or sanitized documents. Review evidence manually. Coverage cannot support automatic hiring or rejection.|
 |R15 · input limits|No OCR. Encrypted, active or malformed PDFs are rejected. Linux parsing is resource constrained. The reservation can exhaust the token cap before the text limit.|Use a shorter sanitized text excerpt or text-layer PDF. Verify the cached tokenizer and usage state before retrying.|
 |R16 · provider reliability|Low temperature and JSON schema cannot guarantee factual output. One repair is permitted within budget.|After a repeated malformed reply expect a sanitized 502. Check aggregate usage by request ID without logging prompts.|
+
+## Phase 5 · 2027-01-02 local
+
+|Area|Limitation|Action|
+|---|---|---|
+|R17|All 50 files regenerated identically. Automated fact and page checks passed. Rendered human review remains open.|Review fictional policies against the manifest before demonstration. Use only synthetic or sanitized inputs. No OCR.|
+|R18–R19|One embedded owner. Old points remain on disk. Reranking added about 354 ms on average without improving top-source accuracy on these 20 cases.|Stop the worker before benchmarking or export. Preserve the verified manifest and canonical sources. Rebuild through HTTP if restoration fails. Recalibrate after corpus changes.|
+|R19–R20|HyDE generation and ambiguous rewrite failures were tested with doubles. Local expansion and reranking used real encoders. The rejection set is small. Pattern checks can miss indirect instructions or PII.|Leave HyDE off unless quota permits. Verify the cited sentence answers the intended question. No RAGAS score yet.|
+|R21|Access is scoped to the local operator role. All holders of that key share one identity. Turn serialization is in-process.|Use one worker and keep the operator key private. A shared credential does not provide individual user isolation.|
+|R22|Live export finished. Remaining daily quota is unknown. A timeout or disconnect may leave estimated usage.|Inspect reservations before retry. Preserve the ignored export and database for offline checks. Do not replay a visible generation or enable billing.|
+|Testing|Existing Starlette TestClient deprecation remains.|Keep the locked environment and revisit on an approved dependency update.|
