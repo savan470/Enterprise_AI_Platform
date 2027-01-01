@@ -4,8 +4,8 @@ Minutes are active work, shared setup counted once. Phase dependencies apply to 
 
 |ID|PDF requirement (condensed)|Implementation|Priority|Phase|Acceptance|Min|Depends on|Evidence|
 |---|---|---|---|---|---|---:|---|---|
-|R01|Python environment and Git deliverables|Set up .env template, ignore rules, feature workflow and locked requirements|P0|0|Clean install, no secrets tracked, PR log started|45|clean Git base and Python 3.11|Open|
-|R02|FastAPI status and persistence|Migrate tables, expose protected health, auth, limits and audit|P0|0|Fresh DB ready, unauthorized and throttled requests rejected|45|clean Git base and Python 3.11|Open|
+|R01|Python environment and Git deliverables|Set up .env template, ignore rules, feature workflow and locked requirements|P0|0|Clean install, no secrets tracked, PR log started|45|clean Git base and Python 3.11|Pass · [install and exclusions](../README.md), [135/90 compatible packages and pending PR log](10_PROGRESS.md#phase-0--2027-01-01-utc). Publication remains open under R31.|
+|R02|FastAPI status and persistence|Migrate tables, expose protected health, auth, limits and audit|P0|0|Fresh DB ready, unauthorized and throttled requests rejected|45|clean Git base and Python 3.11|Pass · [migration, repeat and audit](../tests/phase0/test_database.py), [200, 401, 429 and 503](../tests/phase0/test_health.py), [20 passed](../reports/release.md).|
 |R03|OOP CSV Excel JSON and REST enrichment|Load four tables and cache dated API response|P0|1|Format fixtures pass, timeout and HTTP failure recorded|40|0 and source access|Open|
 |R04|Missing values, types, duplicates, joins and numerical summaries|Quarantine invalid keys and reconcile joins|P0|1|Inner, left and outer counts plus sums match fixture|35|0 and source access|Open|
 |R05|Labelled EDA charts, report and notebook export|Render five figures and export notebook|P1|1|Five readable PNGs, executed notebook, .py and summary exist|45|0 and source access|Open|

@@ -1,0 +1,106 @@
+import json
+import logging
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from time import monotonic
+from uuid import uuid4
+
+import psycopg
+from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
+
+from app.api.errors import failure
+from app.api.health import router
+from app.config import Settings
+from app.db import Database
+from app.security import RateLimits, authenticate
+
+logger = logging.getLogger("yoho.audit")
+
+
+def create_app(settings: Settings | None = None, *, database=None, clock=monotonic):
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            config = settings or Settings()
+        except ValueError:
+            raise RuntimeError("Invalid local service configuration") from None
+        app.state.settings = config
+        app.state.db = database or Database(config.database_url)
+        app.state.limits = RateLimits(clock)
+        if not await run_in_threadpool(app.state.db.ready):
+            logger.warning("Database unavailable or migrations pending at startup")
+        # Uvicorn's default access log includes untrusted query strings.
+        access = logging.getLogger("uvicorn.access")
+        previous = access.disabled
+        access.disabled = True
+        try:
+            yield
+        finally:
+            access.disabled = previous
+
+    app = FastAPI(lifespan=lifespan, openapi_url=None, redirect_slashes=False)
+    app.include_router(router)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request, exc):
+        return failure(request, exc.status_code)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, exc):
+        return failure(request, 422)
+
+    @app.middleware("http")
+    async def protect(request: Request, call_next):
+        started = monotonic()
+        request_id = request.state.request_id = uuid4()
+        actor = authenticate(request.headers.getlist("x-api-key"), app.state.settings)
+        request.state.actor = actor
+        address = request.client.host if request.client else "unknown"
+        retry = app.state.limits.check(actor or "ip:" + address)
+        if retry:
+            response = failure(request, 429, retry)
+        elif not actor:
+            response = failure(request, 401)
+        else:
+            try:
+                response = await call_next(request)
+            except Exception:
+                response = failure(request, 500)
+
+        # Use only registered operation names. Paths, query strings, bodies,
+        # credentials and exception messages must never reach the audit trail.
+        event = getattr(request.scope.get("route"), "name", "http")
+        if request.scope["path"] == "/health":
+            event = "health"
+        outcome = "allowed" if response.status_code < 400 else "denied"
+        details = {
+            "status": response.status_code,
+            "failure_code": getattr(request.state, "failure_code", None),
+            "latency_ms": round((monotonic() - started) * 1000, 2),
+            "model_version": None, "spent_usd": 0,
+        }
+        try:
+            await run_in_threadpool(
+                app.state.db.audit, request_id, actor or "anonymous", event, outcome, details
+            )
+        except (psycopg.Error, ValueError):
+            if response.status_code < 400:
+                response = failure(request, 503)
+                outcome = "denied"
+                details.update(status=503, failure_code=request.state.failure_code)
+            logger.warning(json.dumps({
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "request_id": str(request_id), "actor": actor or "anonymous",
+                "event": event, "outcome": outcome, "audit_persisted": False, **details,
+            }))
+        response.headers["X-Request-ID"] = str(request_id)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    return app
+
+
+app = create_app()
