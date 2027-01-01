@@ -30,7 +30,19 @@ the service emits sanitized fallback warnings. These do not create database rows
 
 |ID and severity|Observed and reproduction|Recovery and close evidence|
 |---|---|---|
-|R03 · medium, direct host open|The [UCI ZIP](https://archive.ics.uci.edu/static/public/352/online+retail.zip) and [direct XLSX](https://archive.ics.uci.edu/ml/machine-learning-databases/00352/Online%20Retail.xlsx) were slow. Incomplete transfers were stopped.|The [pinned mirror](../reports/sources.json) supplied `data/raw/retail.xlsx`. Size, CRC32 and the first 2,735,573 bytes matched the official ZIP member. A full direct-source SHA-256 comparison remains unrun.|
+|R03 · resolved in Phase 2|The direct UCI workbook transfer ended prematurely. Phase 1 used a [pinned mirror](../reports/sources.json).|The complete workbook from the [official ZIP](https://archive.ics.uci.edu/static/public/352/online+retail.zip) and `data/raw/retail.xlsx` matched by SHA-256. [Verification](../reports/release.md) closes the partial comparison.|
 |R03 · medium before redistribution|No license declared by the HR mirror. Telco repository licensing does not separately establish dataset terms.|Keep the snapshots local. Review permissions before redistributing. The two synthetic public datasets are the specified HR and Bitext inputs.|
 |R04 · resolved|Four positive invoice prices rounded to zero under numeric(12,2).|Excluded sub-penny lines that round to zero before reconciliation. See `test_penny_scale_before_price_filter` and [analysis](../reports/eda.md).|
 |R05 · low, local use only|The local ipykernel warned about unencrypted TCP transport during execution.|Keep the kernel confined to the local container and use aggregate outputs. Revisit transport before any shared deployment.|
+
+## Phase 2 · 2027-01-01 UTC
+
+|ID and severity|Observation|Impact and recovery|
+|---|---|---|
+|R08 · medium, interpretation|Tree validation F1 exceeded XGBoost by about 0.00077. The tree missed 160 of the 374 churners in the historical holdout.|Keep the validation choice. Further selection or threshold changes need independent data and an operating cost definition.|
+|R07 · medium, temporal scope|The only out-of-time result is November 2011. Lasso beat Ridge by about £0.94 MAE that month. Ridge had the lowest rolling validation MAE.|Only November is supported by this refit. Reassess with later complete periods before extending the forecast.|
+|R09 · medium, descriptive use|The elbow rule picked four clusters with silhouette 0.3583. Two clusters scored 0.4178.|Treat the four profiles as descriptive. Check stability on additional snapshots before acting on them.|
+|R10 · local artifact dependency|A missing or incompatible bundle produces a task-specific 503. Only aggregate evidence is tracked.|On this machine run `python -m scripts.train_ml --verify` and restart the worker. For a fresh checkout follow [setup and training](../README.md). Never load untrusted joblib files.|
+
+The pre-existing Starlette warning and local kernel transport warning remain.
+They did not prevent any tests or notebook cells from running.

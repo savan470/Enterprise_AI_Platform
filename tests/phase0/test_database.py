@@ -12,7 +12,7 @@ from app.db.migrations import DIRECTORY, MigrationError, apply
 from app.main import create_app
 
 
-def test_fresh_database_repeat_and_audit(isolated_db, settings, operator):
+def test_fresh_database_repeat_and_audit(isolated_db, settings, operator, tmp_path):
     admin, name = isolated_db
     runtime = Settings().database_url
     settings.database_url = SecretStr(make_conninfo(runtime.get_secret_value(), dbname=name))
@@ -21,7 +21,7 @@ def test_fresh_database_repeat_and_audit(isolated_db, settings, operator):
     assert apply(admin.get_secret_value()) == ["001"]
     assert apply(admin.get_secret_value()) == []
     assert db.ready()
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings, model_root=tmp_path)) as client:
         success = client.get("/health", headers=operator)
         assert success.status_code == 200
         denied = client.get("/health")
