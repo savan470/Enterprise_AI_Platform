@@ -1,4 +1,6 @@
-from pydantic import SecretStr, field_validator, model_validator
+from decimal import Decimal
+
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,6 +20,14 @@ class Settings(Environment):
     reviewer_api_key: SecretStr
     gemini_api_key: SecretStr | None = None
     gemini_model: str | None = None
+    gemini_free_tier_confirmed: bool = False
+    gemini_input_usd_per_million: Decimal | None = None
+    gemini_output_usd_per_million: Decimal | None = None
+    gemini_price_version: str | None = None
+    gemini_temperature: float = Field(default=0.1, ge=0, le=2)
+    gemini_top_p: float = Field(default=0.9, gt=0, le=1)
+    gemini_max_output_tokens: int = Field(default=1536, ge=128, le=4096)
+    gemini_timeout_seconds: float = Field(default=12, gt=0, le=30)
 
     @field_validator("operator_api_key", "reviewer_api_key")
     @classmethod

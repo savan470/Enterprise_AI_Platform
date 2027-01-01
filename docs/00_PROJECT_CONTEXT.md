@@ -1,5 +1,13 @@
 # Yoho | Two-day build guide
 
+Permanent operating limits from Phase 4 onward apply to every phase.
+Use the Ryzen 7 5800HS (8 cores, 16 threads), 15.4 GiB host RAM and
+7.46 GiB Docker RAM with CPU-only PyTorch. Preserve dependency locks.
+No CUDA, ROCm or DirectML. Use local embedding and retrieval models.
+The monetary budget is zero. Use only confirmed free-tier Gemini with
+no billing changes or paid fallback. Minimize calls and Codex usage.
+Use synthetic or sanitized documents and keep secrets local.
+
 One operator should be able to inspect customer risk, triage a ticket, check an internal policy and authorize a mock CRM change in one browser. Use a local single-user demo with separate operator and reviewer credentials. A training job is never part of an HTTP request.
 
 1. Extract at the repository root. Merge instructions manually if AGENTS.md already exists. Commit this planning baseline before feature work. No application exists in this package.

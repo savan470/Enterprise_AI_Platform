@@ -18,7 +18,7 @@ Track new issues with affected ID, reproduction steps, severity, workaround and 
 |---|---|---|
 |R01 · resolved|Docker Desktop was stopped and the initial loopback port was reserved by Windows. Compose failed to bind.|Started Docker Desktop and changed the local binding to 15432. `docker compose up -d --wait db` reached healthy and migration 001 passed twice including the no-op.|
 |R02 · low, open|Each pytest run warns that Starlette is deprecating httpx in TestClient.|Keep the verified lock. Review the transport during the next approved dependency refresh and rerun both suites to close.|
-|R01 setup, R15 and R22 · high before provider use, open|Gemini credentials, model and approved rates were absent. No two-call probe ran.|Keep calls disabled. With authorization, verify rates and bounds, run the synthetic structured and streaming probes and record the accepted model and cost before use. No Phase 1 dependency.|
+|R01 setup, R15 and R22 · updated in Phase 4|The initial key and rates were absent. The owner later confirmed free-only access. A minimal [structured probe](../reports/document_analysis.md) passed.|No streaming probe in Phase 4. Check tier and quota again before any later live work.|
 |R01 log, R31 · resolved for Phase 0|The initial remote was empty.|[PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1) merged at `2e40d7f`. Later phase PRs remain open.|
 
 The Docker Desktop Python shell uses a private Compose hostname. A host
@@ -58,3 +58,13 @@ They did not prevent any tests or notebook cells from running.
 |R11 · medium, example failure|The supplied urgent refund with labelled name, date and amount was classified as ORDER / change_order. Urgency, masking, date and amount were correct. A shorter refund request mapped correctly.|High synthetic accuracy does not guarantee transfer to multi-entity requests. Review predictions before acting. Evaluate such requests on new independently labelled examples before changing preprocessing.|
 |R14 · high, open assessment gate|The best transformer schedule reached 0.9321 category macro-F1 on the common holdout. Logistic reached 0.9929. The strict improvement requirement failed.|Keep the validation-selected baseline. Short templated requests and only one epoch limit the comparison. Any further model design needs a new independent final evaluation. Do not retune on these 240 examples.|
 |R14 · scoring defect resolved|Duplicate labels during metric assembly interrupted the original job after fitting. The miniature test reproduced the exception.|Corrected the merge and reused all receipts, pilot and frozen selection. The new scoring process, fresh reload and full suites passed. See [progress](10_PROGRESS.md).|
+
+## Phase 4 · 2027-01-01 UTC
+
+|ID and severity|Observation|Impact and recovery|
+|---|---|---|
+|R15 · resolved|Initial multipart tests returned 422 on valid PDFs. The installed Starlette FormData object has no async context manager.|Explicit cleanup in finally. Valid, malformed, scan and oversize tests now pass.|
+|R15 · medium, provider scope|The owner confirmed the project tier. The catalog only establishes availability. The small live JSON probe passed. Full endpoint results were tested offline.|No further live requests in this phase. Reconfirm the free tier after any model, project, key or billing change. Clear confirmation when uncertain. Never enable paid fallback.|
+|R15 · human review required|PII and injection detection are pattern based. A real quote can be ambiguous. Unlabelled names, indirect instructions or protected proxies may evade detection.|Use only fictional or sanitized documents. Review evidence manually. Coverage cannot support automatic hiring or rejection.|
+|R15 · input limits|No OCR. Encrypted, active or malformed PDFs are rejected. Linux parsing is resource constrained. The reservation can exhaust the token cap before the text limit.|Use a shorter sanitized text excerpt or text-layer PDF. Verify the cached tokenizer and usage state before retrying.|
+|R16 · provider reliability|Low temperature and JSON schema cannot guarantee factual output. One repair is permitted within budget.|After a repeated malformed reply expect a sanitized 502. Check aggregate usage by request ID without logging prompts.|

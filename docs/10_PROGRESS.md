@@ -7,8 +7,8 @@ Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f` and Phase 1 
 |0 foundation|R01 and R02 integrated|feat/0-foundation · [PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1)|[Test results](../reports/release.md) and setup below|Complete|
 |1 data|R03–R05 integrated|feat/1-data · [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2)|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Complete|
 |2 models|R06–R10 integrated|feat/2-models · [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)|[Model report](../reports/ml.md), [tests](../reports/release.md)|Complete|
-|3 tickets|R11–R13 pass. R14 comparative gate missed.|feat/3-tickets · local only|[Benchmark](../reports/tickets.md) and [verification](../reports/release.md)|Review limitations before integration|
-|4 documents|Unstarted|—|—|Doc 07 phase 4|
+|3 tickets|Integrated. R14 remains partial.|feat/3-tickets · [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4)|[Benchmark](../reports/tickets.md) and [verification](../reports/release.md)|93.33% DistilBERT accuracy accepted with recorded limitation|
+|4 documents|R15 and R16 implemented locally|feat/4-documents · publication pending|[Analysis](../reports/document_analysis.md), [brief](../reports/transformer.md) and [tests](../reports/release.md)|Review before integration|
 |5 knowledge|Unstarted|—|—|Doc 07 phase 5|
 |6 operations|Unstarted|—|—|Doc 07 phase 6|
 |7 dashboard|Unstarted|—|—|Doc 07 phase 7|
@@ -230,7 +230,7 @@ with `--ff-only` and created `feat/3-tickets` from the merge.
   `ticket-coverage.log`. Loopback PID 2772 verified all six routes and
   stopped. [Release evidence](../reports/release.md).
 
-### Phase 3 PR summary · local only
+### Phase 3 PR summary · integrated
 
 R11 adds protected category and intent prediction with disclosed priority,
 sentiment and entity rules. R12 measures two local embeddings. R13 trains
@@ -239,3 +239,45 @@ but misses the mandated comparative target by 0.0608 macro-F1. The selected
 logistic model also misread the supplied multi-entity refund request.
 All 97 tests passed. Review [results](../reports/tickets.md) and
 [limitations](12_KNOWN_ISSUES.md) before authorizing publication.
+
+## Phase 4 · 2027-01-01 UTC
+
+- Verified clean `feat/3-tickets` at `f1cc614`, the configured GitHub
+  origin and 120 indexed paths. `python -m pytest -q --tb=short` passed
+  all 97 tests before publishing (ignored `tickets-premerge.log`).
+  Pushed the approved branch and merged PR #4 with a merge commit after
+  a clean GitHub status and zero registered checks or statuses.
+  Verified the preserved remote branch, ran `git switch main`,
+  `git pull --ff-only origin main` and `git switch -c feat/4-documents`
+  from `047a602`. No Phase 3 artifact, model or notebook was regenerated.
+- Checked key presence without displaying it. SDK 1.75.0 listed 75 models
+  with the requested model supporting generateContent. Verified structured
+  output and free text rates in Google's documentation. The owner confirmed
+  Free with no linked billing or paid credits. Added the confirmation flag
+  to ignored local settings. One synthetic generation with no retries passed
+  the exact field and quote check. [Preflight receipt](../reports/document_analysis.md).
+- Warmed `tiktoken.get_encoding("cl100k_base")` in ignored
+  `artifacts/tiktoken/`. Ran `python -m scripts.migrate` twice. The first
+  applied 002 and the second reported schema current. Recorded the measured
+  preflight through the restricted role and verified matching usage and audit.
+- The first `python -m pytest -q tests/phase4 -k document` run exposed
+  three multipart failures. The pinned FormData needs explicit close.
+  After fixing cleanup, the filtered suite passed 51 tests. Additional
+  boundary, metering and retry tests brought Phase 4 to 56 passing tests.
+  `python -m pytest -q` passed 153. The full endpoint sample run used
+  FastAPI TestClient with mocked generation for all five synthetic fixtures.
+  [Verification and coverage](../reports/release.md).
+- `python -m pytest -q --cov=app --cov-report=term-missing` passed 153
+  with 99% app coverage. `git diff --cached --check` passed. Checked 135
+  indexed paths and text for local credentials and secret patterns, confirmed
+  ignored logs, weights and environment, and verified that the staged
+  synthetic PDF matches the original bytes.
+
+### Phase 4 PR summary · local only
+
+R15 supports protected PDF and JSON analysis with evidence verification,
+deterministic scoring and reserved usage. R16 adds two examples, schema
+repair controls and a transformer brief. Only the small structured probe
+was live. Endpoint results use provider doubles. Limitations include
+heuristic masking, no OCR, conservative token admission and no guarantee
+of free quota. Review the [handoff](13_HANDOFF.md) before publication.

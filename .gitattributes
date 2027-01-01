@@ -1,3 +1,4 @@
 *.sql text eol=lf
+*.pdf binary
 requirements.txt text eol=lf
 docs/*.lock text eol=lf

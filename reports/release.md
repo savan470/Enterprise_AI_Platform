@@ -1,5 +1,28 @@
 # Verification evidence
 
+## Phase 4 · 2027-01-01 UTC
+
+Local `feat/4-documents` began at [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4)
+merge `047a602`. The owner accepted 93.33% DistilBERT accuracy for
+integration. R14 remains partial and Phase 3 artifacts are unchanged.
+
+|Verification|Outcome|
+|---|---|
+|Before integration|97 passed. Phase 3 remote branch preserved at f1cc614.|
+|Database|Migration 002 applied then schema current. Disposable databases checked concurrency, reservations, reconciliation and restricted grants.|
+|Live SDK only|One catalog lookup and one small structured generation with no retries, 27 prompt and 21 output tokens. Verified exact fields and quote. USD 0 at the confirmed free rate.|
+|Endpoint with simulated Gemini|Four synthetic documents produced 100, 75, 0 and 100. An instruction override gave 422. No generation during automated tests.|
+|Phase 4|56 passed with `python -m pytest -q tests/phase4`.|
+|Regression|153 passed with `python -m pytest -q`, zero failed or skipped.|
+|Coverage|153 passed using `python -m pytest -q --cov=app --cov-report=term-missing`. 2,087 of 2,111 app statements covered (99%). PDF subprocess exercised via HTTP fixtures, outside the parent coverage process.|
+|Route checks|Seven of seven protected routes exercised in the suite. The new document route covered 66 of 67 statements.|
+
+Runs used `--tb=line` to limit failure output. Ignored local logs are
+`documents-phase4.log`, `documents-all.log` and `documents-coverage.log`.
+The existing Starlette TestClient deprecation remains. No full-schema live
+endpoint run or streaming call was made. See [document results](document_analysis.md),
+[technical brief](transformer.md) and [limitations](../docs/12_KNOWN_ISSUES.md).
+
 ## Phase 3 · 2027-01-01 UTC
 
 Branch `feat/3-tickets` from [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)
