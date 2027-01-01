@@ -140,3 +140,6 @@ aliases before counting unique skills. Recompute the percentage with
 half-up integer rounding and render a coverage-only reason locally.
 Unsupported claims and protected traits must never influence scoring.
 No automated employment recommendation.
+
+The owner authorized one pre-merge full-schema document verification.
+It passed without repair. Keep the stack, prices and contract unchanged.

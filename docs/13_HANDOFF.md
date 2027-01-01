@@ -14,7 +14,7 @@ synthetic or sanitized examples. Preserve all Phase 3 results.
 
 The preferred model `gemini-3.1-flash-lite` was listed and passed one
 synthetic structured SDK probe. Owner-confirmed Free project, 48 actual
-tokens, USD 0. Only mocked provider responses were used at the endpoint.
+tokens, USD 0. The pre-merge live endpoint also passed with 503 tokens at zero cost.
 The [analysis report](../reports/document_analysis.md) distinguishes these.
 Keep the tokenizer under `artifacts/tiktoken/`. Migration 002 is current.
 `python -m pytest -q tests/phase4` passed 56. Both full runs passed 153

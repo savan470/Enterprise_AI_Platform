@@ -281,3 +281,7 @@ repair controls and a transformer brief. Only the small structured probe
 was live. Endpoint results use provider doubles. Limitations include
 heuristic masking, no OCR, conservative token admission and no guarantee
 of free quota. Review the [handoff](13_HANDOFF.md) before publication.
+
+Pre-merge verification used one real Gemini request via the authenticated
+endpoint with the synthetic partial PDF. HTTP 200, score 75, verified usage
+and sanitized audit. See [evidence](../reports/document_analysis.md).

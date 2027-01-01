@@ -19,8 +19,9 @@ integration. R14 remains partial and Phase 3 artifacts are unchanged.
 
 Runs used `--tb=line` to limit failure output. Ignored local logs are
 `documents-phase4.log`, `documents-all.log` and `documents-coverage.log`.
-The existing Starlette TestClient deprecation remains. No full-schema live
-endpoint run or streaming call was made. See [document results](document_analysis.md),
+The existing Starlette TestClient deprecation remains. A subsequent real
+Gemini endpoint check passed on the synthetic partial PDF, score 75,
+503 actual tokens and USD 0 with one sanitized audit record. See [document results](document_analysis.md),
 [technical brief](transformer.md) and [limitations](../docs/12_KNOWN_ISSUES.md).
 
 ## Phase 3 · 2027-01-01 UTC

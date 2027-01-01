@@ -6,8 +6,21 @@ The operator-only `POST /analyze/document` route processes a resume or
 employee evaluation, including feedback under `evaluation`. The endpoint
 tests below used **mocked Gemini**. A separate **live SDK preflight**
 checked credentials, structured generation and token metadata. No real
-resume or user document was sent. The full analysis schema has yet to be
-exercised against the live provider.
+resume or user document was sent. A subsequent live endpoint check used
+the same synthetic PDF as the offline example.
+
+### Live endpoint verification before integration
+
+FastAPI TestClient submitted [partial.pdf](document_samples/partial.pdf)
+to the real authenticated application with the configured Gemini adapter
+and PostgreSQL. Request `4ac4afdb-b581-4333-9272-765de4a7b0cb` returned 200.
+The complete schema validated on the first attempt. The live quotes were
+“Python”, “FastAPI” and “PostgreSQL”. No years were asserted and the gap
+was Docker. The local score was 75 for three of four distinct skills.
+The reconciled usage row showed 308 input and 195 output tokens, 503 total,
+USD 0, estimated false. The matching allowed audit row held only status,
+failure code, model version, estimate, timing and spend. Neither input nor
+credentials were present. This check is separate from the mocked cases.
 
 ### Live preflight
 
