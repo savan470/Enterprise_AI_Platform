@@ -1,0 +1,21 @@
+id,user_input,reference,expected_source,page
+G01,How much annual leave do full-time staff receive?,20 working days per calendar year.,leave.pdf,1
+G02,How much unused leave can roll over and when does it expire?,"Up to five days, expiring March 31 of the next year.",carry.docx,1
+G03,What is the domestic hotel limit including taxes?,INR 4500 per night including taxes.,travel.csv,1
+G04,Can I expense a meal without a receipt?,Only meals up to INR 300 qualify without a receipt.,meals.txt,1
+G05,How long after a trip can I file expenses?,Within 14 calendar days after return.,expenses.pdf,1
+G06,Who approves an extra remote day?,The employee's line manager.,remote.docx,1
+G07,When must access be removed after separation?,Within four hours of the effective separation time.,access.csv,1
+G08,Where and when should I report a suspected data leak?,Notify the security desk within 15 minutes.,incident.txt,1
+G09,When is an unopened item eligible for return?,Within 30 calendar days of delivery.,refund.pdf,1
+G10,When must a critical outage be acknowledged?,"Within 15 minutes, including weekends.",sla.docx,1
+G11,What are the standard invoice payment terms?,30 days from invoice date.,invoice.csv,1
+G12,Who must approve a purchase above INR 50000?,Both the department head and finance controller.,purchase.txt,1
+G13,How long are closed ticket attachments kept?,90 days after closure.,retention.pdf,1
+G14,How often is a restore drill required?,Once per quarter.,backup.docx,1
+G15,When must new hires complete privacy training?,Within ten working days of joining.,training.csv,1
+G16,Where should a departing employee return a laptop?,To the IT asset desk.,equipment.txt,1
+G17,What discount can sales approve without a manager?,Up to 8 percent.,discount.pdf,1
+G18,Who takes over an unresolved critical outage after one hour?,The duty incident manager.,escalation.docx,1
+G19,When is the probation review scheduled?,At the end of month three.,probation.csv,1
+G20,What must happen before a vendor receives customer data?,A signed data processing agreement and security review are required.,vendor.txt,1

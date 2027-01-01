@@ -1,0 +1,5 @@
+# Working agreement
+
+Read docs/00_PROJECT_CONTEXT.md, 07_IMPLEMENTATION_PLAN, 10_PROGRESS, 11_DECISIONS, 12_KNOWN_ISSUES, 13_HANDOFF and 14_REQUIREMENT_TRACEABILITY in docs/ plus the phase references before editing. Inspect git status, source, migrations and tests. Preserve unrelated changes. Implement only the assigned phase. Reuse services, schemas and fixtures. Follow 02_SYSTEM_DESIGN and 05_API_CONTRACTS. Record a blocker, rationale, impact and migration in 11 before changing the stack or a contract.
+
+Never expose credentials or sensitive inputs in source, browser bundles, commits, outputs or logs. Require authorization for external effects. Keep mocked business writes behind approval. Never invent metrics, results, PRs or evidence. Preserve earlier behavior and run relevant tests plus regressions before declaring completion. On every phase update docs 10–14 with actual commands, outcomes, decisions (including unchanged), issues, next action and requirement evidence. Leave failed or unrun checks open. Use one feature branch per phase. Never overwrite history.
