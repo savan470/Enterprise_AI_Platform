@@ -15,6 +15,6 @@ htmlcov/
 *.key
 .cache/
 artifacts/
-data/
+/data/
 reports/answers.jsonl
 .local/

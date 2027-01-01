@@ -28,3 +28,25 @@ Give the runtime login read access to the migration ledger and insert/select
 on audit. Grant further access only when a later phase needs it. Missing
 optional capabilities keep health degraded. Model cache files alone do
 not establish readiness. See [verification](10_PROGRESS.md).
+
+## Phase 1 · 2027-01-01 UTC
+
+D01–D08, the approved stack, schema and API remain unchanged. Both UCI
+transfers were very slow. The official ZIP local header identifies a stored
+23,715,344-byte workbook with CRC32 2434563813. A public workbook at a
+fixed [Git revision](https://github.com/mrinmaisharma/Online-Retail-Dataset/tree/86f29b80be8887d6af5c5b603864e7cf2fe3caf0)
+matches that size and CRC. Use this mirror with a pinned SHA-256 and record
+both locations. A complete direct UCI transfer can replace it after comparing
+the workbook digest. No schema or data migration is needed. Keep all four
+snapshots local, including the HR mirror with unspecified licensing.
+
+Use the setup connection for the offline transactional load. The runtime
+reads only aggregate files after checking DB readiness. No additional SQL
+grants. The isolated demo records are excluded from population metrics and
+split IDs. Keep the raw Bitext candidates for Phase 3 grouping.
+
+The first database check found four positive prices stored as zero at the
+approved two-decimal scale. Round half up in decimal before filtering,
+quarantine the four rows, and reconcile in integer pence. No change to
+numeric(12,2). Reimport preserved GBP 8,911,407.90 and left zero nonpositive
+sales. See [the regression](../tests/phase1/test_ingest.py).

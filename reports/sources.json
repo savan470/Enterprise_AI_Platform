@@ -1,0 +1,72 @@
+{
+  "bitext.csv": {
+    "url": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/430d1a89bd93bd1fa23c16f29dd53e73f0087443/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+    "fetched_utc": "2027-01-01T06:28:39.678526+00:00",
+    "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+    "bytes": 19202474,
+    "download_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+    "subset_sha256": "037bb7989ea02e5a03e19614e04fb00d80a06c0318655519d95d1d8fa44693c3",
+    "rows": 26872,
+    "columns": [
+      "instruction",
+      "category",
+      "intent"
+    ],
+    "license": "Bitext CDLA-Sharing-1.0",
+    "source_type": "synthetic support"
+  },
+  "hr.csv": {
+    "url": "https://raw.githubusercontent.com/sg2403gupta/IBM-HR-Employees-Analytics-Dashboard/f82d9eb28bd4a26fb8e410f035f0e3871745c1a0/Original-Dataset/WA_Fn-UseC_-HR-Employee-Attrition.csv",
+    "fetched_utc": "2027-01-01T06:28:45.995038+00:00",
+    "sha256": "e9f55fbf0a5c058306225d131311e135379d82ad0c94c33738ec75b9a179db9c",
+    "bytes": 226506,
+    "download_sha256": "e9f55fbf0a5c058306225d131311e135379d82ad0c94c33738ec75b9a179db9c",
+    "rows": 1470,
+    "columns": [
+      "EmployeeNumber",
+      "Department",
+      "JobRole"
+    ],
+    "license": "IBM HR mirror by sg2403gupta, no repository license declared, local only",
+    "source_type": "synthetic sample"
+  },
+  "retail.xlsx": {
+    "url": "https://raw.githubusercontent.com/mrinmaisharma/Online-Retail-Dataset/86f29b80be8887d6af5c5b603864e7cf2fe3caf0/OnlineRetail.xlsx",
+    "fetched_utc": "2027-01-01T06:36:53.871938+00:00",
+    "sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "bytes": 23715344,
+    "download_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "original_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "rows": 541909,
+    "columns": [
+      "InvoiceNo",
+      "StockCode",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "license": "Daqing Chen, UCI Online Retail, doi:10.24432/C5BW33, CC BY 4.0",
+    "source_type": "transactions"
+  },
+  "telco.csv": {
+    "url": "https://raw.githubusercontent.com/IBM-Labs/telco-customer-churn-on-icp4d/d5371f5d83a446ad5673cbcca3b814b926491f8a/data/Telco-Customer-Churn.csv",
+    "fetched_utc": "2027-01-01T06:31:24.978325+00:00",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "bytes": 970457,
+    "download_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows": 7043,
+    "columns": [
+      "customerID",
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges",
+      "Contract",
+      "InternetService",
+      "Churn"
+    ],
+    "license": "IBM Labs repository Apache-2.0, dataset terms not separately confirmed",
+    "source_type": "public sample"
+  }
+}
