@@ -25,15 +25,22 @@ class RateLimits:
         self.windows: dict[str, deque] = {}
 
     def check(self, identity: str, *, generation: bool = False) -> int:
+        limits = [(identity, 30)]
+        if generation:
+            limits.append(("generation:" + identity, 5))
+        return self._charge(limits)
+
+    def check_generation(self, identity):
+        """Additional generation check after parsing optional search flags."""
+        return self._charge([("generation:" + identity, 5)])
+
+    def _charge(self, limits):
         now = self.clock()
         for name, window in list(self.windows.items()):
             while window and window[0] <= now - 60:
                 window.popleft()
             if not window:
                 del self.windows[name]
-        limits = [(identity, 30)]
-        if generation:
-            limits.append(("generation:" + identity, 5))
         retry = 0
         for name, cap in limits:
             window = self.windows.setdefault(name, deque())

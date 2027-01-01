@@ -62,3 +62,10 @@ class Ledger:
                  usage.cost(self.settings), key))
             if row.rowcount != 1:
                 raise RuntimeError("Reservation lost")
+
+    def totals(self, request_id):
+        with self.database.connect() as conn:
+            row = conn.execute("""SELECT coalesce(sum(input_tokens),0), coalesce(sum(output_tokens),0),
+                coalesce(sum(cost_usd),0), coalesce(bool_or(estimated),false)
+                FROM usage WHERE request_id=%s""", (request_id,)).fetchone()
+        return dict(input_tokens=row[0], output_tokens=row[1], cost_usd=float(row[2]), estimated=row[3])

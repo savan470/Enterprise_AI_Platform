@@ -1,0 +1,18 @@
+{
+  "generation": "0f76dbc09796a4fa6ce76dc44ab3c9e8b09fc749eddd65215c8a2a01853cf9ec",
+  "freeze": "f2b142d9073fc146726293211202d5580864577bb95ceca344457eef10efc6d3",
+  "restored_sessions": 20,
+  "verified_cited_spans": 20,
+  "expected_source_and_page": 20,
+  "reference_substrings": 20,
+  "reconciled_requests": 20,
+  "allowed_audits": 20,
+  "input_tokens": 6675,
+  "output_tokens": 520,
+  "cost_usd": 0.0,
+  "mean_first_delta_ms": 1572.9721840499224,
+  "mean_response_ms": 1616.5091885497532,
+  "rewrite": "How many can I carry forward? (unused annual leave days)",
+  "first_source": "carry.docx",
+  "fixture_hyde_source": "carry.docx"
+}

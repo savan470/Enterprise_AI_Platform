@@ -31,8 +31,13 @@ async def health(request: Request) -> Health:
     if not await run_in_threadpool(request.app.state.db.ready):
         raise HTTPException(503)
     settings = request.app.state.settings
+    indexed = bool(request.app.state.index.generation)
+    loaded = len(request.app.state.registry.loaded) == 3
+    configured = bool(settings.gemini_api_key and settings.gemini_model)
+    ready = indexed and loaded and configured and request.app.state.tickets.ready
     return Health(
-        status="degraded", db="ready", index="unavailable",
-        models="ready" if len(request.app.state.registry.loaded) == 3 else "unavailable",
-        llm="configured" if settings.gemini_api_key and settings.gemini_model else "unavailable",
+        status="ok" if ready else "degraded", db="ready",
+        index="ready" if indexed else "unavailable",
+        models="ready" if loaded else "unavailable",
+        llm="configured" if configured else "unavailable",
     )

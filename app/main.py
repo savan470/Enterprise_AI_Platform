@@ -15,6 +15,7 @@ from app.api.analytics import router as analytics_router
 from app.api.document import router as document_router
 from app.api.errors import failure
 from app.api.health import router
+from app.api.knowledge import router as knowledge_router
 from app.api.predict import router as predict_router
 from app.api.ticket import router as ticket_router
 from app.config import Settings
@@ -22,6 +23,8 @@ from app.db import Database
 from app.llm.service import GenerationService
 from app.ml.registry import ROOT, Registry
 from app.nlp.service import TicketService
+from app.rag.index import Index
+from app.rag.memory import Conversations
 from app.security import RateLimits, authenticate
 
 logger = logging.getLogger("yoho.audit")
@@ -40,6 +43,13 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         app.state.registry = await run_in_threadpool(Registry, model_root)
         app.state.tickets = await run_in_threadpool(TicketService, model_root.parent / "nlp")
         app.state.generation = GenerationService(config, app.state.db)
+        app.state.conversations = Conversations(app.state.db)
+        app.state.index = Index(model_root.parent / "knowledge", app.state.db,
+                                threshold=config.rag_min_logit)
+        try:
+            await run_in_threadpool(app.state.index.open)
+        except Exception:
+            logger.warning("Knowledge index unavailable or already owned")
         if not await run_in_threadpool(app.state.db.ready):
             logger.warning("Database unavailable or migrations pending at startup")
         # Uvicorn's default access log includes untrusted query strings.
@@ -50,6 +60,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
             yield
         finally:
             access.disabled = previous
+            await run_in_threadpool(app.state.index.close)
             await app.state.generation.close()
 
     app = FastAPI(lifespan=lifespan, openapi_url=None, redirect_slashes=False)
@@ -58,6 +69,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
     app.include_router(predict_router)
     app.include_router(ticket_router)
     app.include_router(document_router)
+    app.include_router(knowledge_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
@@ -75,7 +87,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         request.state.actor = actor
         address = request.client.host if request.client else "unknown"
         generation = (actor == "operator" and request.method == "POST"
-                      and request.scope["path"] == "/analyze/document")
+                      and request.scope["path"] in {"/analyze/document","/chat"})
         retry = app.state.limits.check(actor or "ip:" + address, generation=generation)
         if retry:
             response = failure(request, 429, retry)
@@ -91,6 +103,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         # credentials and exception messages must never reach the audit trail.
         event = getattr(request.scope.get("route"), "name", "http")
         if request.scope["path"] in {"/health", "/analytics", "/analyze/document", "/predict/churn",
+                                    "/documents/ingest", "/search", "/chat",
                                     "/predict/revenue", "/predict/segment", "/predict/ticket"}:
             event = request.scope["path"][1:]
         outcome = "allowed" if response.status_code < 400 else "denied"
@@ -117,7 +130,10 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
                 "event": event, "outcome": outcome, "audit_persisted": False, **details,
             }))
         response.headers["X-Request-ID"] = str(request_id)
-        response.headers["Cache-Control"] = "no-store"
+        if response.headers.get("content-type","").startswith("text/event-stream"):
+            response.headers["Cache-Control"] = "no-cache, no-store"
+        else:
+            response.headers["Cache-Control"] = "no-store"
         return response
 
     return app

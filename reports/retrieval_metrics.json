@@ -1,0 +1,1014 @@
+{
+  "generation": "0f76dbc09796a4fa6ce76dc44ab3c9e8b09fc749eddd65215c8a2a01853cf9ec",
+  "chunks": 85,
+  "documents": 50,
+  "calibration": {
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "generation": "0f76dbc09796a4fa6ce76dc44ab3c9e8b09fc749eddd65215c8a2a01853cf9ec",
+    "probes": [
+      {
+        "query": "What is the IT shift handover code?",
+        "expected": true,
+        "top": 7.36806583404541
+      },
+      {
+        "query": "How does the sales quality checklist verify proposals?",
+        "expected": true,
+        "top": 7.101208686828613
+      },
+      {
+        "query": "Which records does the HR role directory use?",
+        "expected": true,
+        "top": 5.641504287719727
+      },
+      {
+        "query": "How does support review monthly bottlenecks?",
+        "expected": true,
+        "top": 7.909842491149902
+      },
+      {
+        "query": "What should the finance team do during a shift handover?",
+        "expected": true,
+        "top": 3.640538215637207
+      },
+      {
+        "query": "What is the lunar allowance for staff?",
+        "expected": false,
+        "top": -3.1931774616241455
+      },
+      {
+        "query": "How do I renew a fishing permit?",
+        "expected": false,
+        "top": -100.0
+      },
+      {
+        "query": "What is the policy on free concert tickets?",
+        "expected": false,
+        "top": -4.547369956970215
+      },
+      {
+        "query": "Can we claim expenses for a submarine expedition?",
+        "expected": false,
+        "top": -10.672119140625
+      },
+      {
+        "query": "Do you offer pet insurance for parrots?",
+        "expected": false,
+        "top": -11.216324806213379
+      }
+    ],
+    "threshold": 0.0,
+    "correct": 10
+  },
+  "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "golden_sha256": "831418f558c97b76786199c271bf8bb29a5238ef885bd3dfc8b2325a2731be6c",
+  "queries": [
+    {
+      "id": "G01",
+      "expected": "leave.pdf",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5372960004024208,
+          "sources": [
+            "leave.pdf",
+            "carry.docx",
+            "leave.pdf",
+            "remote.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 35.77634599969315,
+          "sources": [
+            "leave.pdf",
+            "carry.docx",
+            "hr-handover-guide.docx",
+            "hr-handover-guide.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 36.34617599891499,
+          "sources": [
+            "leave.pdf",
+            "carry.docx",
+            "leave.pdf",
+            "carry.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 404.965824998726,
+          "sources": [
+            "leave.pdf",
+            "carry.docx",
+            "leave.pdf",
+            "carry.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "expected": "carry.docx",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.7785460002196487,
+          "sources": [
+            "carry.docx",
+            "carry.docx",
+            "leave.pdf",
+            "discount.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 42.578169999615056,
+          "sources": [
+            "carry.docx",
+            "carry.docx",
+            "leave.pdf",
+            "access.csv"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 43.38922900024045,
+          "sources": [
+            "carry.docx",
+            "carry.docx",
+            "leave.pdf",
+            "it-role-directory.csv"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 414.3945249998069,
+          "sources": [
+            "carry.docx",
+            "carry.docx",
+            "leave.pdf",
+            "leave.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "expected": "travel.csv",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5532969989872072,
+          "sources": [
+            "travel.csv",
+            "travel.csv",
+            "sla.docx",
+            "carry.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 33.62165900034597,
+          "sources": [
+            "travel.csv",
+            "travel.csv",
+            "expenses.pdf",
+            "meals.txt"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 34.20654799811018,
+          "sources": [
+            "travel.csv",
+            "travel.csv",
+            "carry.docx",
+            "sales-handover-guide.txt"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 403.1068039985257,
+          "sources": [
+            "travel.csv",
+            "travel.csv",
+            "sla.docx",
+            "probation.csv"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G04",
+      "expected": "meals.txt",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5320159998518648,
+          "sources": [
+            "meals.txt",
+            "discount.pdf",
+            "meals.txt",
+            "expenses.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 31.9358970009489,
+          "sources": [
+            "meals.txt",
+            "meals.txt",
+            "equipment.txt",
+            "refund.pdf"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 32.49877300186199,
+          "sources": [
+            "meals.txt",
+            "meals.txt",
+            "equipment.txt",
+            "expenses.pdf"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 378.6267100022087,
+          "sources": [
+            "meals.txt",
+            "meals.txt",
+            "travel.csv",
+            "expenses.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G05",
+      "expected": "expenses.pdf",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5651299998135073,
+          "sources": [
+            "expenses.pdf",
+            "discount.pdf",
+            "travel.csv",
+            "expenses.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 31.203807000565575,
+          "sources": [
+            "expenses.pdf",
+            "travel.csv",
+            "expenses.pdf",
+            "leave.pdf"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 31.800118000319344,
+          "sources": [
+            "expenses.pdf",
+            "travel.csv",
+            "expenses.pdf",
+            "carry.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 396.14634000099613,
+          "sources": [
+            "expenses.pdf",
+            "expenses.pdf",
+            "travel.csv",
+            "retention.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G06",
+      "expected": "remote.docx",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5987360000290209,
+          "sources": [
+            "remote.docx",
+            "remote.docx",
+            "support-handover-guide.docx",
+            "it-handover-guide.txt"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 59.33882199860818,
+          "sources": [
+            "remote.docx",
+            "sla.docx",
+            "hr-handover-guide.docx",
+            "hr-onboarding-checklist.csv"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 59.969940997689264,
+          "sources": [
+            "remote.docx",
+            "refund.pdf",
+            "sales-handover-guide.txt",
+            "access.csv"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 405.4607039979601,
+          "sources": [
+            "remote.docx",
+            "remote.docx",
+            "refund.pdf",
+            "sla.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G07",
+      "expected": "access.csv",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5018170013499912,
+          "sources": [
+            "access.csv",
+            "access.csv",
+            "remote.docx",
+            "sla.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 31.873490999714704,
+          "sources": [
+            "access.csv",
+            "access.csv",
+            "finance-handover-guide.txt",
+            "carry.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 32.40737000123772,
+          "sources": [
+            "access.csv",
+            "access.csv",
+            "retention.pdf",
+            "equipment.txt"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 379.5885850013292,
+          "sources": [
+            "access.csv",
+            "access.csv",
+            "retention.pdf",
+            "sla.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G08",
+      "expected": "incident.txt",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5900090000068303,
+          "sources": [
+            "incident.txt",
+            "incident.txt",
+            "vendor.txt",
+            "vendor.txt"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 32.03817099893058,
+          "sources": [
+            "incident.txt",
+            "incident.txt",
+            "vendor.txt",
+            "vendor.txt"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 32.66224599974521,
+          "sources": [
+            "incident.txt",
+            "incident.txt",
+            "vendor.txt",
+            "vendor.txt"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 318.1436789982399,
+          "sources": [
+            "incident.txt",
+            "incident.txt",
+            "vendor.txt",
+            "vendor.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G09",
+      "expected": "refund.pdf",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5358529997465666,
+          "sources": [
+            "refund.pdf",
+            "refund.pdf",
+            "equipment.txt",
+            "expenses.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 32.53312100059702,
+          "sources": [
+            "refund.pdf",
+            "refund.pdf",
+            "equipment.txt",
+            "carry.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 33.098632000474026,
+          "sources": [
+            "refund.pdf",
+            "refund.pdf",
+            "equipment.txt",
+            "expenses.pdf"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 383.41910900089715,
+          "sources": [
+            "refund.pdf",
+            "refund.pdf",
+            "equipment.txt",
+            "carry.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G10",
+      "expected": "sla.docx",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5199419993004994,
+          "sources": [
+            "sla.docx",
+            "escalation.docx",
+            "sla.docx",
+            "escalation.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 30.852273001073627,
+          "sources": [
+            "sla.docx",
+            "escalation.docx",
+            "sla.docx",
+            "escalation.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 31.404307001139387,
+          "sources": [
+            "sla.docx",
+            "escalation.docx",
+            "escalation.docx",
+            "sla.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 418.7737600004766,
+          "sources": [
+            "sla.docx",
+            "sla.docx",
+            "escalation.docx",
+            "escalation.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G11",
+      "expected": "invoice.csv",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.742424999771174,
+          "sources": [
+            "invoice.csv",
+            "invoice.csv",
+            "travel.csv",
+            "retention.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 32.68992099947354,
+          "sources": [
+            "invoice.csv",
+            "invoice.csv",
+            "finance-operating-glossary.docx",
+            "sales-operating-glossary.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 33.46594199865649,
+          "sources": [
+            "invoice.csv",
+            "invoice.csv",
+            "travel.csv",
+            "sales-handover-guide.txt"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 383.1897259969992,
+          "sources": [
+            "invoice.csv",
+            "invoice.csv",
+            "travel.csv",
+            "purchase.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G12",
+      "expected": "purchase.txt",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5216549998294795,
+          "sources": [
+            "purchase.txt",
+            "meals.txt",
+            "discount.pdf",
+            "equipment.txt"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 38.827529999252874,
+          "sources": [
+            "purchase.txt",
+            "discount.pdf",
+            "purchase.txt",
+            "sales-onboarding-checklist.pdf"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 39.382769999065204,
+          "sources": [
+            "purchase.txt",
+            "discount.pdf",
+            "meals.txt",
+            "sales-operating-glossary.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 426.66794899923843,
+          "sources": [
+            "purchase.txt",
+            "meals.txt",
+            "travel.csv",
+            "purchase.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G13",
+      "expected": "retention.pdf",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.4992119993403321,
+          "sources": [
+            "retention.pdf",
+            "retention.pdf",
+            "remote.docx",
+            "invoice.csv"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 32.72496899990074,
+          "sources": [
+            "retention.pdf",
+            "retention.pdf",
+            "carry.docx",
+            "refund.pdf"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 33.24981099831348,
+          "sources": [
+            "retention.pdf",
+            "retention.pdf",
+            "sales-handover-guide.txt",
+            "invoice.csv"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 385.9055029988667,
+          "sources": [
+            "retention.pdf",
+            "retention.pdf",
+            "expenses.pdf",
+            "refund.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G14",
+      "expected": "backup.docx",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.4946629996993579,
+          "sources": [
+            "backup.docx",
+            "backup.docx",
+            "vendor.txt",
+            "remote.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 32.16132200032007,
+          "sources": [
+            "backup.docx",
+            "backup.docx",
+            "it-monthly-review.docx",
+            "refund.pdf"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 32.686645001376746,
+          "sources": [
+            "backup.docx",
+            "backup.docx",
+            "refund.pdf",
+            "it-handover-guide.txt"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 379.39335600094637,
+          "sources": [
+            "backup.docx",
+            "backup.docx",
+            "refund.pdf",
+            "carry.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G15",
+      "expected": "training.csv",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.47644699952797964,
+          "sources": [
+            "training.csv",
+            "training.csv",
+            "sales-onboarding-checklist.pdf",
+            "finance-onboarding-checklist.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 30.83416799927363,
+          "sources": [
+            "training.csv",
+            "training.csv",
+            "hr-onboarding-checklist.csv",
+            "remote.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 31.3408639995032,
+          "sources": [
+            "training.csv",
+            "training.csv",
+            "hr-onboarding-checklist.csv",
+            "it-onboarding-checklist.pdf"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 363.1038929997885,
+          "sources": [
+            "training.csv",
+            "training.csv",
+            "hr-onboarding-checklist.csv",
+            "support-onboarding-checklist.csv"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G16",
+      "expected": "equipment.txt",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5688780001946725,
+          "sources": [
+            "equipment.txt",
+            "equipment.txt",
+            "access.csv",
+            "refund.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 38.36474899981113,
+          "sources": [
+            "equipment.txt",
+            "equipment.txt",
+            "refund.pdf",
+            "escalation.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 38.966471000094316,
+          "sources": [
+            "equipment.txt",
+            "equipment.txt",
+            "refund.pdf",
+            "carry.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 397.69739499934076,
+          "sources": [
+            "equipment.txt",
+            "equipment.txt",
+            "access.csv",
+            "refund.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G17",
+      "expected": "discount.pdf",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5335690002539195,
+          "sources": [
+            "discount.pdf",
+            "discount.pdf",
+            "sales-operating-glossary.docx",
+            "sales-quality-checklist.pdf"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 30.599817999245715,
+          "sources": [
+            "discount.pdf",
+            "discount.pdf",
+            "sales-operating-glossary.docx",
+            "purchase.txt"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 31.158755999058485,
+          "sources": [
+            "discount.pdf",
+            "discount.pdf",
+            "sales-operating-glossary.docx",
+            "sales-quality-checklist.pdf"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 390.2011609989131,
+          "sources": [
+            "discount.pdf",
+            "discount.pdf",
+            "meals.txt",
+            "sales-handover-guide.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G18",
+      "expected": "escalation.docx",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.8666379999340279,
+          "sources": [
+            "escalation.docx",
+            "sla.docx",
+            "sla.docx",
+            "escalation.docx"
+          ]
+        },
+        "vector": {
+          "rank": 2,
+          "latency_ms": 58.19947300005879,
+          "sources": [
+            "sla.docx",
+            "escalation.docx",
+            "escalation.docx",
+            "sla.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 59.098865000123624,
+          "sources": [
+            "escalation.docx",
+            "sla.docx",
+            "escalation.docx",
+            "sla.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 428.3333940002194,
+          "sources": [
+            "escalation.docx",
+            "sla.docx",
+            "escalation.docx",
+            "sla.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G19",
+      "expected": "probation.csv",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5514940003195079,
+          "sources": [
+            "probation.csv",
+            "probation.csv",
+            "sales-handover-guide.txt",
+            "hr-handover-guide.docx"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 31.27219100133516,
+          "sources": [
+            "probation.csv",
+            "probation.csv",
+            "sla.docx",
+            "it-monthly-review.docx"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 31.855427001573844,
+          "sources": [
+            "probation.csv",
+            "probation.csv",
+            "it-monthly-review.docx",
+            "carry.docx"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 364.975027001492,
+          "sources": [
+            "probation.csv",
+            "probation.csv",
+            "carry.docx",
+            "sla.docx"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G20",
+      "expected": "vendor.txt",
+      "methods": {
+        "bm25": {
+          "rank": 1,
+          "latency_ms": 0.5540990005101776,
+          "sources": [
+            "vendor.txt",
+            "vendor.txt",
+            "equipment.txt",
+            "incident.txt"
+          ]
+        },
+        "vector": {
+          "rank": 1,
+          "latency_ms": 36.554795000483864,
+          "sources": [
+            "vendor.txt",
+            "vendor.txt",
+            "refund.pdf",
+            "purchase.txt"
+          ]
+        },
+        "rrf": {
+          "rank": 1,
+          "latency_ms": 37.137901001187856,
+          "sources": [
+            "vendor.txt",
+            "vendor.txt",
+            "equipment.txt",
+            "refund.pdf"
+          ]
+        },
+        "reranked": {
+          "rank": 1,
+          "latency_ms": 390.80066400129,
+          "sources": [
+            "vendor.txt",
+            "vendor.txt",
+            "support-handover-guide.docx",
+            "support-handover-guide.docx"
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "bm25": {
+      "hit1": 1,
+      "hit4": 1,
+      "mrr": 1.0,
+      "latency_ms": 0.5760860999544093
+    },
+    "vector": {
+      "hit1": 0.95,
+      "hit4": 1,
+      "mrr": 0.975,
+      "latency_ms": 36.199034649962414
+    },
+    "rrf": {
+      "hit1": 1,
+      "hit4": 1,
+      "mrr": 1.0,
+      "latency_ms": 36.80633959993429
+    },
+    "reranked": {
+      "hit1": 1,
+      "hit4": 1,
+      "mrr": 1.0,
+      "latency_ms": 390.64470544981305
+    }
+  },
+  "overlaps": 35
+}
