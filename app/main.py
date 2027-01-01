@@ -12,12 +12,14 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 
 from app.api.analytics import router as analytics_router
+from app.api.document import router as document_router
 from app.api.errors import failure
 from app.api.health import router
 from app.api.predict import router as predict_router
 from app.api.ticket import router as ticket_router
 from app.config import Settings
 from app.db import Database
+from app.llm.service import GenerationService
 from app.ml.registry import ROOT, Registry
 from app.nlp.service import TicketService
 from app.security import RateLimits, authenticate
@@ -37,6 +39,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         app.state.limits = RateLimits(clock)
         app.state.registry = await run_in_threadpool(Registry, model_root)
         app.state.tickets = await run_in_threadpool(TicketService, model_root.parent / "nlp")
+        app.state.generation = GenerationService(config, app.state.db)
         if not await run_in_threadpool(app.state.db.ready):
             logger.warning("Database unavailable or migrations pending at startup")
         # Uvicorn's default access log includes untrusted query strings.
@@ -47,12 +50,14 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
             yield
         finally:
             access.disabled = previous
+            await app.state.generation.close()
 
     app = FastAPI(lifespan=lifespan, openapi_url=None, redirect_slashes=False)
     app.include_router(router)
     app.include_router(analytics_router)
     app.include_router(predict_router)
     app.include_router(ticket_router)
+    app.include_router(document_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
@@ -69,7 +74,9 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         actor = authenticate(request.headers.getlist("x-api-key"), app.state.settings)
         request.state.actor = actor
         address = request.client.host if request.client else "unknown"
-        retry = app.state.limits.check(actor or "ip:" + address)
+        generation = (actor == "operator" and request.method == "POST"
+                      and request.scope["path"] == "/analyze/document")
+        retry = app.state.limits.check(actor or "ip:" + address, generation=generation)
         if retry:
             response = failure(request, 429, retry)
         elif not actor:
@@ -83,7 +90,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         # Use only registered operation names. Paths, query strings, bodies,
         # credentials and exception messages must never reach the audit trail.
         event = getattr(request.scope.get("route"), "name", "http")
-        if request.scope["path"] in {"/health", "/analytics", "/predict/churn",
+        if request.scope["path"] in {"/health", "/analytics", "/analyze/document", "/predict/churn",
                                     "/predict/revenue", "/predict/segment", "/predict/ticket"}:
             event = request.scope["path"][1:]
         outcome = "allowed" if response.status_code < 400 else "denied"
@@ -93,6 +100,8 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
             "latency_ms": round((monotonic() - started) * 1000, 2),
             "model_version": getattr(request.state, "model_version", None), "spent_usd": 0,
         }
+        if hasattr(request.state, "input_estimate"):
+            details["estimated_input_tokens"] = request.state.input_estimate
         try:
             await run_in_threadpool(
                 app.state.db.audit, request_id, actor or "anonymous", event, outcome, details

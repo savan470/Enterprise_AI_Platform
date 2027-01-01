@@ -109,3 +109,37 @@ Keep task-specific readiness and load the selected models once per worker.
   Compare the same three grouped folds before scoring the better transformer
   configuration. Only mean development macro-F1 controls deployment.
   Preserve the full logistic grid. Store the choice before holdout scoring.
+
+## Phase 4 · Document analysis
+
+The owner permanently limits this workstation to the Ryzen 7 5800HS
+(8 cores, 16 threads), 15.4 GiB host RAM, 7.46 GiB container and locked
+CPU-only Torch. No CUDA, ROCm, DirectML, new dependencies, paid usage,
+billing changes or automatic model switching. Use local embeddings and
+retrieval in future phases. Keep external calls minimal and synthetic or
+sanitized. Preserve Phase 3 artifacts and the partial R14 status.
+
+The owner confirmed that the configured project's AI Studio tier is Free
+without linked billing or paid credits. Google lists free standard text
+input and output for the selected model. A single SDK structured probe
+passed. This supersedes the planned paid allowance and two-call probe.
+Do not run streaming experiments in Phase 4. Block generation unless
+the free-only configuration, explicit confirmation and zero prices agree.
+Recheck the tier after any key, project or model change.
+
+The runtime role lacked access to the existing usage ledger. Without it
+the service cannot reserve or reconcile tokens. Migration 002 adds only
+the required ledger privileges, request/attempt uniqueness and a request
+lookup path. No changes to the previous migration, audit rights, stack or
+response contract. Use a short transaction per reservation or settlement.
+No DB lock crosses a network call. Keep uncertain reservations charged
+against the request token cap. Zero USD still requires accounting.
+
+Feedback uses the existing evaluation kind. Normalize case and controlled
+aliases before counting unique skills. Recompute the percentage with
+half-up integer rounding and render a coverage-only reason locally.
+Unsupported claims and protected traits must never influence scoring.
+No automated employment recommendation.
+
+The owner authorized one pre-merge full-schema document verification.
+It passed without repair. Keep the stack, prices and contract unchanged.

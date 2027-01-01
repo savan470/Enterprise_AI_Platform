@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 3
+# Yoho customer intelligence · Phase 4
 
-The local service exposes protected health, analytics and four prediction endpoints. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected health, analytics, four prediction endpoints and document analysis. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -129,7 +129,7 @@ print(response.status_code, response.json())
 PY
 ```
 
-Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit is for later routes. Limits reset on restart.
+Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three Phase 2 bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit applies to document analysis. Limits reset on restart.
 
 ### Score locally
 
@@ -217,6 +217,69 @@ Category and intent use independent models. Priority, sentiment and
 entity spans are rules. Person values are masked. ISO dates and currency
 amounts are returned as specified in the contract. Avoid real personal
 information. No ticket is written to the business database.
+
+## Phase 4 · Structured document analysis
+
+Use the existing Linux core shell and PostgreSQL. Apply migration 002 and
+warm the tokenizer once from the repository root. The first tokenizer
+setup may fetch its public vocabulary. Keep the cache under ignored artifacts.
+
+```bash
+source .core/bin/activate
+python -m scripts.migrate
+export TIKTOKEN_CACHE_DIR=artifacts/tiktoken
+python -c 'import tiktoken; tiktoken.get_encoding("cl100k_base")'
+python -m pytest -q tests/phase4
+python -m pytest -q
+python -m pytest -q --cov=app --cov-report=term-missing
+```
+
+Tests mock Gemini. For actual use verify the project shows **Free** in
+[AI Studio](https://aistudio.google.com/) with no linked billing or paid
+credits and check [current model availability and pricing](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite).
+Use only a confirmed free-tier key. Never enable billing or paid fallback.
+Set the following in the ignored local `.env`. Restart the single worker
+after changes. Clear confirmation when changing projects, keys or models,
+or when pricing or quota is uncertain. A configured health field indicates
+presence of the key and model. It cannot establish quota or billing status.
+
+|Setting|Use|
+|---|---|
+|`GEMINI_API_KEY`|Private key for the verified free project|
+|`GEMINI_MODEL`|Only `gemini-3.1-flash-lite` has been reviewed|
+|`GEMINI_INPUT_USD_PER_MILLION`, `GEMINI_OUTPUT_USD_PER_MILLION`|Both 0 only after verification|
+|`GEMINI_PRICE_VERSION`|Non-secret review tag such as `free-2027-01-01`|
+|`GEMINI_FREE_TIER_CONFIRMED`|Defaults to false. Set true only after the checks above.|
+|`GEMINI_TEMPERATURE`, `GEMINI_TOP_P`|Defaults 0.1 and 0.9|
+|`GEMINI_MAX_OUTPUT_TOKENS`, `GEMINI_TIMEOUT_SECONDS`|Defaults 1536 and 12. Total deadline 30 seconds.|
+
+The following **live** example consumes free quota. Use only synthetic
+or sanitized documents. The application does not store the original text.
+Use `kind="evaluation"` for employee feedback. For PDF input use multipart
+fields `kind`, `required_skills` as a JSON array string and `file` as a PDF
+with a text layer up to 5 MiB. Use one input format per call.
+
+```bash
+python - <<'PY'
+import httpx
+from app.config import Settings
+
+with httpx.Client(base_url="http://127.0.0.1:8000", timeout=35, trust_env=False) as client:
+    response = client.post("/analyze/document",
+        headers={"x-api-key": Settings().operator_api_key.get_secret_value()},
+        json={"kind": "resume", "text": "Built Python ETL", "required_skills": ["Python", "SQL"]})
+    print(response.status_code, response.json())
+PY
+```
+
+Inputs allow 1–12,000 characters and up to 20 skills. The conservative
+12,000-token request budget can reject long documents before the character
+limit. A 409 indicates a budget or free-tier gate, 422 an invalid input
+or scan, 429 throttling, 502 unavailable or invalid model output and 503
+missing configuration or dependencies. Match the request ID to usage
+and audit rows. Scores measure explicit skill coverage only. Human review
+is required. See [examples and limitations](reports/document_analysis.md)
+and the [transformer brief](reports/transformer.md).
 
 ## Docker Desktop with no Ubuntu distribution
 

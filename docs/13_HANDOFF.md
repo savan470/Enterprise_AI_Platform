@@ -1,12 +1,35 @@
-# Phase 3 handoff · 2027-01-01 UTC
+# Phase 4 handoff · 2027-01-01 UTC
 
-On `feat/3-tickets` from integrated `f04b389`. [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)
+Working branch `feat/4-documents` from `047a602` after [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4).
+Local commit subject `feat(documents): extract grounded fields from evaluation text`.
+Resolve with `git log -1 --format=%H feat/4-documents -- app/api/document.py`.
+No Phase 4 push or PR. [Progress](10_PROGRESS.md) and [test evidence](../reports/release.md).
+
+**Permanent constraints.** Use the Ryzen 7 5800HS, 8 cores, 16 threads,
+15.4 GiB host RAM and 7.46 GiB Docker RAM. Preserve CPU-only PyTorch
+and dependency locks. No CUDA, ROCm or DirectML. Keep embeddings and
+retrieval local. Zero financial budget, free Gemini only. No billing
+changes or automatic fallback. Minimize provider and Codex usage. Use
+synthetic or sanitized examples. Preserve all Phase 3 results.
+
+The preferred model `gemini-3.1-flash-lite` was listed and passed one
+synthetic structured SDK probe. Owner-confirmed Free project, 48 actual
+tokens, USD 0. The pre-merge live endpoint also passed with 503 tokens at zero cost.
+The [analysis report](../reports/document_analysis.md) distinguishes these.
+Keep the tokenizer under `artifacts/tiktoken/`. Migration 002 is current.
+`python -m pytest -q tests/phase4` passed 56. Both full runs passed 153
+with 99% app coverage. No server or test jobs were left running.
+
+## Integrated history
+
+Branch `feat/3-tickets` started at `f04b389`. [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)
 merged Phase 2 commit `3070cf1`. The remote branch is preserved.
 Local commit `feat(tickets): train and compare ticket models`. Resolve with
 `git log -1 --format=%H feat/3-tickets -- scripts/train_tickets.py`.
 R11–R13 passed. R14 training, CV, comparison and reload checks completed.
 The required strict transformer improvement failed. See [results](../reports/tickets.md).
-No Phase 3 push or PR.
+The owner accepted 93.33% accuracy for integration. R14 stays partial.
+The Phase 3 branch remains available on origin at `f1cc614`.
 
 **R06–R10 integrated.** Phase 1 commit `7a48859` remains on
 `feat/1-data` and merged via [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2).
@@ -79,12 +102,15 @@ Resolve with `git log -1 --format=%H feat/2-models -- scripts/train_ml.py`.
   `MIGRATION_DATABASE_URL`, `DATABASE_URL`, `OPERATOR_API_KEY`,
   `REVIEWER_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`,
   `GEMINI_INPUT_USD_PER_MILLION`, `GEMINI_OUTPUT_USD_PER_MILLION` and
-  `GEMINI_PRICE_VERSION`. Provider fields are blank.
+  `GEMINI_PRICE_VERSION` and `GEMINI_FREE_TIER_CONFIRMED`.
+  Optional generation controls are listed in [setup](../README.md#phase-4--structured-document-analysis).
+  Never print or copy credentials. Clear the tier confirmation if status
+  changes or becomes uncertain.
 
 ## Next gate
 
-Review the missed R14 gate and the example error before authorizing Phase 3
-publication and integration. No Phase 4 work has started. The provider
-probe and approved model pricing remain outstanding before provider use.
-The runtime role still has only ledger read and audit insert/select rights.
+Review the Phase 4 evidence before authorizing publication and integration.
+Phase 5 has not started. Recheck tier and quota before any later provider
+work. The runtime role can read the migration ledger, insert and select
+audit rows, and reserve and settle usage through limited grants.
 Keep setup privileges separate from HTTP requests.
