@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 1
+# Yoho customer intelligence · Phase 2
 
-The local service exposes protected `GET /health` and `GET /analytics`. Data preparation runs offline from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected health, analytics and three prediction endpoints. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -71,11 +71,43 @@ The operator can request `/analytics` with optional `source=all`,
 inline PNGs under `chart_png_base64`. The reviewer receives 403. Missing
 or inconsistent report assets give 503. No reports directory is mounted.
 
+## Train and inspect the models
+
+From the repository root in the activated Linux core environment, reuse the
+Phase 1 output. The trainer validates the input manifest, canonical CSV hashes
+and split memberships before fitting. Restore the frozen files if a digest
+differs. The job needs no network access, model downloads or Gemini key.
+Use a new training run only when needed. It scores a fixed holdout which
+must remain separate from model and threshold selection.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m scripts.train_ml --seed 42
+python -m scripts.train_ml --verify
+python -m scripts.report_ml
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/02_ML_Models.ipynb
+jupyter nbconvert --to python notebooks/02_ML_Models.ipynb
+```
+
+The trainer saves a new directory under `artifacts/ml/` and atomically
+replaces the active manifest after fresh-process prediction checks.
+Each selected pipeline includes its fitted preprocessing. The bundles
+contain local ID-indexed predictors, with no target column. Fold IDs, segment
+membership, parity arrays, diagnostic data, digests, versions, selection
+and metrics stay beside the pipelines. Keep this directory private. Load
+only trusted local joblib artifacts. Restart Uvicorn to promote a new run.
+
+For an existing run, skip fitting and start at `--verify`. The
+[notebook](notebooks/02_ML_Models.ipynb) and its [Python export](notebooks/02_ML_Models.py)
+can also be run directly from the committed aggregate [results](reports/ml_metrics.json)
+and [plots](reports/ml_charts/) without model files. See [ML analysis](reports/ml.md).
+
 ## Test and run
 
 ```bash
 python -m pytest -q tests/phase0
 python -m pytest -q tests/phase1
+python -m pytest -q tests/phase2
 python -m pytest -q
 python -m pytest -q --cov=app --cov-report=term-missing
 python -m uvicorn app.main:app --host 127.0.0.1 --workers 1 --no-proxy-headers --no-access-log
@@ -97,7 +129,35 @@ print(response.status_code, response.json())
 PY
 ```
 
-Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while models and the index are unavailable. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit is for later routes. Limits reset on restart.
+Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit is for later routes. Limits reset on restart.
+
+### Score locally
+
+Use the operator role with JSON bodies up to 2 KiB. Churn supports Telco
+records and the isolated demo. Revenue and segment require a retail customer
+seen before November 2011. The only supported forecast month is 2011-11-01,
+the first month after the final refit window. Earlier dates would use a
+model trained with later observations. A well-formed but unavailable record
+returns 404. Invalid inputs return 422, the reviewer receives 403, and a
+missing or incompatible task bundle gives 503.
+
+```bash
+python - <<'PY'
+import httpx
+from app.config import Settings
+
+headers = {"x-api-key": Settings().operator_api_key.get_secret_value()}
+with httpx.Client(base_url="http://127.0.0.1:8000", headers=headers, trust_env=False) as client:
+    for task, payload in [
+        ("churn", {"customer_id": "telco:demo"}),
+        ("revenue", {"customer_id": "retail:12347", "month": "2011-11-01"}),
+        ("segment", {"customer_id": "retail:12347"}),
+    ]:
+        response = client.post("/predict/" + task, json=payload)
+        response.raise_for_status()
+        print(task, response.json())
+PY
+```
 
 Use `X-Request-ID` to correlate a response with the sanitized audit record. During database outages a sanitized warning records that persistence failed. The API never accepts query credentials. Public schema and interactive documentation endpoints are disabled.
 

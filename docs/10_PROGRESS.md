@@ -1,12 +1,12 @@
 # Progress ledger
 
-Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f`.
+Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f` and Phase 1 at `aaa7e4c`.
 
 |Phase|State|Branch / PR|Commands and evidence|Next gate|
 |---|---|---|---|---|
 |0 foundation|R01 and R02 integrated|feat/0-foundation · [PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1)|[Test results](../reports/release.md) and setup below|Complete|
-|1 data|R03–R05 pass locally|feat/1-data · PR pending|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Review and integrate before Phase 2|
-|2 models|Unstarted|—|—|Doc 07 phase 2|
+|1 data|R03–R05 integrated|feat/1-data · [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2)|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Complete|
+|2 models|R06–R10 pass locally|feat/2-models · PR pending|[Model report](../reports/ml.md), [tests](../reports/release.md)|Review and integrate before Phase 3|
 |3 tickets|Unstarted|—|—|Doc 07 phase 3|
 |4 documents|Unstarted|—|—|Doc 07 phase 4|
 |5 knowledge|Unstarted|—|—|Doc 07 phase 5|
@@ -102,12 +102,75 @@ head `2396ee9` via GitHub. Ran `git switch --track origin/main`,
   Loopback smoke confirmed the live service still served public totals and
   all five PNGs after the demo fixture run.
 
-### Phase 1 PR summary · pending
+### Phase 1 PR summary · merged
 
 **feat/1-data · R03–R05** — Download and validate four pinned public inputs.
 Normalize and reconcile independent populations, publish PostgreSQL tables
 transactionally, render the analysis and expose operator-only `GET /analytics`.
 [Tests](../reports/release.md) include malformed data, replay, rollback,
 transient REST failures, access control and chart integrity. See the
-[mirror and licensing caveats](12_KNOWN_ISSUES.md). Publication authorization
-covered Phase 0 only.
+[mirror and licensing notes](12_KNOWN_ISSUES.md).
+
+## Integration and Phase 2 · 2027-01-01 UTC
+
+Verified `savan470/Enterprise_AI_Platform`, the 75 indexed paths and
+content against generated credentials, key patterns and private paths.
+Before publishing, `python -m pytest -q tests/phase1` passed 20 and the
+full coverage run passed 40 (99% of app statements). Ran
+`git push -u origin feat/1-data` and opened [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2).
+GitHub reported a clean merge, zero check runs and zero statuses.
+Merged `7a48859` via merge commit, then ran `git switch main`,
+`git pull --ff-only origin main` and `git switch -c feat/2-models`.
+`git ls-remote` confirmed main at `aaa7e4ce4bb1b2c7e0f0fb6eb9e29ea8955f6c50`
+and the preserved remote feature branch at `7a48859`.
+
+- Reused the existing canonical tables and split files. Validated their
+  SHA-256 hashes, labels, eligibility, schema, IDs and dates. No preparation
+  rerun. See [frozen inputs](../app/ml/features.py).
+- Ran `python -m scripts.train_ml --seed 42` once in Linux CPython 3.11.18
+  with one OpenMP, OpenBLAS and MKL thread. Shell PID 1580 exited successfully
+  (`train-ml.log`). Selection was recorded before holdout evaluation. A
+  separate interpreter confirmed parity before promotion of
+  `ml-20270101T065326239936Z`. Subsequent `python -m scripts.train_ml --verify`
+  checked all bundle digests, 7,044 churn outputs including the demo, 3,974
+  forecasts and 3,974 segment labels. All saved folds matched. Removing
+  November sales before rebuilding the serving features left them unchanged.
+- `python -m scripts.report_ml` regenerated the [report](../reports/ml.md),
+  [metrics](../reports/ml_metrics.json) and [six figures](../reports/ml_charts/)
+  from saved evaluation data. Ran `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/02_ML_Models.ipynb`
+  and `jupyter nbconvert --to python notebooks/02_ML_Models.ipynb`.
+  The [notebook](../notebooks/02_ML_Models.ipynb) passed nbformat validation.
+  All four code cells executed and six embedded images matched the PNGs.
+  `python notebooks/02_ML_Models.py` succeeded after trimming the export's
+  trailing blank line. Shell PID 1665 exited. Logs are `ml-notebook.log` and
+  `ml-export.log`.
+- One-worker loopback smoke PID 1655 exited after checking health and analytics,
+  comparing all three operator predictions with separately reloaded pipelines
+  and checking 401 and 403 per POST. See [verification](../reports/release.md).
+- `python -m pytest -q tests/phase2` passed 32 tests. Both
+  `python -m pytest -q` and `python -m pytest -q --cov=app --cov-report=term-missing`
+  passed all 72 tests with zero skips, one Starlette warning and 99% measured
+  application statement coverage.
+- On resumption the existing model version and inputs were preserved. The
+  original direct UCI stream (PID 1532, ignored `uci-verify.log`) had ended
+  early. Retried with `curl.exe -fsS --max-time 120` on the
+  [official ZIP](https://archive.ics.uci.edu/static/public/352/online+retail.zip)
+  in a temporary file (PowerShell PID 28624). The 23,715,478-byte ZIP
+  completed. `Get-FileHash -InputStream` over the full `Online Retail.xlsx`
+  member matched `Get-FileHash data/raw/retail.xlsx` using SHA-256.
+  The temporary ZIP was removed. See [hash evidence](../reports/release.md).
+- Rechecked the preserved artifacts with `python -m scripts.train_ml --verify`
+  and reran the three pytest commands above with `--tb=short`. All passed
+  again (32 Phase 2 tests, 72 total, 1,106 of 1,112 app statements covered).
+  Loopback smoke PID 2144 repeated the prediction, role, health and analytics
+  checks successfully and exited. The staged-file scan found no matching
+  local credentials, key patterns or private data and model paths across 95 files.
+
+### Phase 2 PR summary · pending
+
+**feat/2-models · R06–R10** — Reuse the approved split IDs for bounded,
+fold-local searches and time-safe snapshots. Serve the selected decision tree,
+Ridge forecast and four RFM segments with independent artifact validation.
+Include measured results, notebook, visualizations and regression evidence.
+Limitations include historical data, a single forecast month, near-tied
+validation scores and moderate cluster separation. No Phase 2 push or PR.

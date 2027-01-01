@@ -50,3 +50,34 @@ approved two-decimal scale. Round half up in decimal before filtering,
 quarantine the four rows, and reconcile in integer pence. No change to
 numeric(12,2). Reimport preserved GBP 8,911,407.90 and left zero nonpositive
 sales. See [the regression](../tests/phase1/test_ingest.py).
+
+## Phase 2 · 2027-01-01 UTC
+
+D01–D08, both dependency locks, schema, permissions and contract v1 remain
+unchanged. No migration. The offline loader requires the Phase 1 seed-42
+fingerprints. Split identifiers and customer-specific records stay in ignored
+storage. Only aggregate comparisons and figures are tracked.
+
+- Pick the highest mean stratified development F1 at 0.50 and lowest mean
+  expanding-fold MAE. Refitting uses the complete development partition.
+  Record choices before holdout scoring. The later November MAE advantage of
+  Lasso does not change the selected Ridge pipeline.
+- Build country and recency from the last known transaction before each
+  cutoff. Count distinct invoices within 90 days and include inactive customers.
+  Compute gross in pence, convert to pounds and floor model forecasts at zero
+  consistently in validation, evaluation and inference. Serve November 2011
+  only because the fitted regressor has already seen May–October targets.
+- For log-scaled RFM use the largest normalized inertia gap, then the best
+  silhouette within 0.05 of that gap on a common sample. Four clusters won
+  that rule. Two clusters scored higher on silhouette alone.
+- Serve only trusted versioned bundles with the fitted transform, estimator
+  and feature-only rows. The app loads at startup and serializes inference.
+  The registry checks hashes, versions, ordered schemas and label maps.
+  Promote by atomic manifest replacement after verification. To roll back,
+  verify a trusted prior version, restore its manifest atomically and restart.
+  See [measured evidence](../reports/ml.md).
+
+Phase 2 closed the Phase 1 UCI provenance check. The complete workbook
+from the official archive has the same SHA-256 as the pinned mirror.
+Preserve the original receipt, canonical records, splits and fitted
+version. No download replacement, regeneration or retraining is needed.

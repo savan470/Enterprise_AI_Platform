@@ -14,14 +14,16 @@ from starlette.exceptions import HTTPException
 from app.api.analytics import router as analytics_router
 from app.api.errors import failure
 from app.api.health import router
+from app.api.predict import router as predict_router
 from app.config import Settings
 from app.db import Database
+from app.ml.registry import ROOT, Registry
 from app.security import RateLimits, authenticate
 
 logger = logging.getLogger("yoho.audit")
 
 
-def create_app(settings: Settings | None = None, *, database=None, clock=monotonic):
+def create_app(settings: Settings | None = None, *, database=None, clock=monotonic, model_root=ROOT):
     @asynccontextmanager
     async def lifespan(app):
         try:
@@ -31,6 +33,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         app.state.settings = config
         app.state.db = database or Database(config.database_url)
         app.state.limits = RateLimits(clock)
+        app.state.registry = await run_in_threadpool(Registry, model_root)
         if not await run_in_threadpool(app.state.db.ready):
             logger.warning("Database unavailable or migrations pending at startup")
         # Uvicorn's default access log includes untrusted query strings.
@@ -45,6 +48,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
     app = FastAPI(lifespan=lifespan, openapi_url=None, redirect_slashes=False)
     app.include_router(router)
     app.include_router(analytics_router)
+    app.include_router(predict_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
@@ -75,14 +79,15 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         # Use only registered operation names. Paths, query strings, bodies,
         # credentials and exception messages must never reach the audit trail.
         event = getattr(request.scope.get("route"), "name", "http")
-        if request.scope["path"] in {"/health", "/analytics"}:
+        if request.scope["path"] in {"/health", "/analytics", "/predict/churn",
+                                    "/predict/revenue", "/predict/segment"}:
             event = request.scope["path"][1:]
         outcome = "allowed" if response.status_code < 400 else "denied"
         details = {
             "status": response.status_code,
             "failure_code": getattr(request.state, "failure_code", None),
             "latency_ms": round((monotonic() - started) * 1000, 2),
-            "model_version": None, "spent_usd": 0,
+            "model_version": getattr(request.state, "model_version", None), "spent_usd": 0,
         }
         try:
             await run_in_threadpool(

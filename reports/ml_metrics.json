@@ -1,0 +1,491 @@
+{
+  "version": "ml-20270101T065326239936Z",
+  "churn": {
+    "selected": "Decision tree",
+    "results": {
+      "Logistic regression": {
+        "cv": 0.5501675482507237,
+        "folds": [
+          0.5529953917050692,
+          0.5565819861431871,
+          0.5409252669039146
+        ],
+        "seconds": 0.2383187939999516,
+        "best": {
+          "model__C": 1
+        },
+        "grid": {
+          "model__C": [
+            0.1,
+            1
+          ]
+        },
+        "accuracy": 0.7906316536550745,
+        "precision": 0.6457564575645757,
+        "recall": 0.4679144385026738,
+        "f1": 0.5426356589147286,
+        "auc": 0.8390490583585212,
+        "matrix": [
+          [
+            939,
+            96
+          ],
+          [
+            199,
+            175
+          ]
+        ]
+      },
+      "Decision tree": {
+        "cv": 0.5618324358451766,
+        "folds": [
+          0.5555555555555556,
+          0.5670419651995906,
+          0.5628997867803838
+        ],
+        "seconds": 0.19971471000008023,
+        "best": {
+          "model__max_depth": 8
+        },
+        "grid": {
+          "model__max_depth": [
+            4,
+            8
+          ]
+        },
+        "accuracy": 0.7806955287437899,
+        "precision": 0.5895316804407713,
+        "recall": 0.5721925133689839,
+        "f1": 0.5807327001356852,
+        "auc": 0.8034578521790798,
+        "matrix": [
+          [
+            886,
+            149
+          ],
+          [
+            160,
+            214
+          ]
+        ]
+      },
+      "Random forest": {
+        "cv": 0.5526487145039286,
+        "folds": [
+          0.5219454329774614,
+          0.56815578465063,
+          0.5678449258836944
+        ],
+        "seconds": 2.069266071000129,
+        "best": {
+          "model__max_depth": 6
+        },
+        "grid": {
+          "model__max_depth": [
+            6,
+            12
+          ]
+        },
+        "accuracy": 0.7920511000709723,
+        "precision": 0.6431095406360424,
+        "recall": 0.48663101604278075,
+        "f1": 0.5540334855403348,
+        "auc": 0.839176935596373,
+        "matrix": [
+          [
+            934,
+            101
+          ],
+          [
+            192,
+            182
+          ]
+        ]
+      },
+      "XGBoost": {
+        "cv": 0.561062125696865,
+        "folds": [
+          0.5519630484988453,
+          0.5698198198198198,
+          0.5614035087719298
+        ],
+        "seconds": 0.34665022000035606,
+        "best": {
+          "model__max_depth": 3
+        },
+        "grid": {
+          "model__max_depth": [
+            3,
+            5
+          ]
+        },
+        "accuracy": 0.78708303761533,
+        "precision": 0.6267123287671232,
+        "recall": 0.4893048128342246,
+        "f1": 0.5495495495495496,
+        "auc": 0.8301364023870417,
+        "matrix": [
+          [
+            926,
+            109
+          ],
+          [
+            191,
+            183
+          ]
+        ]
+      }
+    },
+    "development": 5634,
+    "holdout": 1409,
+    "threshold": 0.5,
+    "class_order": [
+      0,
+      1
+    ],
+    "seed": 42,
+    "support": [
+      1035,
+      374
+    ],
+    "importance": {
+      "Logistic regression": {
+        "tenure": 0.2624280885719497,
+        "monthly": 0.3237775899214571,
+        "total": -0.12454472916165972,
+        "log_tenure": -0.8295301694418543,
+        "tenure_charge": -0.06564379432744419,
+        "contract_Month-to-month": 0.9914648576139159,
+        "contract_One year": 0.05190418871334529,
+        "contract_Two year": -1.0510012532603088,
+        "internet_DSL": -0.042048131079246334,
+        "internet_Fiber optic": 0.9142845802749539,
+        "internet_No": -0.8798686561288129
+      },
+      "Decision tree": {
+        "tenure": 0.05145145554580758,
+        "monthly": 0.12731680152087213,
+        "total": 0.09108208059536971,
+        "log_tenure": 0.08806634215541304,
+        "tenure_charge": 0.06479109123932301,
+        "contract_Month-to-month": 0.41308832761400843,
+        "contract_One year": 0.006621929560438375,
+        "contract_Two year": 0.0034251004571800277,
+        "internet_DSL": 0.01337185687032712,
+        "internet_Fiber optic": 0.1312164711687833,
+        "internet_No": 0.009568543272477067
+      },
+      "Random forest": {
+        "tenure": 0.12466182045653795,
+        "monthly": 0.12111329095140054,
+        "total": 0.07357683178706152,
+        "log_tenure": 0.15234831895385778,
+        "tenure_charge": 0.06993507601718792,
+        "contract_Month-to-month": 0.17322842567751662,
+        "contract_One year": 0.02016509075821287,
+        "contract_Two year": 0.06830027684855686,
+        "internet_DSL": 0.026893674482369092,
+        "internet_Fiber optic": 0.13441641998691828,
+        "internet_No": 0.035360774080380485
+      },
+      "XGBoost": {
+        "tenure": 0.025125300511717796,
+        "monthly": 0.008320466615259647,
+        "total": 0.008964253589510918,
+        "log_tenure": 0.0,
+        "tenure_charge": 0.009564891457557678,
+        "contract_Month-to-month": 0.4653109014034271,
+        "contract_One year": 0.018911290913820267,
+        "contract_Two year": 0.01733514480292797,
+        "internet_DSL": 0.01896214857697487,
+        "internet_Fiber optic": 0.35410740971565247,
+        "internet_No": 0.07339813560247421
+      }
+    }
+  },
+  "revenue": {
+    "selected": "Ridge",
+    "results": {
+      "Linear regression": {
+        "cv": 200.20862790964915,
+        "folds": [
+          189.71442383561606,
+          188.17510466951296,
+          222.73635522381846
+        ],
+        "seconds": 0.18594081200035362,
+        "best": {
+          "model__regressor__fit_intercept": false
+        },
+        "grid": {
+          "model__regressor__fit_intercept": [
+            true,
+            false
+          ]
+        },
+        "mae": 256.80310524776,
+        "rmse": 781.091288305084,
+        "r2": 0.5126051850686051
+      },
+      "Ridge": {
+        "cv": 198.56860887953152,
+        "folds": [
+          187.47417269868862,
+          186.49996786272203,
+          221.73168607718384
+        ],
+        "seconds": 0.23314085599986356,
+        "best": {
+          "model__regressor__alpha": 10
+        },
+        "grid": {
+          "model__regressor__alpha": [
+            0.1,
+            1,
+            10
+          ]
+        },
+        "mae": 256.4892038507705,
+        "rmse": 786.1531986343376,
+        "r2": 0.5062675312234831
+      },
+      "Lasso": {
+        "cv": 198.9504004033861,
+        "folds": [
+          187.56145343386996,
+          187.6392630693975,
+          221.6504847068909
+        ],
+        "seconds": 0.23366734399996858,
+        "best": {
+          "model__regressor__alpha": 1
+        },
+        "grid": {
+          "model__regressor__alpha": [
+            0.1,
+            1,
+            10
+          ]
+        },
+        "mae": 255.54676693454024,
+        "rmse": 792.7997820142778,
+        "r2": 0.49788365281141256
+      },
+      "Previous month": {
+        "mae": 305.1707624559637,
+        "rmse": 1125.3868393094508,
+        "r2": -0.011768095984558746
+      }
+    },
+    "development": 18193,
+    "holdout": 3974,
+    "snapshots": {
+      "5": 2434,
+      "6": 2718,
+      "7": 2960,
+      "8": 3148,
+      "9": 3317,
+      "10": 3616,
+      "11": 3974
+    },
+    "fold_sizes": [
+      [
+        5152,
+        2960
+      ],
+      [
+        8112,
+        3148
+      ],
+      [
+        11260,
+        3317
+      ]
+    ]
+  },
+  "segment": {
+    "selected": 4,
+    "sample": 2000,
+    "customers": 3974,
+    "seed": 42,
+    "n_init": 10,
+    "candidates": [
+      {
+        "k": 2,
+        "inertia": 6324.729659153704,
+        "silhouette": 0.4177825905456092,
+        "elbow_gap": 0.0
+      },
+      {
+        "k": 3,
+        "inertia": 4694.902879232623,
+        "silhouette": 0.33724786978229815,
+        "elbow_gap": 0.23121368949346
+      },
+      {
+        "k": 4,
+        "inertia": 3647.033789103215,
+        "silhouette": 0.35825866602320783,
+        "elbow_gap": 0.3203573530571414
+      },
+      {
+        "k": 5,
+        "inertia": 3104.4181645725853,
+        "silhouette": 0.32279865300907407,
+        "elbow_gap": 0.28615635734769784
+      },
+      {
+        "k": 6,
+        "inertia": 2699.439616599138,
+        "silhouette": 0.3255069518487498,
+        "elbow_gap": 0.21835480376543426
+      },
+      {
+        "k": 7,
+        "inertia": 2454.112240311718,
+        "silhouette": 0.30775990608130144,
+        "elbow_gap": 0.111578516282373
+      },
+      {
+        "k": 8,
+        "inertia": 2228.4561068470434,
+        "silhouette": 0.30950350685014905,
+        "elbow_gap": 0.0
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 0,
+        "customers": 875,
+        "recency": 14.626467616983435,
+        "frequency": 1.6279269910363572,
+        "monetary": 429.8196391193087,
+        "means": {
+          "recency": 19.52914285714286,
+          "frequency": 1.7622857142857142,
+          "monetary": 544.1677028571429
+        },
+        "description": "Recent repeat buyers, typical spend"
+      },
+      {
+        "cluster": 1,
+        "customers": 527,
+        "recency": 10.557627596133408,
+        "frequency": 11.008915508229862,
+        "monetary": 4482.438108821384,
+        "means": {
+          "recency": 16.67552182163188,
+          "frequency": 13.639468690702087,
+          "monetary": 8207.384611005691
+        },
+        "description": "Recent frequent buyers, high spend"
+      },
+      {
+        "cluster": 2,
+        "customers": 1451,
+        "recency": 166.083033022501,
+        "frequency": 1.255648106032114,
+        "monetary": 256.5159881101931,
+        "means": {
+          "recency": 187.21502412129567,
+          "frequency": 1.3149552033080634,
+          "monetary": 331.72573397656794
+        },
+        "description": "Dormant occasional buyers, typical spend"
+      },
+      {
+        "cluster": 3,
+        "customers": 1121,
+        "recency": 54.00638108723134,
+        "frequency": 3.707678641073449,
+        "monetary": 1350.619292036159,
+        "means": {
+          "recency": 69.6199821587868,
+          "frequency": 3.977698483496878,
+          "monetary": 1738.2919357716326
+        },
+        "description": "Cooling repeat buyers, typical spend"
+      }
+    ]
+  },
+  "manifest": {
+    "version": "ml-20270101T065326239936Z",
+    "dependencies": {
+      "python": "3.11.18",
+      "scikit-learn": "1.7.2",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "xgboost": "3.2.0",
+      "joblib": "1.6.0"
+    },
+    "seed": 42,
+    "models": {
+      "churn": {
+        "features": [
+          "tenure",
+          "monthly",
+          "total",
+          "contract",
+          "internet"
+        ],
+        "sha256": "0f4685b091ac4fcf96032a4888ed0adb72a50ff455bae9de2d858b74786dd1c7",
+        "classes": [
+          0,
+          1
+        ],
+        "rows": 7044
+      },
+      "revenue": {
+        "features": [
+          "spend",
+          "frequency",
+          "recency",
+          "month",
+          "country"
+        ],
+        "sha256": "e8236b78b268f8d9d574069a470108f2718058f35eb71b9e25215a38da7f744f",
+        "classes": null,
+        "rows": 3974
+      },
+      "segment": {
+        "features": [
+          "recency",
+          "frequency",
+          "monetary"
+        ],
+        "sha256": "c8044228c4f911bec4f6b49106880d10ec7e140adee31fa7058eef8e02d61180",
+        "classes": null,
+        "rows": 3974
+      }
+    },
+    "selected": {
+      "churn": "Decision tree",
+      "revenue": "Ridge",
+      "segment": 4
+    },
+    "cutoff": "2011-11-01",
+    "input_sha256": {
+      "customers": "fa8585aaf8ca73b05e1eac04bbe278484307ca6326240f771f8c1f9d4a232493",
+      "telco_ids": "4d4346780f53ce5d6688f22f0b5ca6fd432f4b516e26f18ee96a4a02baf06812",
+      "sales": "0abd83c098c7974e171cfe4ed38eb2ef86f91c2df578628d35d2667bf2eb49f5",
+      "retail_ids": "9dc2fc772b28b5c382fda436fa75b2155dd702312e0c510da9490c35dfdf92af"
+    },
+    "source_sha256": {
+      "telco.csv": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+      "retail.xlsx": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+    },
+    "files": {
+      "churn.joblib": "0f4685b091ac4fcf96032a4888ed0adb72a50ff455bae9de2d858b74786dd1c7",
+      "churn_folds.csv": "983348e0fa8a4d995717643c6e273e7dd9e86b876f6b17e8a78c62691db82535",
+      "diagnostics.npz": "1196f84682e3bba60c717a935f2775388d06bd0d8b8ceffa1887ba8a69080d39",
+      "metrics.json": "2f48d57e0ebd30fee9f6b8f77d6c42599c61bcdea24aa0ddf742e4930ab00e11",
+      "parity.npz": "be74f6f3079a5974e42b04104ee8fcf48be1b34c5163d6debe188ddd280f0b54",
+      "revenue.joblib": "e8236b78b268f8d9d574069a470108f2718058f35eb71b9e25215a38da7f744f",
+      "revenue_folds.csv": "b966a58a22d26b148a4a5cee6b634af934aa39f753ff2aed4aedf3ee268c7032",
+      "segment.joblib": "c8044228c4f911bec4f6b49106880d10ec7e140adee31fa7058eef8e02d61180",
+      "segment_members.csv": "8e53b42268693d08d6854dbbaddd349402c6e7d61886770925682f44dcbc5f53",
+      "selection.json": "102179f2e4c6a0ac250aac35017f3f796ea2ebab3875c4d6c29ecad313e605d7"
+    }
+  }
+}

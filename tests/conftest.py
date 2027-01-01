@@ -37,8 +37,9 @@ def settings():
 
 
 @pytest.fixture
-def client(settings):
-    with TestClient(create_app(settings, database=RecordingDatabase(), clock=lambda: 0)) as c:
+def client(settings, tmp_path):
+    with TestClient(create_app(settings, database=RecordingDatabase(), clock=lambda: 0,
+                               model_root=tmp_path / "models")) as c:
         yield c
 
 

@@ -32,6 +32,7 @@ async def health(request: Request) -> Health:
         raise HTTPException(503)
     settings = request.app.state.settings
     return Health(
-        status="degraded", db="ready", models="unavailable", index="unavailable",
+        status="degraded", db="ready", index="unavailable",
+        models="ready" if len(request.app.state.registry.loaded) == 3 else "unavailable",
         llm="configured" if settings.gemini_api_key and settings.gemini_model else "unavailable",
     )

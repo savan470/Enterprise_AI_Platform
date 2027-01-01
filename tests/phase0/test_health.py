@@ -27,6 +27,7 @@ def check_failure(response, status):
 def test_protected_inventory(client, operator):
     paths = client.app.openapi()["paths"]
     expected = set(ROUTES) | {("GET", "/analytics")}
+    expected.update(("POST", "/predict/" + task) for task in ("churn", "revenue", "segment"))
     assert {(method.upper(), path) for path in paths for method in paths[path]} == expected
     for path in ["/docs", "/redoc", "/openapi.json"]:
         check_failure(client.get(path, headers=operator), 404)
@@ -105,8 +106,8 @@ def test_database_outage_and_recovery(client, operator, caplog):
     assert client.get("/health", headers=operator).status_code == 200
 
 
-def test_unreachable_database(settings, operator):
-    with TestClient(create_app(settings)) as c:
+def test_unreachable_database(settings, operator, tmp_path):
+    with TestClient(create_app(settings, model_root=tmp_path)) as c:
         check_failure(c.get("/health", headers=operator), 503)
 
 
