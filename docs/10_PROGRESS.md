@@ -6,8 +6,8 @@ Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f` and Phase 1 
 |---|---|---|---|---|
 |0 foundation|R01 and R02 integrated|feat/0-foundation · [PR #1](https://github.com/savan470/Enterprise_AI_Platform/pull/1)|[Test results](../reports/release.md) and setup below|Complete|
 |1 data|R03–R05 integrated|feat/1-data · [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2)|[Analysis](../reports/eda.md) and [verification](../reports/release.md)|Complete|
-|2 models|R06–R10 pass locally|feat/2-models · PR pending|[Model report](../reports/ml.md), [tests](../reports/release.md)|Review and integrate before Phase 3|
-|3 tickets|Unstarted|—|—|Doc 07 phase 3|
+|2 models|R06–R10 integrated|feat/2-models · [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)|[Model report](../reports/ml.md), [tests](../reports/release.md)|Complete|
+|3 tickets|R11–R13 pass. R14 comparative gate missed.|feat/3-tickets · local only|[Benchmark](../reports/tickets.md) and [verification](../reports/release.md)|Review limitations before integration|
 |4 documents|Unstarted|—|—|Doc 07 phase 4|
 |5 knowledge|Unstarted|—|—|Doc 07 phase 5|
 |6 operations|Unstarted|—|—|Doc 07 phase 6|
@@ -166,11 +166,76 @@ and the preserved remote feature branch at `7a48859`.
   checks successfully and exited. The staged-file scan found no matching
   local credentials, key patterns or private data and model paths across 95 files.
 
-### Phase 2 PR summary · pending
+### Phase 2 PR summary · integrated
 
 **feat/2-models · R06–R10** — Reuse the approved split IDs for bounded,
 fold-local searches and time-safe snapshots. Serve the selected decision tree,
 Ridge forecast and four RFM segments with independent artifact validation.
 Include measured results, notebook, visualizations and regression evidence.
 Limitations include historical data, a single forecast month, near-tied
-validation scores and moderate cluster separation. No Phase 2 push or PR.
+validation scores and moderate cluster separation. PR #3 merged at `f04b389`
+after 72 regression tests, artifact parity, a 95-file credential and path
+scan, and a clean GitHub merge status with zero registered checks or statuses.
+Verified remote `feat/2-models` still at `3070cf1`, switched to main, pulled
+with `--ff-only` and created `feat/3-tickets` from the merge.
+
+## Phase 3 · 2027-01-01 UTC
+
+- Host AMD Ryzen 7 5800HS, 8 cores and 16 logical processors, 15.4 GiB
+  RAM and AMD Radeon graphics. Linux container saw 16 logical processors,
+  7.46 GiB RAM and 6.29 GiB available at inspection. Python 3.11.18, Torch
+  2.8.0+cpu, Transformers 4.49.0. CUDA unavailable. Loaded local tokenizer
+  and 267,954,768-byte safetensors at revision
+  `12040accade4e8a0f71eabdb258fecc2e7e948be`. No downloads.
+- Six disposable optimizer steps on eight synthetic 18-token examples
+  (PID 2249, ignored `ticket-benchmark.log`) took 5.93 s cold and 1.20 s
+  on average thereafter. Estimated 7.2 minutes for about 360 steps of a
+  three-fold comparison plus refit, before checkpoint and validation costs.
+- Verified raw columns and the 24,274 cleaned candidates. Phase 1 supplied
+  only candidate IDs. Grouping and sampling produced 960 development IDs
+  (321, 319, 320 by fold) and 240 holdout IDs. Retained 11 categories and
+  27 intents. [Frozen counts and exclusions](../reports/tickets.md).
+- Ran `python -u -m scripts.train_tickets --seed 42 --folds 3` in the
+  core container with OMP/MKL set to four, OpenBLAS to one, tokenizer
+  parallelism disabled and Hugging Face offline. PID 2277 and the additional
+  development-only Trainer process PID 2356 wrote ignored `train-tickets.log`.
+  Verified the two logistic bundles and made the baseline available during
+  training. Initial DistilBERT folds took 125.32, 133.39 and 117.41 s.
+  Initial refit took 164.52 s. MLP folds and refit completed in 6.49 s.
+- Completed the second transformer configuration in 544.31 s including
+  refit. Weighted constant-rate CV mean 0.8499 exceeded the initial 0.1230.
+  Category logistic won on development (0.9891). Intent logistic scored
+  0.9093. Selection was saved before test scoring. The pilot ran on fold
+  one with 101 unknown validation tokens of 2,752.
+- An isolated miniature test exposed duplicate label keys in evaluation.
+  Corrected the dictionary merge. The original in-memory job reached the
+  same error after all 14 training receipts had been saved. Automatic
+  approval review rejected a restart over possible simultaneous writers.
+  `docker top yoho-p0-python -eo pid,comm` confirmed only sleep remained.
+  Verified all receipts, unchanged split and saved selection. Called
+  `app.nlp.evaluate.evaluate(root, df, stats)` alone via local Python
+  (PID 2739, ignored `ticket-evaluate.log`). No fit was repeated. Fresh
+  `python -m scripts.train_tickets --verify` PID 2744 passed all four
+  loaders. The job promoted the active manifest and exited successfully.
+- Ran `python -m scripts.report_tickets`,
+  `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/03_NLP_Models.ipynb`,
+  `jupyter nbconvert --to python notebooks/03_NLP_Models.ipynb` and
+  `python notebooks/03_NLP_Models.py` after trimming trailing whitespace.
+  All passed. Seven executed cells and seven matching figures.
+  Ignored logs are `ticket-notebook.log` and `ticket-export.log`.
+- Ran `python -m pytest -q tests/phase3`, `python -m pytest -q` and
+  `python -m pytest -q --cov=app --cov-report=term-missing`, each with
+  `--tb=short`. Final counts 25, 97, 97 with no skips and 99% application
+  statement coverage. Logs `ticket-phase3.log`, `ticket-all.log` and
+  `ticket-coverage.log`. Loopback PID 2772 verified all six routes and
+  stopped. [Release evidence](../reports/release.md).
+
+### Phase 3 PR summary · local only
+
+R11 adds protected category and intent prediction with disclosed priority,
+sentiment and entity rules. R12 measures two local embeddings. R13 trains
+and reloads a custom MLP. R14 completes grouped fine-tuning and evaluation
+but misses the mandated comparative target by 0.0608 macro-F1. The selected
+logistic model also misread the supplied multi-entity refund request.
+All 97 tests passed. Review [results](../reports/tickets.md) and
+[limitations](12_KNOWN_ISSUES.md) before authorizing publication.

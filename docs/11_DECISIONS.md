@@ -81,3 +81,31 @@ Phase 2 closed the Phase 1 UCI provenance check. The complete workbook
 from the official archive has the same SHA-256 as the pinned mirror.
 Preserve the original receipt, canonical records, splits and fitted
 version. No download replacement, regeneration or retraining is needed.
+
+## Phase 3 · 2027-01-01 UTC
+
+The stack, schema and HTTP contract are unchanged. No migration or provider
+access is needed. The shared bounded JSON reader retains the Phase 2 body
+limit. The ticket route allows 48 KiB to accommodate JSON escapes for 4,000
+Unicode characters and validates the original text without shifting offsets.
+Keep task-specific readiness and load the selected models once per worker.
+
+- R11 uses the four approved Bitext columns and checks the Phase 1 candidate
+  roster and content hash. Only instruction text is modeled. Use exact and
+  one-token edit components on normalized templates of six or more words
+  (exact matches at any length). Remove complete conflicting components.
+  Keep one lowest-hash example per group and select 1,200 groups by category.
+  Freeze the first five-way held-out split and three development folds.
+  Priority, sentiment and entity extraction have no labels. Return explicit
+  rule names, half-open spans and masked people. Keep raw inputs out of audit.
+- R12 uses small local skip-gram and GloVe objectives in the pinned Torch
+  environment, with a shared fold, vocabulary and logistic evaluation.
+  No new embedding dependency or external vectors.
+- R13 follows the approved sparse-to-dense minibatch design. Save the last
+  epoch state and vectorizer per fold. The final fit uses all development data.
+- R14 keeps seed 42, the one-epoch budget, batch eight, AdamW at 2e-5 and
+  length 96. The initial first-fold macro-F1 was 0.1054. Try one additional
+  schedule with constant rate and inverse training-fold frequency weighting.
+  Compare the same three grouped folds before scoring the better transformer
+  configuration. Only mean development macro-F1 controls deployment.
+  Preserve the full logistic grid. Store the choice before holdout scoring.

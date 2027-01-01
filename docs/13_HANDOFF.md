@@ -1,13 +1,37 @@
-# Phase 2 handoff · 2027-01-01 UTC
+# Phase 3 handoff · 2027-01-01 UTC
 
-**R06–R10 complete locally.** Phase 1 commit `7a48859` remains on
+On `feat/3-tickets` from integrated `f04b389`. [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)
+merged Phase 2 commit `3070cf1`. The remote branch is preserved.
+Local commit `feat(tickets): train and compare ticket models`. Resolve with
+`git log -1 --format=%H feat/3-tickets -- scripts/train_tickets.py`.
+R11–R13 passed. R14 training, CV, comparison and reload checks completed.
+The required strict transformer improvement failed. See [results](../reports/tickets.md).
+No Phase 3 push or PR.
+
+**R06–R10 integrated.** Phase 1 commit `7a48859` remains on
 `feat/1-data` and merged via [PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2).
 Pulled main and created `feat/2-models` at `aaa7e4c`.
 Local commit `feat(models): compare and serve three prediction tasks`.
 Resolve with `git log -1 --format=%H feat/2-models -- scripts/train_ml.py`.
-Phase 2 publication awaits authorization. [PR summary and evidence](10_PROGRESS.md).
+[PR summary and evidence](10_PROGRESS.md).
 
 ## Local state
+
+- Training PIDs 2277 and 2356 finished all 14 fits. The original evaluation
+  stopped on a duplicate metric field. Follow-up scoring PID 2739 reused
+  those receipts after the fix. Fresh verification PID 2744 passed and
+  promotion completed. Loopback PID 2772 exited. No jobs remain running.
+  Keep ignored `train-tickets.log`, `ticket-evaluate.log`,
+  `artifacts/nlp/folds.csv`, `artifacts/nlp/manifest.json` and
+  `artifacts/nlp/tickets-215da96b6aae/`. The active category and intent
+  pipelines are TF-IDF logistic. Run `python -m scripts.train_tickets --verify`
+  in the core environment. [Recovery instructions](../README.md#phase-3--support-ticket-triage)
+  cover reproducible training and checkpoints. Do not resample or retune
+  against the reported holdout.
+- [Notebook](../notebooks/03_NLP_Models.ipynb) and Python export verified.
+  25 Phase 3 tests, 97 full tests, 99% application coverage. [All six routes](../reports/release.md)
+  passed transport checks. Review the multi-entity refund error in
+  [known issues](12_KNOWN_ISSUES.md) before using predictions.
 
 - Linux Python 3.11.18 inside Docker Desktop container `yoho-p0-python`,
   project at `/work`. The container remains idle (PID 1, sleep). Enter with
@@ -21,7 +45,7 @@ Phase 2 publication awaits authorization. [PR summary and evidence](10_PROGRESS.
 - Core and eval checks passed for 135 and 90 packages. Install shell PID 54
   and model cache shell PID 131 exited successfully. Ignored logs are
   `core-sync.log`, `eval-sync.log` and `models.log`. Three pinned snapshots
-  reside in `artifacts/hub/`. No outstanding download or training jobs.
+  reside in `artifacts/hub/`. No outstanding downloads.
 - `python -m scripts.prepare --seed 42` succeeded with all four public
   snapshots. [Metadata](../reports/sources.json) records the verified UCI
   mirror. Ignored `data/raw/` holds downloads and receipts. `data/processed/`
@@ -59,10 +83,8 @@ Phase 2 publication awaits authorization. [PR summary and evidence](10_PROGRESS.
 
 ## Next gate
 
-After authorization, review and integrate the Phase 2 branch. Run
-`git status --short --branch` on the integrated base and confirm a clean
-tree. Read [prompts/phase-3.md](../prompts/phase-3.md), verify the Bitext
-candidate IDs and cached DistilBERT revision, and confirm grouping and
-conflict handling before ticket training. Phase 3 has not started.
+Review the missed R14 gate and the example error before authorizing Phase 3
+publication and integration. No Phase 4 work has started. The provider
+probe and approved model pricing remain outstanding before provider use.
 The runtime role still has only ledger read and audit insert/select rights.
 Keep setup privileges separate from HTTP requests.

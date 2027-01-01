@@ -1,0 +1,2285 @@
+{
+  "alternative": {
+    "cv_mean": 0.12300241080153858,
+    "cv_sd": 0.022673280251176046,
+    "fold_seconds": [
+      125.32314945600046,
+      133.39345593100006,
+      117.41093406300024
+    ],
+    "folds": [
+      0.1053920122706625,
+      0.15501368370536583,
+      0.10860153642858741
+    ],
+    "history": [
+      [
+        {
+          "epoch": 0.125,
+          "grad_norm": 3.6562631130218506,
+          "learning_rate": 1.7500000000000002e-05,
+          "loss": 2.352,
+          "step": 10
+        },
+        {
+          "epoch": 0.25,
+          "grad_norm": 4.2895894050598145,
+          "learning_rate": 1.5000000000000002e-05,
+          "loss": 2.2249,
+          "step": 20
+        },
+        {
+          "epoch": 0.375,
+          "grad_norm": 5.9667744636535645,
+          "learning_rate": 1.25e-05,
+          "loss": 2.3488,
+          "step": 30
+        },
+        {
+          "epoch": 0.5,
+          "grad_norm": 5.194631099700928,
+          "learning_rate": 1e-05,
+          "loss": 2.1585,
+          "step": 40
+        },
+        {
+          "epoch": 0.625,
+          "grad_norm": 4.826828956604004,
+          "learning_rate": 7.500000000000001e-06,
+          "loss": 2.2374,
+          "step": 50
+        },
+        {
+          "epoch": 0.75,
+          "grad_norm": 4.539339065551758,
+          "learning_rate": 5e-06,
+          "loss": 2.0905,
+          "step": 60
+        },
+        {
+          "epoch": 0.875,
+          "grad_norm": 4.595834732055664,
+          "learning_rate": 2.5e-06,
+          "loss": 2.1261,
+          "step": 70
+        },
+        {
+          "epoch": 1.0,
+          "grad_norm": 5.665796279907227,
+          "learning_rate": 0.0,
+          "loss": 2.0315,
+          "step": 80
+        },
+        {
+          "epoch": 1.0,
+          "eval_loss": 2.033860921859741,
+          "eval_macro_f1": 0.1053920122706625,
+          "eval_runtime": 6.0154,
+          "eval_samples_per_second": 53.363,
+          "eval_steps_per_second": 6.816,
+          "step": 80
+        },
+        {
+          "epoch": 1.0,
+          "step": 80,
+          "total_flos": 2577059696526.0,
+          "train_loss": 2.1962038040161134,
+          "train_runtime": 124.043,
+          "train_samples_per_second": 5.151,
+          "train_steps_per_second": 0.645
+        }
+      ],
+      [
+        {
+          "epoch": 0.12345679012345678,
+          "grad_norm": 2.9859890937805176,
+          "learning_rate": 1.7530864197530865e-05,
+          "loss": 2.3929,
+          "step": 10
+        },
+        {
+          "epoch": 0.24691358024691357,
+          "grad_norm": 3.7599849700927734,
+          "learning_rate": 1.506172839506173e-05,
+          "loss": 2.3098,
+          "step": 20
+        },
+        {
+          "epoch": 0.37037037037037035,
+          "grad_norm": 4.196465492248535,
+          "learning_rate": 1.2592592592592593e-05,
+          "loss": 2.2409,
+          "step": 30
+        },
+        {
+          "epoch": 0.49382716049382713,
+          "grad_norm": 4.766941547393799,
+          "learning_rate": 1.0123456790123458e-05,
+          "loss": 2.1042,
+          "step": 40
+        },
+        {
+          "epoch": 0.6172839506172839,
+          "grad_norm": 4.531935691833496,
+          "learning_rate": 7.654320987654322e-06,
+          "loss": 2.1364,
+          "step": 50
+        },
+        {
+          "epoch": 0.7407407407407407,
+          "grad_norm": 5.893770694732666,
+          "learning_rate": 5.185185185185185e-06,
+          "loss": 2.1179,
+          "step": 60
+        },
+        {
+          "epoch": 0.8641975308641975,
+          "grad_norm": 5.535695552825928,
+          "learning_rate": 2.7160493827160496e-06,
+          "loss": 1.9801,
+          "step": 70
+        },
+        {
+          "epoch": 0.9876543209876543,
+          "grad_norm": 4.909506320953369,
+          "learning_rate": 2.469135802469136e-07,
+          "loss": 1.9083,
+          "step": 80
+        },
+        {
+          "epoch": 1.0,
+          "eval_loss": 1.9362643957138062,
+          "eval_macro_f1": 0.15501368370536583,
+          "eval_runtime": 5.946,
+          "eval_samples_per_second": 53.65,
+          "eval_steps_per_second": 6.727,
+          "step": 81
+        },
+        {
+          "epoch": 1.0,
+          "step": 81,
+          "total_flos": 2566967786880.0,
+          "train_loss": 2.13720272499838,
+          "train_runtime": 132.1319,
+          "train_samples_per_second": 4.851,
+          "train_steps_per_second": 0.613
+        }
+      ],
+      [
+        {
+          "epoch": 0.125,
+          "grad_norm": 3.4639787673950195,
+          "learning_rate": 1.7500000000000002e-05,
+          "loss": 2.3853,
+          "step": 10
+        },
+        {
+          "epoch": 0.25,
+          "grad_norm": 5.918022155761719,
+          "learning_rate": 1.5000000000000002e-05,
+          "loss": 2.2473,
+          "step": 20
+        },
+        {
+          "epoch": 0.375,
+          "grad_norm": 4.870060443878174,
+          "learning_rate": 1.25e-05,
+          "loss": 2.2718,
+          "step": 30
+        },
+        {
+          "epoch": 0.5,
+          "grad_norm": 5.640785217285156,
+          "learning_rate": 1e-05,
+          "loss": 2.2799,
+          "step": 40
+        },
+        {
+          "epoch": 0.625,
+          "grad_norm": 4.390533924102783,
+          "learning_rate": 7.500000000000001e-06,
+          "loss": 2.0866,
+          "step": 50
+        },
+        {
+          "epoch": 0.75,
+          "grad_norm": 4.899886131286621,
+          "learning_rate": 5e-06,
+          "loss": 2.0936,
+          "step": 60
+        },
+        {
+          "epoch": 0.875,
+          "grad_norm": 5.758883476257324,
+          "learning_rate": 2.5e-06,
+          "loss": 2.0864,
+          "step": 70
+        },
+        {
+          "epoch": 1.0,
+          "grad_norm": 4.555471420288086,
+          "learning_rate": 0.0,
+          "loss": 2.1804,
+          "step": 80
+        },
+        {
+          "epoch": 1.0,
+          "eval_loss": 2.012958288192749,
+          "eval_macro_f1": 0.10860153642858741,
+          "eval_runtime": 6.3013,
+          "eval_samples_per_second": 50.783,
+          "eval_steps_per_second": 6.348,
+          "step": 80
+        },
+        {
+          "epoch": 1.0,
+          "step": 80,
+          "total_flos": 2531775486576.0,
+          "train_loss": 2.2039180994033813,
+          "train_runtime": 116.1946,
+          "train_samples_per_second": 5.508,
+          "train_steps_per_second": 0.689
+        }
+      ]
+    ],
+    "refit_seconds": 164.52174197800014,
+    "seconds": 540.6492814280009
+  },
+  "data": {
+    "components": 15231,
+    "conflicting_rows": 2246,
+    "counts": {
+      "category": {
+        "ACCOUNT": [
+          5358,
+          227,
+          57
+        ],
+        "CANCEL": [
+          941,
+          29,
+          8
+        ],
+        "CONTACT": [
+          1966,
+          71,
+          18
+        ],
+        "DELIVERY": [
+          1645,
+          65,
+          16
+        ],
+        "FEEDBACK": [
+          1990,
+          93,
+          23
+        ],
+        "INVOICE": [
+          1801,
+          48,
+          12
+        ],
+        "ORDER": [
+          3067,
+          116,
+          30
+        ],
+        "PAYMENT": [
+          1986,
+          85,
+          22
+        ],
+        "REFUND": [
+          2577,
+          114,
+          27
+        ],
+        "SHIPPING": [
+          1951,
+          75,
+          18
+        ],
+        "SUBSCRIPTION": [
+          992,
+          37,
+          9
+        ]
+      },
+      "intent": {
+        "cancel_order": [
+          436,
+          11,
+          4
+        ],
+        "change_order": [
+          856,
+          44,
+          11
+        ],
+        "change_shipping_address": [
+          961,
+          33,
+          8
+        ],
+        "check_cancellation_fee": [
+          941,
+          29,
+          8
+        ],
+        "check_invoice": [
+          913,
+          28,
+          6
+        ],
+        "check_payment_methods": [
+          993,
+          40,
+          10
+        ],
+        "check_refund_policy": [
+          974,
+          40,
+          10
+        ],
+        "complaint": [
+          997,
+          40,
+          10
+        ],
+        "contact_customer_service": [
+          987,
+          30,
+          8
+        ],
+        "contact_human_agent": [
+          979,
+          41,
+          10
+        ],
+        "create_account": [
+          875,
+          28,
+          6
+        ],
+        "delete_account": [
+          901,
+          23,
+          7
+        ],
+        "delivery_options": [
+          655,
+          27,
+          6
+        ],
+        "delivery_period": [
+          990,
+          38,
+          10
+        ],
+        "edit_account": [
+          766,
+          53,
+          12
+        ],
+        "get_invoice": [
+          888,
+          20,
+          6
+        ],
+        "get_refund": [
+          911,
+          49,
+          12
+        ],
+        "newsletter_subscription": [
+          992,
+          37,
+          9
+        ],
+        "payment_issue": [
+          993,
+          45,
+          12
+        ],
+        "place_order": [
+          992,
+          47,
+          11
+        ],
+        "recover_password": [
+          988,
+          52,
+          13
+        ],
+        "registration_problems": [
+          992,
+          56,
+          15
+        ],
+        "review": [
+          993,
+          53,
+          13
+        ],
+        "set_up_shipping_address": [
+          990,
+          42,
+          10
+        ],
+        "switch_account": [
+          836,
+          15,
+          4
+        ],
+        "track_order": [
+          783,
+          14,
+          4
+        ],
+        "track_refund": [
+          692,
+          25,
+          5
+        ]
+      }
+    },
+    "eligible": 15084,
+    "input_sha256": "3876acd69897fc9f34625307fb5041c17410ba0618216601013f532dd3ce7047",
+    "normalized": 23610,
+    "split_sha256": "215da96b6aaeb5ce138532d50d0439640c28a098dca8cd3c747eabd8afa0e7e1",
+    "total": 24274
+  },
+  "delta": -0.06076187934224264,
+  "examples": {
+    "I am not happy. There is a service outage.": {
+      "category": "CONTACT",
+      "entities": [],
+      "intent": "contact_customer_service",
+      "model_version": "tickets-215da96b6aae",
+      "priority": "critical",
+      "rules": [
+        "priority",
+        "sentiment",
+        "entities"
+      ],
+      "sentiment": "negative"
+    },
+    "Please help me get a refund for my order.": {
+      "category": "REFUND",
+      "entities": [],
+      "intent": "get_refund",
+      "model_version": "tickets-215da96b6aae",
+      "priority": "standard",
+      "rules": [
+        "priority",
+        "sentiment",
+        "entities"
+      ],
+      "sentiment": "neutral"
+    },
+    "Where is my invoice?": {
+      "category": "INVOICE",
+      "entities": [],
+      "intent": "get_invoice",
+      "model_version": "tickets-215da96b6aae",
+      "priority": "standard",
+      "rules": [
+        "priority",
+        "sentiment",
+        "entities"
+      ],
+      "sentiment": "neutral"
+    }
+  },
+  "files": {
+    "balanced/refit/model/config.json": "c999b269f30bd67a9f92f5bfc69a5792541f589915534153b5953e9234a8a2dd",
+    "balanced/refit/model/model.safetensors": "30dac97b904bf237fae473ef8da331bf6b5eec0a9ed7a3e973b1e39c105bd9a1",
+    "balanced/refit/model/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "balanced/refit/model/tokenizer.json": "d542861653d0d204783c94395fdf32eef9e800d5fa565a2892c3f1375aa835e9",
+    "balanced/refit/model/tokenizer_config.json": "a3c9410f27554c6e26af779fd147e536c6c5f9e5cb0e6b8f38ddaa25e1b0f6af",
+    "balanced/refit/model/training_args.bin": "431407c42b58ccc4cb70f5d5a4a37be944ce9a8df35267253673ac7be0c4cdf9",
+    "balanced/refit/model/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "category/pipeline.joblib": "462b5ed1d75acfba9f56ad613e85e05b31e5b8f7e21f131c9e8a5a524fcc4147",
+    "intent/pipeline.joblib": "3e12a9027237805d0dfd77b9affce053e342545ffede748ee1efcf1594f460f2",
+    "mlp/refit/state.pt": "e813ca8e7128b4f022bbcd9d212c84e6da19a8b3e3015700b7925eb2e7334ca7",
+    "mlp/refit/vectorizer.joblib": "f9a1097ce4df98859e0aaebedc82bbf9544b7216c164820268c40c904409d926"
+  },
+  "models": {
+    "balanced": {
+      "accuracy": 0.9333333333333333,
+      "bytes": 268811501,
+      "cv_mean": 0.8499281173962118,
+      "cv_sd": 0.02649103493466967,
+      "fold_seconds": [
+        130.41714233899984,
+        133.03683236600045,
+        115.80626737799867
+      ],
+      "folds": [
+        0.836692649099184,
+        0.8868984326884046,
+        0.8261932704010468
+      ],
+      "history": [
+        [
+          {
+            "epoch": 0.125,
+            "grad_norm": 3.9179039001464844,
+            "learning_rate": 2e-05,
+            "loss": 2.3626,
+            "step": 10
+          },
+          {
+            "epoch": 0.25,
+            "grad_norm": 4.159520149230957,
+            "learning_rate": 2e-05,
+            "loss": 2.3731,
+            "step": 20
+          },
+          {
+            "epoch": 0.375,
+            "grad_norm": 5.1950788497924805,
+            "learning_rate": 2e-05,
+            "loss": 2.3691,
+            "step": 30
+          },
+          {
+            "epoch": 0.5,
+            "grad_norm": 5.30979585647583,
+            "learning_rate": 2e-05,
+            "loss": 2.2803,
+            "step": 40
+          },
+          {
+            "epoch": 0.625,
+            "grad_norm": 6.285953998565674,
+            "learning_rate": 2e-05,
+            "loss": 2.2688,
+            "step": 50
+          },
+          {
+            "epoch": 0.75,
+            "grad_norm": 6.146556854248047,
+            "learning_rate": 2e-05,
+            "loss": 2.0583,
+            "step": 60
+          },
+          {
+            "epoch": 0.875,
+            "grad_norm": 5.43092679977417,
+            "learning_rate": 2e-05,
+            "loss": 2.0197,
+            "step": 70
+          },
+          {
+            "epoch": 1.0,
+            "grad_norm": 6.770277500152588,
+            "learning_rate": 2e-05,
+            "loss": 1.8513,
+            "step": 80
+          },
+          {
+            "epoch": 1.0,
+            "eval_loss": 1.6992701292037964,
+            "eval_macro_f1": 0.836692649099184,
+            "eval_runtime": 5.7732,
+            "eval_samples_per_second": 55.602,
+            "eval_steps_per_second": 7.102,
+            "step": 80
+          },
+          {
+            "epoch": 1.0,
+            "step": 80,
+            "total_flos": 2577059696526.0,
+            "train_loss": 2.1979015827178956,
+            "train_runtime": 129.089,
+            "train_samples_per_second": 4.95,
+            "train_steps_per_second": 0.62
+          }
+        ],
+        [
+          {
+            "epoch": 0.12345679012345678,
+            "grad_norm": 2.8639371395111084,
+            "learning_rate": 2e-05,
+            "loss": 2.3947,
+            "step": 10
+          },
+          {
+            "epoch": 0.24691358024691357,
+            "grad_norm": 3.8695783615112305,
+            "learning_rate": 2e-05,
+            "loss": 2.3678,
+            "step": 20
+          },
+          {
+            "epoch": 0.37037037037037035,
+            "grad_norm": 5.1136393547058105,
+            "learning_rate": 2e-05,
+            "loss": 2.3221,
+            "step": 30
+          },
+          {
+            "epoch": 0.49382716049382713,
+            "grad_norm": 5.088531970977783,
+            "learning_rate": 2e-05,
+            "loss": 2.2291,
+            "step": 40
+          },
+          {
+            "epoch": 0.6172839506172839,
+            "grad_norm": 5.08516263961792,
+            "learning_rate": 2e-05,
+            "loss": 2.1813,
+            "step": 50
+          },
+          {
+            "epoch": 0.7407407407407407,
+            "grad_norm": 5.2909650802612305,
+            "learning_rate": 2e-05,
+            "loss": 2.0261,
+            "step": 60
+          },
+          {
+            "epoch": 0.8641975308641975,
+            "grad_norm": 5.896235466003418,
+            "learning_rate": 2e-05,
+            "loss": 1.8414,
+            "step": 70
+          },
+          {
+            "epoch": 0.9876543209876543,
+            "grad_norm": 6.790433883666992,
+            "learning_rate": 2e-05,
+            "loss": 1.7554,
+            "step": 80
+          },
+          {
+            "epoch": 1.0,
+            "eval_loss": 1.5242365598678589,
+            "eval_macro_f1": 0.8868984326884046,
+            "eval_runtime": 5.7873,
+            "eval_samples_per_second": 55.121,
+            "eval_steps_per_second": 6.912,
+            "step": 81
+          },
+          {
+            "epoch": 1.0,
+            "step": 81,
+            "total_flos": 2566967786880.0,
+            "train_loss": 2.129699686427175,
+            "train_runtime": 131.7168,
+            "train_samples_per_second": 4.867,
+            "train_steps_per_second": 0.615
+          }
+        ],
+        [
+          {
+            "epoch": 0.125,
+            "grad_norm": 3.3458006381988525,
+            "learning_rate": 2e-05,
+            "loss": 2.3873,
+            "step": 10
+          },
+          {
+            "epoch": 0.25,
+            "grad_norm": 5.822983741760254,
+            "learning_rate": 2e-05,
+            "loss": 2.3442,
+            "step": 20
+          },
+          {
+            "epoch": 0.375,
+            "grad_norm": 4.916683673858643,
+            "learning_rate": 2e-05,
+            "loss": 2.3764,
+            "step": 30
+          },
+          {
+            "epoch": 0.5,
+            "grad_norm": 4.662940979003906,
+            "learning_rate": 2e-05,
+            "loss": 2.2968,
+            "step": 40
+          },
+          {
+            "epoch": 0.625,
+            "grad_norm": 4.854963302612305,
+            "learning_rate": 2e-05,
+            "loss": 2.264,
+            "step": 50
+          },
+          {
+            "epoch": 0.75,
+            "grad_norm": 5.495491981506348,
+            "learning_rate": 2e-05,
+            "loss": 2.1531,
+            "step": 60
+          },
+          {
+            "epoch": 0.875,
+            "grad_norm": 6.396275997161865,
+            "learning_rate": 2e-05,
+            "loss": 2.0614,
+            "step": 70
+          },
+          {
+            "epoch": 1.0,
+            "grad_norm": 6.336246967315674,
+            "learning_rate": 2e-05,
+            "loss": 1.8779,
+            "step": 80
+          },
+          {
+            "epoch": 1.0,
+            "eval_loss": 1.7208398580551147,
+            "eval_macro_f1": 0.8261932704010468,
+            "eval_runtime": 5.9791,
+            "eval_samples_per_second": 53.52,
+            "eval_steps_per_second": 6.69,
+            "step": 80
+          },
+          {
+            "epoch": 1.0,
+            "step": 80,
+            "total_flos": 2531775486576.0,
+            "train_loss": 2.220128083229065,
+            "train_runtime": 114.4791,
+            "train_samples_per_second": 5.591,
+            "train_steps_per_second": 0.699
+          }
+        ]
+      ],
+      "labels": [
+        "ACCOUNT",
+        "CANCEL",
+        "CONTACT",
+        "DELIVERY",
+        "FEEDBACK",
+        "INVOICE",
+        "ORDER",
+        "PAYMENT",
+        "REFUND",
+        "SHIPPING",
+        "SUBSCRIPTION"
+      ],
+      "latency_ms": 37.456300660014676,
+      "macro_f1": 0.9321407686215845,
+      "matrix": [
+        [
+          56,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          1,
+          13,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          21,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          26,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "precision": 0.9461578454225514,
+      "recall": 0.9311781569946747,
+      "refit_seconds": 165.0499782879997,
+      "seconds": 544.3102203709986,
+      "weighted_f1": 0.9293749555338842
+    },
+    "category": {
+      "C": 20,
+      "accuracy": 0.9916666666666667,
+      "bytes": 194146,
+      "cv_mean": 0.9890847459486597,
+      "cv_sd": 0.004040450712545796,
+      "folds": [
+        0.9850561559652469,
+        0.9946084155285124,
+        0.9875896663522198
+      ],
+      "grid": {
+        "1": 0.9257236866781319,
+        "100": 0.9890847459486597,
+        "20": 0.9890847459486597,
+        "5": 0.9822730340439142
+      },
+      "labels": [
+        "ACCOUNT",
+        "CANCEL",
+        "CONTACT",
+        "DELIVERY",
+        "FEEDBACK",
+        "INVOICE",
+        "ORDER",
+        "PAYMENT",
+        "REFUND",
+        "SHIPPING",
+        "SUBSCRIPTION"
+      ],
+      "latency_ms": 1.083759100001771,
+      "macro_f1": 0.9929026479638271,
+      "matrix": [
+        [
+          57,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "precision": 0.9969183359013868,
+      "recall": 0.9892676767676768,
+      "seconds": 2.7503365550001035,
+      "weighted_f1": 0.9916117776365275
+    },
+    "intent": {
+      "C": 20,
+      "accuracy": 0.9416666666666667,
+      "bytes": 440212,
+      "cv_mean": 0.9092509146947776,
+      "cv_sd": 0.0212989195388505,
+      "folds": [
+        0.8883779808470585,
+        0.938494466313645,
+        0.9008802969236291
+      ],
+      "grid": {
+        "1": 0.8390843052180695,
+        "100": 0.9080860422880751,
+        "20": 0.9092509146947775,
+        "5": 0.9035176842912112
+      },
+      "labels": [
+        "cancel_order",
+        "change_order",
+        "change_shipping_address",
+        "check_cancellation_fee",
+        "check_invoice",
+        "check_payment_methods",
+        "check_refund_policy",
+        "complaint",
+        "contact_customer_service",
+        "contact_human_agent",
+        "create_account",
+        "delete_account",
+        "delivery_options",
+        "delivery_period",
+        "edit_account",
+        "get_invoice",
+        "get_refund",
+        "newsletter_subscription",
+        "payment_issue",
+        "place_order",
+        "recover_password",
+        "registration_problems",
+        "review",
+        "set_up_shipping_address",
+        "switch_account",
+        "track_order",
+        "track_refund"
+      ],
+      "latency_ms": 1.1198656799751916,
+      "macro_f1": 0.9258906197875603,
+      "matrix": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "precision": 0.9457115929338151,
+      "recall": 0.9247194163860831,
+      "seconds": 4.076861927998834,
+      "weighted_f1": 0.940177969407136
+    },
+    "mlp": {
+      "accuracy": 0.9083333333333333,
+      "bytes": 1355742,
+      "config": {
+        "batch": 16,
+        "dropout": 0.2,
+        "epochs": 3,
+        "lr": 0.001,
+        "max_features": 5000,
+        "optimizer": "Adam",
+        "width": 128
+      },
+      "cv_mean": 0.5489074850534338,
+      "cv_sd": 0.029090225740553775,
+      "fold_seconds": [
+        1.5083350109998719,
+        1.7439448229997652,
+        1.4899433449991193
+      ],
+      "folds": [
+        0.5900470455793375,
+        0.528457162968066,
+        0.5282182466128977
+      ],
+      "history": [
+        [
+          {
+            "epoch": 1,
+            "train": {
+              "f1": 0.09298478184751581,
+              "loss": 2.349058488165269
+            },
+            "validation": {
+              "f1": 0.09490114107528357,
+              "loss": 2.2686813456989894
+            }
+          },
+          {
+            "epoch": 2,
+            "train": {
+              "f1": 0.18670362103047353,
+              "loss": 2.100836858689692
+            },
+            "validation": {
+              "f1": 0.2383343736864888,
+              "loss": 1.902658918564936
+            }
+          },
+          {
+            "epoch": 3,
+            "train": {
+              "f1": 0.46067588842689133,
+              "loss": 1.5996080263866133
+            },
+            "validation": {
+              "f1": 0.5900470455793375,
+              "loss": 1.3859898839784188
+            }
+          }
+        ],
+        [
+          {
+            "epoch": 1,
+            "train": {
+              "f1": 0.11074430888260677,
+              "loss": 2.354574680328369
+            },
+            "validation": {
+              "f1": 0.19739070997652233,
+              "loss": 2.2693166134873155
+            }
+          },
+          {
+            "epoch": 2,
+            "train": {
+              "f1": 0.2118279615234881,
+              "loss": 2.1105626213383193
+            },
+            "validation": {
+              "f1": 0.22178880435384782,
+              "loss": 1.9195489278033984
+            }
+          },
+          {
+            "epoch": 3,
+            "train": {
+              "f1": 0.37618142991194853,
+              "loss": 1.646504071034061
+            },
+            "validation": {
+              "f1": 0.528457162968066,
+              "loss": 1.4348821669910394
+            }
+          }
+        ],
+        [
+          {
+            "epoch": 1,
+            "train": {
+              "f1": 0.07878306777692591,
+              "loss": 2.3550715804100038
+            },
+            "validation": {
+              "f1": 0.10749132757006774,
+              "loss": 2.266998565196991
+            }
+          },
+          {
+            "epoch": 2,
+            "train": {
+              "f1": 0.14233473198225854,
+              "loss": 2.1167216271162035
+            },
+            "validation": {
+              "f1": 0.2172621186455178,
+              "loss": 1.9149223566055298
+            }
+          },
+          {
+            "epoch": 3,
+            "train": {
+              "f1": 0.3944191455470305,
+              "loss": 1.65009802877903
+            },
+            "validation": {
+              "f1": 0.5282182466128977,
+              "loss": 1.4218560457229614
+            }
+          }
+        ]
+      ],
+      "labels": [
+        "ACCOUNT",
+        "CANCEL",
+        "CONTACT",
+        "DELIVERY",
+        "FEEDBACK",
+        "INVOICE",
+        "ORDER",
+        "PAYMENT",
+        "REFUND",
+        "SHIPPING",
+        "SUBSCRIPTION"
+      ],
+      "latency_ms": 1.0918785400281195,
+      "macro_f1": 0.8370920833922948,
+      "matrix": [
+        [
+          57,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          8,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "precision": 0.957019492200065,
+      "recall": 0.8083677685950413,
+      "refit_seconds": 1.7515700300009485,
+      "seconds": 6.493793208999705,
+      "weighted_f1": 0.8950921967782434
+    }
+  },
+  "pilot": {
+    "glove": {
+      "f1": 0.7212525531914994,
+      "seconds": 0.4590572939996491
+    },
+    "oov": 101,
+    "pairs": 18734,
+    "tfidf": 0.9850561559652469,
+    "tokens": 2752,
+    "vocabulary": 493,
+    "word2vec": {
+      "f1": 0.9213230516541995,
+      "seconds": 1.5547882890004985
+    }
+  },
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "seed": 42,
+  "selection": {
+    "scores": {
+      "balanced": 0.8499281173962118,
+      "category": 0.9890847459486597,
+      "distilbert": 0.12300241080153858,
+      "intent": 0.9092509146947776,
+      "mlp": 0.5489074850534338
+    },
+    "selected": "category",
+    "transformer": "balanced"
+  },
+  "snapshot_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+  "transformer_config": {
+    "batch_size": 8,
+    "epochs": 1,
+    "lr": 2e-05,
+    "max_length": 96,
+    "optimizer": "AdamW",
+    "padding": "dynamic"
+  },
+  "version": "tickets-215da96b6aae",
+  "versions": {
+    "accelerate": "1.16.0",
+    "joblib": "1.6.0",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "tokenizers": "0.21.4",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.49.0"
+  }
+}

@@ -1,5 +1,34 @@
 # Verification evidence
 
+## Phase 3 · 2027-01-01 UTC
+
+Branch `feat/3-tickets` from [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)
+merge `f04b389`. The previous feature branch is preserved. No Phase 3 publication.
+
+|Check|Observed result|
+|---|---|
+|Phase 3 tests|25 passed, no failures or skips|
+|Full regression suite|97 passed, no failures or skips|
+|Coverage rerun|97 passed, 1,742 of 1,752 app statements covered (99%). Ticket route 22 of 22.|
+|Route checks|Six of six protected routes exercised. One loopback Uvicorn worker (PID 2772) exited after testing with the migrated PostgreSQL database.|
+|Serialization|A separate process reproduced the logistic category and intent predictions, PyTorch class IDs and the selected fine-tuned transformer class IDs. Active model version `tickets-215da96b6aae`.|
+|Comparative gate|**Miss**. Weighted DistilBERT scored 0.9321 vs 0.9929 held-out category macro-F1 for TF-IDF. Delta −0.0608.|
+|Notebook|All seven code cells executed. All seven embedded figures matched the generated PNGs byte for byte. The exported Python script ran successfully.|
+
+The live health, analytics, churn, segment and revenue calls returned 200.
+Three operator ticket predictions returned 200 and matched the independent
+local service. Missing credentials gave 401, reviewer access gave 403,
+empty and 4,001-character requests gave 422 with matching request IDs.
+Separate fixture tests cover invalid keys, 413, 415, 429, 503, audit
+redaction and a damaged artifact. No generation provider was contacted.
+
+The supplied refund example produced an incorrect ORDER / change_order.
+The name was masked and the name, amount and date boundaries were correct.
+Priority was urgent and sentiment neutral. A shorter independent refund
+example yielded REFUND / get_refund. See the [comparison](tickets.md),
+[metrics](ticket_metrics.json) and [known issues](../docs/12_KNOWN_ISSUES.md).
+The existing Starlette deprecation and local kernel TCP warnings remain.
+
 ## Phase 2 · 2027-01-01 UTC
 
 Branch `feat/2-models` from `aaa7e4c`. [Phase 1 PR #2](https://github.com/savan470/Enterprise_AI_Platform/pull/2)
