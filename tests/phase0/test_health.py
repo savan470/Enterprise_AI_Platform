@@ -28,6 +28,8 @@ def test_protected_inventory(client, operator):
     paths = client.app.openapi()["paths"]
     expected = set(ROUTES) | {("GET", "/analytics")}
     expected.add(("POST", "/analyze/document"))
+    expected.update({("POST","/agent/run"), ("POST","/agent/approve/{action_id}"),
+                     ("GET","/agent/actions"), ("GET","/agent/runs/{run_id}")})
     expected.update({("POST","/documents/ingest"), ("POST","/search"), ("POST","/chat"),
                      ("GET","/sessions/{session_id}/messages")})
     expected.update(("POST", "/predict/" + task) for task in ("churn", "revenue", "segment", "ticket"))

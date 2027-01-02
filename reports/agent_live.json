@@ -1,0 +1,63 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "run_id": "f9c798f8-1129-458c-8b1b-4d8780cd9626",
+  "events": [
+    "meta",
+    "step",
+    "usage",
+    "done"
+  ],
+  "audit": [
+    "agent_created",
+    "planner_decision",
+    "tool_selected",
+    "tool_executed",
+    "agent_complete"
+  ],
+  "report": {
+    "objective": "Check churn for telco:demo",
+    "summary": "Churn probability 28.3%, below the 50% review threshold.",
+    "status": "complete",
+    "iterations": 1,
+    "operations": [
+      {
+        "n": 1,
+        "tool": "predict",
+        "public_reason": "Score a registered customer or triage a ticket",
+        "task": "churn",
+        "result": {
+          "result": {
+            "label": false,
+            "threshold": 0.5,
+            "probability": 0.2833333333333333,
+            "model_version": "ml-20270101T065326239936Z"
+          }
+        },
+        "status": "ok"
+      }
+    ],
+    "approvals": [],
+    "completed": [
+      "predict"
+    ],
+    "failed": [],
+    "remaining": [],
+    "predictions": [
+      {
+        "result": {
+          "label": false,
+          "threshold": 0.5,
+          "probability": 0.2833333333333333,
+          "model_version": "ml-20270101T065326239936Z"
+        }
+      }
+    ],
+    "citations": [],
+    "usage": {
+      "input_tokens": 337,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "estimated": false
+    }
+  }
+}

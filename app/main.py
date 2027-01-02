@@ -12,6 +12,8 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 
 from app.api.analytics import router as analytics_router
+from app.api.agent import router as agent_router
+from app.agent.store import recover
 from app.api.document import router as document_router
 from app.api.errors import failure
 from app.api.health import router
@@ -52,6 +54,11 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
             logger.warning("Knowledge index unavailable or already owned")
         if not await run_in_threadpool(app.state.db.ready):
             logger.warning("Database unavailable or migrations pending at startup")
+        elif app.state.index.client and isinstance(app.state.db, Database):
+            try:
+                await run_in_threadpool(recover,app.state.db)
+            except psycopg.Error:
+                logger.warning("Run recovery unavailable")
         # Uvicorn's default access log includes untrusted query strings.
         access = logging.getLogger("uvicorn.access")
         previous = access.disabled
@@ -70,6 +77,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
     app.include_router(ticket_router)
     app.include_router(document_router)
     app.include_router(knowledge_router)
+    app.include_router(agent_router)
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
@@ -87,7 +95,7 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         request.state.actor = actor
         address = request.client.host if request.client else "unknown"
         generation = (actor == "operator" and request.method == "POST"
-                      and request.scope["path"] in {"/analyze/document","/chat"})
+                      and request.scope["path"] in {"/analyze/document","/chat","/agent/run"})
         retry = app.state.limits.check(actor or "ip:" + address, generation=generation)
         if retry:
             response = failure(request, 429, retry)
@@ -116,9 +124,10 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
         if hasattr(request.state, "input_estimate"):
             details["estimated_input_tokens"] = request.state.input_estimate
         try:
-            await run_in_threadpool(
-                app.state.db.audit, request_id, actor or "anonymous", event, outcome, details
-            )
+            if not getattr(request.state,"approval_audited",False):
+                await run_in_threadpool(
+                    app.state.db.audit, request_id, actor or "anonymous", event, outcome, details
+                )
         except (psycopg.Error, ValueError):
             if response.status_code < 400:
                 response = failure(request, 503)

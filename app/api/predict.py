@@ -26,7 +26,11 @@ class Forecast(Retail):
 
 
 async def read_operator_json(request: Request, schema: type[BaseModel], limit=MAX_BODY):
-    if request.state.actor != "operator":
+    return await read_role_json(request, schema, limit, "operator")
+
+
+async def read_role_json(request, schema, limit, role):
+    if request.state.actor != role:
         raise HTTPException(403)
     if request.query_params:
         raise HTTPException(422)

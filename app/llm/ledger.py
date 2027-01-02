@@ -29,28 +29,35 @@ class Ledger:
         self.database = database
         self.settings = settings
 
-    def reserve(self, request_id: UUID, usage: Usage):
+    def reserve(self, request_id: UUID, usage: Usage, run_id=None):
         settings = self.settings
         amount = usage.cost(settings)
         if amount != 0:
             raise HTTPException(409)
         with self.database.connect() as conn:
+            if run_id is not None:
+                row = conn.execute("""SELECT max_tokens,max_usd FROM runs
+                    WHERE id=%s AND state='running' FOR UPDATE""", (run_id,)).fetchone()
+                spent, cost = conn.execute("""SELECT coalesce(sum(input_tokens+output_tokens),0),
+                    coalesce(sum(cost_usd),0) FROM usage WHERE run_id=%s""", (run_id,)).fetchone()
+                if not row or cost or row[1] != 0 or spent + usage.tokens > min(LIMIT, row[0]):
+                    raise HTTPException(409)
             # The advisory lock serializes first inserts even when no row exists yet.
             conn.execute("SELECT pg_advisory_xact_lock(%s)", (request_id.int % (2**63),))
             prior = conn.execute(
                 """SELECT input_tokens + output_tokens, cost_usd, attempt
                    FROM usage WHERE request_id = %s FOR UPDATE""", (request_id,)).fetchall()
             attempt = 1 + max((r[2] for r in prior), default=0)
-            if (attempt > MAX_ATTEMPTS or any(r[1] for r in prior)
+            if ((run_id is None and attempt > MAX_ATTEMPTS) or any(r[1] for r in prior)
                     or usage.tokens + sum(r[0] for r in prior) > LIMIT):
                 raise HTTPException(409)
             key = uuid4()
             conn.execute(
                 """INSERT INTO usage(id,request_id,provider,model,attempt,input_tokens,
-                   output_tokens,estimated,cost_usd,price_version,state)
-                   VALUES (%s,%s,'gemini',%s,%s,%s,%s,true,%s,%s,'reserved')""",
+                   output_tokens,estimated,cost_usd,price_version,state,run_id)
+                   VALUES (%s,%s,'gemini',%s,%s,%s,%s,true,%s,%s,'reserved',%s)""",
                 (key, request_id, settings.gemini_model, attempt, usage.inputs, usage.outputs,
-                 amount, settings.gemini_price_version))
+                 amount, settings.gemini_price_version, run_id))
             return key
 
     def finish(self, key, state, usage):

@@ -1,6 +1,6 @@
-# Yoho customer intelligence · Phase 5
+# Yoho customer intelligence · Phase 6
 
-The local service exposes protected health, analytics, four prediction endpoints, document analysis and a streaming knowledge assistant. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+The local service exposes protected health, analytics, four prediction endpoints, document analysis, a streaming knowledge assistant and reviewed mock operations. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
 
 ## Install
 
@@ -129,7 +129,7 @@ print(response.status_code, response.json())
 PY
 ```
 
-Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three Phase 2 bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit covers document analysis, chat and HyDE search. Limits reset on restart.
+Both local roles can read health. No body or query fields are allowed. A migrated database returns HTTP 200 with `status=degraded` while the index is unavailable. The models field reports ready once all three Phase 2 bundles validate. A missing migration, failed probe or failed audit of an otherwise successful request gives 503. Missing or invalid keys give 401. The limit is 30 requests per actor or 30 invalid attempts per client IP in 60 seconds. Excess requests receive 429 and `Retry-After`. The separate five-per-minute generation limit covers document analysis, chat, HyDE search and agent runs. Limits reset on restart.
 
 ### Score locally
 
@@ -328,6 +328,56 @@ Read SSE until done or error. Send the returned `session_id` on follow-up
 turns and use `GET /sessions/{session_id}/messages` to restore history.
 Adding `"hyde":true` to hybrid search or chat enables an extra metered
 generation. Leave it disabled to conserve quota. See the [wire examples](docs/05_API_CONTRACTS.md).
+
+## Phase 6 · Business operations
+
+Use the existing CPU-only core environment and PostgreSQL. Keep the
+Phase 5 model caches, index and 20-answer checkpoint. No training,
+reindexing or answer generation is needed. Stop the single worker before
+running the opt-in evidence test, which reads the existing index and uses
+a disposable test database. The configured test role needs database
+creation privileges. The application uses the restricted runtime role.
+
+```bash
+source .core/bin/activate
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1
+python -m scripts.migrate
+AGENT_EVIDENCE=1 python -m pytest -q tests/phase6/test_agent_evidence.py
+python -m pytest -q tests/phase6 -k approval
+python -m pytest -q tests/phase6
+python -m pytest -q
+python -m pytest -q --cov=app --cov-report=term-missing
+python -m uvicorn app.main:app --host 127.0.0.1 --workers 1 --no-proxy-headers --no-access-log
+```
+
+Use the reviewed free-tier configuration for live planning. Check quota
+first. No Gemini calls are needed to inspect [the recorded live run](reports/agent_live.json).
+The separate `python -m scripts.verify_agent_live` probe refuses to
+overwrite that result. The tests use scripted planners. Local read tools
+default to a 15-second timeout via `AGENT_TOOL_TIMEOUT_SECONDS`. Each
+run has 15 decisions, 12,000 aggregate tokens and a USD 0 ceiling.
+
+Send the role-specific key only in the `x-api-key` header on loopback.
+Keep the reviewer credential outside planner inputs. The following
+examples describe a synthetic workflow. Approval commits a local mock
+effect, so inspect the stored payload and version before deciding.
+
+1. As operator, stream `POST /agent/run` with
+   `{"goal":"Check churn for telco:demo and propose CRM review"}`.
+   Save the run ID and read until pending, done or error.
+2. As reviewer, inspect `GET /agent/actions?state=pending` and the exact
+   payload. Use `POST /agent/approve/{action_id}` with
+   `{"decision":"reject","comment":"Needs review"}` or
+   `{"decision":"approve"}`. Each action expires after ten minutes.
+3. An approved action makes the run resumable. As operator, send only
+   `{"run_id":"<UUID>"}` to the run endpoint. A second effect requires
+   a new decision. After interruption inspect `GET /agent/runs/{run_id}`
+   before proceeding. Never replay a write. Decode the terminal report
+   string as JSON.
+
+For mock email use a fictional alias such as `demo-care`. There is no
+external delivery. See the [agent report](reports/agent.md), [schema
+catalog](reports/agent_tools.json) and [approval evidence](reports/hitl_verification.md).
 
 ## Docker Desktop with no Ubuntu distribution
 

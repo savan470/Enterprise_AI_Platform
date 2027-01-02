@@ -1,13 +1,41 @@
-# Phase 5 handoff · 2027-01-02 local
+# Phase 6 handoff · 2027-01-02 local
+
+PR #6 merged at 71130e7. Keep the local implementation on
+`feat/6-operations`. Migration 004 is current. The single free-tier
+agent check and 20 golden answers already exist. No regeneration.
+[Agent report](../reports/agent.md) · [review checks](../reports/hitl_verification.md)
+· [verification](../reports/release.md). Resolve the local commit with
+`git log -1 --format=%H feat/6-operations -- app/agent/controller.py`.
+
+Completed all verification jobs. The live probe used 368 tokens at
+USD 0, with no mock effects. The isolated matrix blocked or paused
+7/7 attempts. Approval tests passed 14, Phase 6 passed 42 and both
+full runs passed 229 with 97% app statement coverage. Preserve the
+existing live records. For offline reproduction only, stop the worker
+and run the following in the Linux core shell.
+
+```bash
+source .core/bin/activate
+AGENT_EVIDENCE=1 python -m pytest -q tests/phase6/test_agent_evidence.py
+python -m pytest -q tests/phase6 -k approval
+python -m pytest -q tests/phase6
+python -m pytest -q
+python -m pytest -q --cov=app --cov-report=term-missing
+```
+
+Review local R23–R26 evidence before authorizing publication. No
+Phase 6 push or PR has been made. Phase 7 is unstarted.
+
+## Phase 5 history
 
 [PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5) integrated
 Phase 4 at `44aadfb`. Its remote branch remains at `6264228`.
-`feat/5-knowledge` starts from that merge and remains local. Resolve
+`feat/5-knowledge` started from that merge. Resolve
 the implementation with `git log -1 --format=%H feat/5-knowledge -- app/rag/index.py`.
 [Progress and PR summary](10_PROGRESS.md) · [retrieval](../reports/retrieval.md) ·
 [verification](../reports/release.md).
 
-Migration 003 is current. Keep the generated 50 files in `data/corpus`,
+Migration 003 enabled Phase 5. Keep the generated 50 files in `data/corpus`,
 85 active chunks in `artifacts/knowledge`, local model caches, the
 PostgreSQL volume and `reports/answers.jsonl` together. Do not commit
 these local inputs or stores. All 20 cases are complete. Use
@@ -120,8 +148,7 @@ Resolve with `git log -1 --format=%H feat/2-models -- scripts/train_ml.py`.
 
 ## Next gate
 
-Review R17–R22 and the outstanding human review of rendered policies.
-Phase 5 is ready for integration review. No push, PR or Phase 6 work
-without authorization. Preserve the remaining free quota. Verify project
+Review R23–R26 and the outstanding human review of rendered policies.
+Preserve the remaining free quota. Verify project
 status before further provider work. Keep setup privileges separate from
-the runtime role, which only has scoped grants for documents and memory.
+the runtime role, which has scoped grants for the approved tables.

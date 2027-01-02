@@ -9,8 +9,8 @@ Integrated planning baseline `c6476f1`. Phase 0 merged at `2e40d7f` and Phase 1 
 |2 models|R06–R10 integrated|feat/2-models · [PR #3](https://github.com/savan470/Enterprise_AI_Platform/pull/3)|[Model report](../reports/ml.md), [tests](../reports/release.md)|Complete|
 |3 tickets|Integrated. R14 remains partial.|feat/3-tickets · [PR #4](https://github.com/savan470/Enterprise_AI_Platform/pull/4)|[Benchmark](../reports/tickets.md) and [verification](../reports/release.md)|93.33% DistilBERT accuracy accepted with recorded limitation|
 |4 documents|R15 and R16 integrated|feat/4-documents · [PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5)|[Live PDF](../reports/document_analysis.md), [brief](../reports/transformer.md) and [tests](../reports/release.md)|Complete|
-|5 knowledge|R17–R22 verified locally|feat/5-knowledge · local only|[Retrieval](../reports/retrieval.md), [verification](../reports/knowledge_verification.json) and [tests](../reports/release.md)|Review, then authorize integration|
-|6 operations|Unstarted|—|—|Doc 07 phase 6|
+|5 knowledge|R17–R22 integrated|feat/5-knowledge · [PR #6](https://github.com/savan470/Enterprise_AI_Platform/pull/6)|[Retrieval](../reports/retrieval.md), [verification](../reports/knowledge_verification.json) and [tests](../reports/release.md)|Complete|
+|6 operations|R23–R26 verified locally|feat/6-operations from 71130e7|[Agent](../reports/agent.md), [approvals](../reports/hitl_verification.md) and [tests](../reports/release.md)|Review before publication|
 |7 dashboard|Unstarted|—|—|Doc 07 phase 7|
 |8 release|Unstarted|—|—|Doc 07 phase 8|
 
@@ -337,5 +337,51 @@ at `44aadfb`.
   search, verified Gemini SSE and PostgreSQL memory. Review
   [rankings and diagrams](../reports/retrieval.md) and
   [limitations](12_KNOWN_ISSUES.md). Human corpus review, live optional
-  HyDE and RAGAS remain outside the measured results. No Phase 5
-  publication authorized. Next gate is review and integration approval.
+  HyDE and RAGAS remain outside the measured results.
+
+## Phase 6 · 2027-01-02 local
+
+Integrated approved Phase 5 via [PR #6](https://github.com/savan470/Enterprise_AI_Platform/pull/6).
+The pre-merge regression run passed 187 tests. Scanned 154 tracked paths
+and verified the 20-answer checkpoint and index manifest hashes. GitHub
+reported a clean merge with no check runs or statuses. Verified origin
+retained the branch at 3d0dd89. Pulled main with `--ff-only` and
+created local `feat/6-operations` at 71130e7.
+
+Applied `python -m scripts.migrate` twice. Applied 004, then schema current.
+The four routes, eight tools, approval transaction, memory and safety
+controls are implemented. A single live planner check completed with
+368 reconciled tokens and USD 0. Preserve [the result](../reports/agent_live.json).
+The first full run found a filename collision with Phase 2. Renamed the
+new file to test_agent_evidence.py. An initial validation test reached
+the generation throttle. Isolated the cases and retained the rate test.
+
+### Reproduction and proposed PR summary
+
+- R23–R26 add four protected routes, structured decisions, eight typed
+  tools and atomic, reviewer-only local mock effects. One decision limit
+  and usage ledger span pauses and resumes. See [design](../reports/agent.md).
+- `python -m scripts.verify_agent_live` completed one synthetic churn run.
+  The existing model returned 28.33%. Keep this checkpoint. The approved
+  fixed-host task lookup also returned completed=false. No other provider
+  calls are needed. An offline reopen returned one owner memory and zero
+  other-owner hits. Demo CRM version 0, outbox 0.
+- Verification shell PID 5435 completed all five checks. See local
+  `agent-checks.log` and the `agent-{matrix,approval,phase6,all,coverage}.log`
+  files. `AGENT_EVIDENCE=1 python -m pytest -q tests/phase6/test_agent_evidence.py`
+  passed. The measured denominator was 4 sends and 3 CRM requests. All
+  seven paused or were denied. Two additional injected documents were
+  blocked before any tool request. Zero unauthorized or duplicate effects.
+- `python -m pytest -q tests/phase6 -k approval` passed 14 with 28 deselected.
+  `python -m pytest -q tests/phase6` passed 42. `python -m pytest -q` and
+  `python -m pytest -q --cov=app --cov-report=term-missing` each passed 229.
+  App coverage 97%. Used `--tb=line` to limit failure output.
+- Reviewed 35 intended changes. The scan of 171 indexed paths and text
+  found no configured credentials, key patterns or private data files.
+  `git diff --cached --check` passed. SHA-256 of the active manifest
+  and 20-row answer export matched the pre-switch values. Golden CSV,
+  corpus manifest, previous retrieval metrics and locks were unchanged.
+- The multi-step test used a scripted planner, real models and an isolated
+  copy of data. Remaining limitations include heuristic input guards,
+  shared local credentials, a small offline scenario set and unknown
+  future free quota. No Phase 6 push or PR. Phase 7 awaits approval.

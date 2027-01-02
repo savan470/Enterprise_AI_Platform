@@ -10,6 +10,21 @@ from app.data.sources import utc_now
 TODO = "https://jsonplaceholder.typicode.com/todos/1"
 
 
+def todo_flag(todo_id):
+    if type(todo_id) is not int or not 1 <= todo_id <= 200:
+        raise ValueError
+    url = TODO.rsplit("/", 1)[0] + "/" + str(todo_id)
+    response = requests.get(url, timeout=(2, 5), allow_redirects=False)
+    response.raise_for_status()
+    if response.status_code != 200:
+        raise ValueError
+    item = response.json()
+    if (not isinstance(item, dict) or type(item.get("id")) is not int
+            or item["id"] != todo_id or type(item.get("completed")) is not bool):
+        raise ValueError
+    return dict(source=url, completed=item["completed"])
+
+
 @dataclass
 class Enricher:
     cache: Path
@@ -19,14 +34,7 @@ class Enricher:
         if not offline:
             for attempt in range(2):
                 try:
-                    response = requests.get(TODO, timeout=(2, 5), allow_redirects=False)
-                    response.raise_for_status()
-                    if response.status_code != 200:
-                        raise ValueError
-                    item = response.json()
-                    if (not isinstance(item, dict) or type(item.get("id")) is not int
-                            or item["id"] != 1 or type(item.get("completed")) is not bool):
-                        raise ValueError
+                    item = todo_flag(1)
                     data = dict(url=TODO, fetched_utc=utc_now(), completed=item["completed"])
                     self.cache.write_text(json.dumps(data))
                     return dict(data, status="fresh")

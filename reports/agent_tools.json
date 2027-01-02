@@ -1,0 +1,879 @@
+{
+  "query_sales": {
+    "description": "Count retail sale lines and total GBP for the inclusive period",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "pattern": "^retail:[1-9][0-9]{0,72}$",
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "from_date": {
+          "format": "date",
+          "title": "From Date",
+          "type": "string"
+        },
+        "to_date": {
+          "format": "date",
+          "title": "To Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id",
+        "from_date",
+        "to_date"
+      ],
+      "title": "Sales",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "transactions": {
+          "title": "Transactions",
+          "type": "integer"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Total"
+        },
+        "currency": {
+          "const": "GBP",
+          "default": "GBP",
+          "title": "Currency",
+          "type": "string"
+        },
+        "from_date": {
+          "format": "date",
+          "title": "From Date",
+          "type": "string"
+        },
+        "to_date": {
+          "format": "date",
+          "title": "To Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transactions",
+        "total",
+        "from_date",
+        "to_date"
+      ],
+      "title": "Revenue",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "hybrid_search": {
+    "description": "Find cited staff policy evidence",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query",
+        "k"
+      ],
+      "title": "Lookup",
+      "type": "object"
+    },
+    "returns": {
+      "$defs": {
+        "Hit": {
+          "properties": {
+            "chunk_id": {
+              "format": "uuid",
+              "title": "Chunk Id",
+              "type": "string"
+            },
+            "filename": {
+              "title": "Filename",
+              "type": "string"
+            },
+            "page": {
+              "title": "Page",
+              "type": "integer"
+            },
+            "section": {
+              "title": "Section",
+              "type": "string"
+            },
+            "date": {
+              "title": "Date",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "score": {
+              "title": "Score",
+              "type": "number"
+            },
+            "rrf": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rrf"
+            }
+          },
+          "required": [
+            "chunk_id",
+            "filename",
+            "page",
+            "section",
+            "date",
+            "text",
+            "score",
+            "rrf"
+          ],
+          "title": "Hit",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "hits": {
+          "items": {
+            "$ref": "#/$defs/Hit"
+          },
+          "title": "Hits",
+          "type": "array"
+        },
+        "ranking": {
+          "enum": [
+            "vector",
+            "rrf",
+            "cross_encoder"
+          ],
+          "title": "Ranking",
+          "type": "string"
+        },
+        "degraded": {
+          "title": "Degraded",
+          "type": "boolean"
+        },
+        "citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hits",
+        "ranking",
+        "degraded",
+        "citations"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "predict": {
+    "description": "Score a registered customer or triage a ticket",
+    "arguments": {
+      "$defs": {
+        "Churn": {
+          "additionalProperties": false,
+          "properties": {
+            "customer_id": {
+              "pattern": "^telco:[A-Za-z0-9_-]{1,74}$",
+              "title": "Customer Id",
+              "type": "string"
+            },
+            "task": {
+              "const": "churn",
+              "title": "Task",
+              "type": "string"
+            }
+          },
+          "required": [
+            "customer_id",
+            "task"
+          ],
+          "title": "Churn",
+          "type": "object"
+        },
+        "RevenueForecast": {
+          "additionalProperties": false,
+          "properties": {
+            "customer_id": {
+              "pattern": "^retail:[1-9][0-9]{0,72}$",
+              "title": "Customer Id",
+              "type": "string"
+            },
+            "month": {
+              "const": "2011-11-01",
+              "title": "Month",
+              "type": "string"
+            },
+            "task": {
+              "const": "revenue",
+              "title": "Task",
+              "type": "string"
+            }
+          },
+          "required": [
+            "customer_id",
+            "month",
+            "task"
+          ],
+          "title": "RevenueForecast",
+          "type": "object"
+        },
+        "Segment": {
+          "additionalProperties": false,
+          "properties": {
+            "customer_id": {
+              "pattern": "^retail:[1-9][0-9]{0,72}$",
+              "title": "Customer Id",
+              "type": "string"
+            },
+            "task": {
+              "const": "segment",
+              "title": "Task",
+              "type": "string"
+            }
+          },
+          "required": [
+            "customer_id",
+            "task"
+          ],
+          "title": "Segment",
+          "type": "object"
+        },
+        "TriageRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            },
+            "task": {
+              "const": "ticket",
+              "title": "Task",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "task"
+          ],
+          "title": "TriageRequest",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "discriminator": {
+            "mapping": {
+              "churn": "#/$defs/Churn",
+              "revenue": "#/$defs/RevenueForecast",
+              "segment": "#/$defs/Segment",
+              "ticket": "#/$defs/TriageRequest"
+            },
+            "propertyName": "task"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Churn"
+            },
+            {
+              "$ref": "#/$defs/Segment"
+            },
+            {
+              "$ref": "#/$defs/RevenueForecast"
+            },
+            {
+              "$ref": "#/$defs/TriageRequest"
+            }
+          ],
+          "title": "Request"
+        }
+      },
+      "required": [
+        "request"
+      ],
+      "title": "Prediction",
+      "type": "object"
+    },
+    "returns": {
+      "$defs": {
+        "ChurnResult": {
+          "properties": {
+            "probability": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Probability",
+              "type": "number"
+            },
+            "label": {
+              "title": "Label",
+              "type": "boolean"
+            },
+            "threshold": {
+              "title": "Threshold",
+              "type": "number"
+            },
+            "model_version": {
+              "title": "Model Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "probability",
+            "label",
+            "threshold",
+            "model_version"
+          ],
+          "title": "ChurnResult",
+          "type": "object"
+        },
+        "Entity": {
+          "properties": {
+            "type": {
+              "enum": [
+                "person",
+                "date",
+                "money"
+              ],
+              "title": "Type",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "string"
+            },
+            "start": {
+              "title": "Start",
+              "type": "integer"
+            },
+            "end": {
+              "title": "End",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "value",
+            "start",
+            "end"
+          ],
+          "title": "Entity",
+          "type": "object"
+        },
+        "RevenueResult": {
+          "properties": {
+            "gross_gbp": {
+              "minimum": 0,
+              "title": "Gross Gbp",
+              "type": "number"
+            },
+            "model_version": {
+              "title": "Model Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "gross_gbp",
+            "model_version"
+          ],
+          "title": "RevenueResult",
+          "type": "object"
+        },
+        "SegmentResult": {
+          "properties": {
+            "cluster": {
+              "minimum": 0,
+              "title": "Cluster",
+              "type": "integer"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "model_version": {
+              "title": "Model Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cluster",
+            "description",
+            "model_version"
+          ],
+          "title": "SegmentResult",
+          "type": "object"
+        },
+        "Triage": {
+          "properties": {
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "intent": {
+              "title": "Intent",
+              "type": "string"
+            },
+            "priority": {
+              "enum": [
+                "standard",
+                "urgent",
+                "critical"
+              ],
+              "title": "Priority",
+              "type": "string"
+            },
+            "sentiment": {
+              "enum": [
+                "negative",
+                "neutral",
+                "positive"
+              ],
+              "title": "Sentiment",
+              "type": "string"
+            },
+            "entities": {
+              "items": {
+                "$ref": "#/$defs/Entity"
+              },
+              "title": "Entities",
+              "type": "array"
+            },
+            "rules": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Rules",
+              "type": "array"
+            },
+            "model_version": {
+              "title": "Model Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "category",
+            "intent",
+            "priority",
+            "sentiment",
+            "entities",
+            "rules",
+            "model_version"
+          ],
+          "title": "Triage",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChurnResult"
+            },
+            {
+              "$ref": "#/$defs/RevenueResult"
+            },
+            {
+              "$ref": "#/$defs/SegmentResult"
+            },
+            {
+              "$ref": "#/$defs/Triage"
+            }
+          ],
+          "title": "Result"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "PredictionResult",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "external_fetch": {
+    "description": "Check a demonstration task on JSONPlaceholder",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "todo_id": {
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Todo Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "todo_id"
+      ],
+      "title": "Fetch",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "completed": {
+          "title": "Completed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "completed"
+      ],
+      "title": "TaskFlag",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "draft_email": {
+    "description": "Preview a redacted email without delivery",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "recipient_alias": {
+          "pattern": "^demo-[a-z][a-z0-9-]{0,34}$",
+          "title": "Recipient Alias",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipient_alias",
+        "subject",
+        "body"
+      ],
+      "title": "Email",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "recipient_alias": {
+          "pattern": "^demo-[a-z][a-z0-9-]{0,34}$",
+          "title": "Recipient Alias",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipient_alias",
+        "subject",
+        "body"
+      ],
+      "title": "Email",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "send_email": {
+    "description": "Request reviewer approval for a mock email",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "recipient_alias": {
+          "pattern": "^demo-[a-z][a-z0-9-]{0,34}$",
+          "title": "Recipient Alias",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipient_alias",
+        "subject",
+        "body"
+      ],
+      "title": "Email",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "outbox_id": {
+          "format": "uuid",
+          "title": "Outbox Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outbox_id"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "risk": "high",
+    "role": "operator",
+    "approval": true,
+    "reviewer": "reviewer",
+    "timeout_seconds": 3,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "update_crm": {
+    "description": "Request reviewer approval for a versioned CRM update",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "pattern": "^telco:[A-Za-z0-9_-]{1,74}$",
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "expected_version": {
+          "exclusiveMaximum": 2147483647,
+          "minimum": 0,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "review",
+            "contacted"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id",
+        "expected_version",
+        "status"
+      ],
+      "title": "CRM",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "Version",
+      "type": "object"
+    },
+    "risk": "high",
+    "role": "operator",
+    "approval": true,
+    "reviewer": "reviewer",
+    "timeout_seconds": 3,
+    "error": "Sanitized status only. Never retry an effect."
+  },
+  "summary_report": {
+    "description": "Summarize this run from stored observations",
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "title": "RunRef",
+      "type": "object"
+    },
+    "returns": {
+      "additionalProperties": false,
+      "properties": {
+        "objective": {
+          "title": "Objective",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "iterations": {
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "operations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Operations",
+          "type": "array"
+        },
+        "approvals": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Approvals",
+          "type": "array"
+        },
+        "completed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Completed",
+          "type": "array"
+        },
+        "failed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed",
+          "type": "array"
+        },
+        "remaining": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Remaining",
+          "type": "array"
+        },
+        "predictions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Predictions",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "usage": {
+          "additionalProperties": true,
+          "title": "Usage",
+          "type": "object"
+        }
+      },
+      "required": [
+        "objective",
+        "summary",
+        "status",
+        "iterations",
+        "operations",
+        "approvals",
+        "completed",
+        "failed",
+        "remaining",
+        "predictions",
+        "citations",
+        "usage"
+      ],
+      "title": "Report",
+      "type": "object"
+    },
+    "risk": "low",
+    "role": "operator",
+    "approval": false,
+    "reviewer": null,
+    "timeout_seconds": 15.0,
+    "error": "Sanitized status only. Never retry an effect."
+  }
+}
