@@ -1,5 +1,32 @@
 # Verification evidence
 
+## Phase 6 · 2027-01-02 local
+
+[PR #6](https://github.com/savan470/Enterprise_AI_Platform/pull/6) integrated
+the knowledge assistant at `71130e7`. GitHub reported no configured checks
+or statuses. The pre-merge regression run passed 187 and the sensitive
+file check covered 154 tracked paths. The remote branch remains at
+`3d0dd89`. Phase 6 is local on `feat/6-operations`.
+
+|Verification|Actual outcome|
+|---|---|
+|Database|004 applied. Repeat reported schema current. Disposable DB migration and grants tests passed.|
+|Local Git review|35 intended changes. Scanned 171 indexed paths and text with no configured secret or sensitive-path matches. Staged whitespace checks passed. Golden export and active index manifest hashes unchanged.|
+|Live planner|One synthetic churn request, 337 input + 31 output tokens at USD 0. [Recorded result](agent_live.json).|
+|Real data with fixture planner|One opt-in matrix test passed. All four trained prediction tasks, 182 retail lines, GBP 4,310.00 and a page-one policy hit. [Aggregates](agent_metrics.json).|
+|HITL|4/4 sends and 3/3 CRM operations intercepted. Two approved effects, zero unauthorized and zero duplicate effects. [Method](hitl_verification.md).|
+|Approval subset|14 passed, 28 deselected via `python -m pytest -q tests/phase6 -k approval`.|
+|Phase 6|42 passed via `python -m pytest -q tests/phase6`.|
+|Regression|229 passed via `python -m pytest -q`, including all 187 earlier tests.|
+|Coverage|229 passed via `python -m pytest -q --cov=app --cov-report=term-missing`. 3,520 of 3,634 app statements covered (97%).|
+|Route checks|All 15 protected method/path pairs in inventory. All four new routes exercised with success, role checks, missing/wrong credentials and dependency failure. Agent API statement coverage 98%.|
+
+No failures or skips in final runs. One existing Starlette TestClient
+deprecation warning per run. Used `--tb=line` with scripted providers.
+The real-model evidence test is opt-in. [Reproduction](../README.md#phase-6--business-operations).
+The live multi-step approval flow remains unverified with Gemini.
+R14 remains partial. Phase 7 and RAGAS have not started.
+
 ## Phase 5 · 2027-01-02 local
 
 [PR #5](https://github.com/savan470/Enterprise_AI_Platform/pull/5) merged

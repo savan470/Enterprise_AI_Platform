@@ -29,6 +29,7 @@ class Settings(Environment):
     gemini_max_output_tokens: int = Field(default=1536, ge=128, le=4096)
     gemini_timeout_seconds: float = Field(default=12, gt=0, le=30)
     rag_min_logit: float | None = Field(default=None, allow_inf_nan=False)
+    agent_tool_timeout_seconds: float = Field(default=15, gt=0, le=30)
 
     @field_validator("operator_api_key", "reviewer_api_key")
     @classmethod

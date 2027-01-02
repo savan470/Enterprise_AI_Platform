@@ -53,8 +53,18 @@ class Reply:
 
 
 class ProviderFailure(Exception):
-    def __init__(self, status):
+    def __init__(self, status, retry_after=0):
         self.status = status
+        self.retry_after = retry_after
+
+    @classmethod
+    def from_api(cls, exc):
+        headers = getattr(getattr(exc, "response", None), "headers", {})
+        try:
+            delay = max(0, int(headers.get("Retry-After", 0)))
+        except (TypeError, ValueError):
+            delay = 0
+        return cls(exc.code, delay)
 
 
 class Gemini:
@@ -93,7 +103,7 @@ class Gemini:
             result = await self.connect().models.generate_content(
                 model=s.gemini_model, contents=content, config=config)
         except errors.APIError as exc:
-            raise ProviderFailure(exc.code) from None
+            raise ProviderFailure.from_api(exc) from None
         except httpx.TimeoutException:
             raise TimeoutError from None
         return self.reply(result)
@@ -106,7 +116,7 @@ class Gemini:
             async for part in stream:
                 yield self.reply(part)
         except errors.APIError as exc:
-            raise ProviderFailure(exc.code) from None
+            raise ProviderFailure.from_api(exc) from None
         except httpx.TimeoutException:
             raise TimeoutError from None
 
@@ -133,24 +143,29 @@ class GenerationService:
     async def close(self):
         await self.provider.close()
 
-    async def stream_text(self, request, system, content, limit=384):
+    async def stream_text(self, request, system, content, limit=384, *, run_id=None, schema=None):
         """Yield real provider fragments. Meter all calls under the same request ID."""
         gate(self.settings)
         state = request.state
         state.model_version = self.settings.gemini_model
         limit = min(limit, self.settings.gemini_max_output_tokens)
         text = system + content
+        if schema is not None:
+            text += json.dumps(schema)
+            limit = self.settings.gemini_max_output_tokens
         count = await run_in_threadpool(estimate, text)
         reserve = Usage(max(count, len(text.encode())) + 128, limit, True)
         try:
             async with asyncio.timeout(30), self.slot:
                 for i in range(MAX_ATTEMPTS):
-                    key = await run_in_threadpool(self.ledger.reserve, state.request_id, reserve)
+                    key = await run_in_threadpool(self.ledger.reserve, state.request_id, reserve, run_id)
                     state.input_estimate = getattr(state, "input_estimate", 0) + count
                     sent, final, status, usage = False, "uncertain", 0, reserve
                     try:
                         async with asyncio.timeout(self.settings.gemini_timeout_seconds):
-                            async for reply in self.provider.stream(system, content, limit):
+                            source = self.provider.stream(system, content, limit) if schema is None else (
+                                self._structured(system, content, schema))
+                            async for reply in source:
                                 if reply.usage:
                                     usage = reply.usage
                                 if reply.text:
@@ -158,7 +173,7 @@ class GenerationService:
                                     yield reply.text
                         final = "reconciled"
                     except ProviderFailure as exc:
-                        status = exc.status
+                        status, retry_after = exc.status, exc.retry_after
                         if not sent and status in (400,401,403,404,429):
                             final, usage = "failed", Usage(0, 0, True)
                     finally:
@@ -171,11 +186,16 @@ class GenerationService:
                         return
                     if sent or i+1 == MAX_ATTEMPTS or not (status == 429 or 500 <= status < 600):
                         raise HTTPException(429 if status == 429 else 502)
-                    await self.sleep(2**i + random.uniform(0, .25))
+                    if retry_after >= 30:
+                        raise HTTPException(429 if status == 429 else 502)
+                    await self.sleep(max(retry_after, 2**i + random.uniform(0, .25)))
         except HTTPException:
             raise
         except Exception:
             raise HTTPException(502) from None
+
+    async def _structured(self, system, content, schema):
+        yield await self.provider.generate(system, content, schema)
 
     async def analyze(self, doc, request):
         gate(self.settings)

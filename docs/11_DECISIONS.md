@@ -166,3 +166,17 @@ supports rejection. Keep HyDE off by default. The owner authorized the
 and commit aggregate verification only. Refresh memory extractively
 every fourth completed turn to avoid extra generation and keep the six
 most recent messages separate. No stack, lock or API changes.
+
+## Phase 6 · Operations
+
+Keep the custom ReAct design, locked CPU stack, zero-dollar cap and
+existing routes and tables. The runtime lacks access to operations
+records. Forward migration 004 grants scoped access, leaving proposal
+identity, contents and digest immutable after insert. Only the reviewer
+transaction may change mock business data. The model has no write
+executor. A run lock serializes budget reservations across requests.
+Use a JSON string for the structured final report to retain the wire
+type. Expose usage and approval status on run reads as requested.
+Use the same local vector client with a separate seven-day collection.
+Exercise approvals on isolated copies of demo records to preserve the
+existing database and freeze. Keep R14 partial.

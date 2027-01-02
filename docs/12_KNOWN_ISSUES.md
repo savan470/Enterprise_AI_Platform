@@ -79,3 +79,13 @@ They did not prevent any tests or notebook cells from running.
 |R21|Access is scoped to the local operator role. All holders of that key share one identity. Turn serialization is in-process.|Use one worker and keep the operator key private. A shared credential does not provide individual user isolation.|
 |R22|Live export finished. Remaining daily quota is unknown. A timeout or disconnect may leave estimated usage.|Inspect reservations before retry. Preserve the ignored export and database for offline checks. Do not replay a visible generation or enable billing.|
 |Testing|Existing Starlette TestClient deprecation remains.|Keep the locked environment and revisit on an approved dependency update.|
+
+## Phase 6 · 2027-01-02 local
+
+|Area|Observed constraint and recovery|
+|---|---|
+|R23|One exclusive application worker. A restart marks abandoned running work failed. Pending and resumable runs retain persisted decisions. Inspect the run before starting another. Seven-day memory expiry filters retrieval. Physical removal needs maintenance.|
+|R24|The single live goal verified churn selection only. The multi-tool planner and HTTP fault injection were scripted. The existing CPU services read the real models and corpus. Sales counts are transaction lines. JSONPlaceholder represents demo tasks only.|
+|R25|The seven-attempt measurement uses isolated data and simulated reviewer requests. Shared operator and reviewer roles cannot identify different people with the same key. Rejected or expired proposals require a new run. Inspect receipts on an uncertain response. No real delivery or CRM integration.|
+|R26|Heuristics can miss obfuscated injection or unlabelled PII. Keep synthetic inputs. Uncertain usage can consume budget. Remaining free quota is unknown. No paid fallback.|
+|Tests|An initial validation loop reached 429 and the first full collection found an overlapping Phase 2 module name. Isolated the inputs and renamed the new file. The existing TestClient warning remains.|

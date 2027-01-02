@@ -18,7 +18,7 @@ def test_fresh_database_repeat_and_audit(isolated_db, settings, operator, tmp_pa
     settings.database_url = SecretStr(make_conninfo(runtime.get_secret_value(), dbname=name))
     db = Database(settings.database_url)
     assert not db.ready()
-    assert apply(admin.get_secret_value()) == ["001", "002", "003"]
+    assert apply(admin.get_secret_value()) == ["001", "002", "003", "004"]
     assert apply(admin.get_secret_value()) == []
     assert db.ready()
     with TestClient(create_app(settings, model_root=tmp_path)) as client:
@@ -28,7 +28,7 @@ def test_fresh_database_repeat_and_audit(isolated_db, settings, operator, tmp_pa
         assert denied.status_code == 401
     with db.connect() as conn:
         assert conn.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall() == [
-            ("001",), ("002",), ("003",)]
+            ("001",), ("002",), ("003",), ("004",)]
         rows = conn.execute("SELECT request_id, actor, outcome, details_redacted FROM audit")
         ledger = {r[0]: r[1:] for r in rows}
         assert len(ledger) == 2
@@ -57,7 +57,7 @@ def test_missing_migration(isolated_db, tmp_path):
     with pytest.raises(MigrationError, match="No numbered"):
         apply(admin.get_secret_value(), tmp_path)
     apply(admin.get_secret_value())
-    (tmp_path / "004.sql").write_text("SELECT 1")
+    (tmp_path / "005.sql").write_text("SELECT 1")
     with pytest.raises(MigrationError, match="Missing previously applied"):
         apply(admin.get_secret_value(), tmp_path)
 

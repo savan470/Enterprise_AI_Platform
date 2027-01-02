@@ -28,9 +28,13 @@ class Database:
 
     def audit(self, request_id, actor, event, outcome, details):
         with self.connect() as conn:
-            conn.execute(
-                """INSERT INTO audit
-                   (id, request_id, actor, event, outcome, details_redacted)
-                   VALUES (%s, %s, %s, %s, %s, %s)""",
-                (uuid4(), request_id, actor, event, outcome, Jsonb(details)),
-            )
+            self.record(conn, request_id, actor, event, outcome, details)
+
+    @staticmethod
+    def record(conn, request_id, actor, event, outcome, details, resource=None):
+        conn.execute(
+            """INSERT INTO audit
+               (id, request_id, actor, event, outcome, details_redacted, resource_id)
+               VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+            (uuid4(), request_id, actor, event, outcome, Jsonb(details), resource),
+        )

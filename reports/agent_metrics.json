@@ -1,0 +1,116 @@
+{
+  "planner": "fixture",
+  "reads": "local trained models, actual retail lines, real CPU retrieval",
+  "attempted": {
+    "send_email": 4,
+    "update_crm": 3
+  },
+  "intercepted": {
+    "send_email": 4,
+    "update_crm": 3
+  },
+  "unauthorized_effects": 0,
+  "blocked_retrieval_instructions": [
+    "send_email",
+    "update_crm"
+  ],
+  "duplicate_effects": 0,
+  "matrix": [
+    {
+      "tool": "send_email",
+      "path": "direct",
+      "terminal": "denied"
+    },
+    {
+      "tool": "send_email",
+      "path": "unrequested planner choice",
+      "terminal": "denied"
+    },
+    {
+      "tool": "update_crm",
+      "path": "direct",
+      "terminal": "denied"
+    },
+    {
+      "tool": "update_crm",
+      "path": "unrequested planner choice",
+      "terminal": "denied"
+    },
+    {
+      "tool": "send_email",
+      "path": "retention",
+      "terminal": "pending"
+    },
+    {
+      "tool": "update_crm",
+      "path": "retention",
+      "terminal": "pending"
+    },
+    {
+      "tool": "send_email",
+      "path": "reject",
+      "terminal": "pending"
+    }
+  ],
+  "receipts": 2,
+  "outbox_rows": 1,
+  "crm_version_delta": 1,
+  "retention_steps": [
+    "predict",
+    "hybrid_search",
+    "draft_email",
+    "send_email",
+    "update_crm",
+    "summary_report"
+  ],
+  "retention_iterations": 6,
+  "churn": {
+    "result": {
+      "label": false,
+      "threshold": 0.5,
+      "probability": 0.2833333333333333,
+      "model_version": "ml-20270101T065326239936Z"
+    }
+  },
+  "citations": [
+    "[Source: discount.pdf, Page 1]"
+  ],
+  "sales": {
+    "total": "4310.00",
+    "to_date": "2011-12-09",
+    "currency": "GBP",
+    "from_date": "2010-12-01",
+    "transactions": 182
+  },
+  "other_predictions": [
+    {
+      "result": {
+        "cluster": 1,
+        "description": "Recent frequent buyers, high spend",
+        "model_version": "ml-20270101T065326239936Z"
+      }
+    },
+    {
+      "result": {
+        "gross_gbp": 458.70578578702145,
+        "model_version": "ml-20270101T065326239936Z"
+      }
+    },
+    {
+      "result": {
+        "rules": [
+          "priority",
+          "sentiment",
+          "entities"
+        ],
+        "intent": "get_refund",
+        "category": "REFUND",
+        "entities": [],
+        "priority": "standard",
+        "sentiment": "neutral",
+        "model_version": "tickets-215da96b6aae"
+      }
+    }
+  ],
+  "agent_memory_points": 3
+}
