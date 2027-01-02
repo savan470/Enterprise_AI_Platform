@@ -180,3 +180,22 @@ type. Expose usage and approval status on run reads as requested.
 Use the same local vector client with a separate seven-day collection.
 Exercise approvals on isolated copies of demo records to preserve the
 existing database and freeze. Keep R14 partial.
+
+## Phase 7 · Dashboard
+
+Keep the fifteen protected route contracts, CPU stack and locks unchanged.
+Only the shell and shipped frontend resources are public. An unauthenticated
+shell is necessary to enter credentials. Use the authorized role-specific
+analytics or queue response after health verification. Each tab holds a
+key in memory only. No role endpoint or schema migration is required.
+The summary endpoint omits transaction counts and health omits a separate
+NLP field. Show only returned data. Use local Bootstrap and Inter with
+licenses. Verify review and ingestion on disposable data and vector storage.
+
+Use Playwright 1.56.0 as a host-only test tool with installed Chrome.
+The existing container publishes no ports. A loopback relay through
+Docker allows same-origin access without replacing the container.
+Browser workers use temporary PostgreSQL databases, an isolated index
+copy and disposable application keys. One live chat verifies streaming.
+Use deterministic provider fixtures for routine PDF and planner checks.
+No new production dependencies or changes to model benchmarks.

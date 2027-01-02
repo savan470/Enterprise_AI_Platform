@@ -1,5 +1,38 @@
 # Verification evidence
 
+## Phase 7 · 2027-01-02 local
+
+[PR #7](https://github.com/savan470/Enterprise_AI_Platform/pull/7) merged
+Phase 6 at `df5a0a6` after 229 passing tests and a 171-path sensitive-file
+check. GitHub reported no configured checks. Phase 7 remains local.
+
+With PostgreSQL running, use the Linux core environment from the repository
+root. Each command also ran with `--tb=line` for concise failure output.
+
+|Command|Observed result|
+|---|---|
+|`python -m pytest -q tests/phase7`|24 passed|
+|`python -m pytest -q`|253 passed, including all 229 prior cases|
+|`python -m pytest -q --cov=app --cov-report=term-missing`|253 passed, 3,533 of 3,647 statements covered (97%), 114 missed|
+
+All three runs emitted one existing Starlette TestClient warning.
+Browser evidence is separate from Python coverage.
+
+- [Chrome verification](browser_checks.json) exercised all 15 protected
+  routes on the running service with isolated data. Widths 1440, 1280,
+  768 and 390 passed. Invalid credentials and a stale decision produced
+  the expected 401 and 409. No unplanned network or script failures.
+  One CRM version change, one rejection and zero outbox records.
+- [Recovery](browser_recovery.json) verified the exact fallback, Stop,
+  manual retry and reload. The user cancellation aborted one request.
+- [Live chat](browser_live.json) used one free request, 823 tokens and
+  USD 0.00. Citation and session restoration passed. Routine planner
+  and PDF tests used provider fixtures with actual backend validation.
+- See the [endpoint map and reproduction](frontend.md) and
+  [illustrated walkthrough](walkthrough.md). The frozen answer and
+  active manifest hashes matched. No RAGAS evaluation or training.
+  R14 remains partial. Phase 8 and publication are pending authorization.
+
 ## Phase 6 · 2027-01-02 local
 
 [PR #6](https://github.com/savan470/Enterprise_AI_Platform/pull/6) integrated

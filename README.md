@@ -1,6 +1,59 @@
-# Yoho customer intelligence · Phase 6
+# Enterprise AI Platform · Phase 7
 
 The local service exposes protected health, analytics, four prediction endpoints, document analysis, a streaming knowledge assistant and reviewed mock operations. Data preparation and training run separately from HTTP requests. See the [architecture](docs/02_SYSTEM_DESIGN.md), [contract](docs/05_API_CONTRACTS.md) and [handoff](docs/13_HANDOFF.md).
+
+## Dashboard quick start
+
+The existing Windows Docker Desktop checkout has a Linux Python worker,
+trained artifacts, PostgreSQL data and a frozen staff index. Use two
+PowerShell terminals in the repository root. Stop any previous worker first.
+The first terminal starts the database and the one-worker service.
+
+```powershell
+docker compose up -d --wait db
+docker start yoho-p0-python
+docker exec -w /work yoho-p0-python .core/bin/python -m scripts.migrate
+docker exec -it -w /work -e HF_HUB_OFFLINE=1 -e OMP_NUM_THREADS=3 yoho-p0-python .core/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-proxy-headers --no-access-log
+```
+
+This container has no published ports. In the second PowerShell
+terminal start the included local relay with the Windows Python interpreter.
+
+```powershell
+python -s scripts/dashboard_loopback.py
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The relay connects
+only the host loopback port to the worker loopback port through Docker.
+Keep both terminals open. Stop each with Ctrl+C. On a configured Linux
+installation serving directly on the host, skip the relay and use
+
+```bash
+docker compose up -d --wait db
+source .core/bin/activate
+python -m scripts.migrate
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-proxy-headers --no-access-log
+```
+
+For a fresh checkout complete the setup sections below first. Preserve
+existing models, indexes, database volumes and the local evaluation export.
+
+1. Choose **Operator** and enter your application operator key. The
+   server verifies health and access to analytics. Use the sidebar to
+   explore customer predictions, tickets, documents, knowledge, chat
+   and operations. Use System status to refresh readiness.
+2. Open **Reviewer sign-in** in a separate tab. Enter the distinct reviewer
+   key. Confirm the pending action, exact payload and expiry. Approving
+   commits a local simulated effect. Rejecting cancels the run.
+3. In the operator tab select **Refresh status**. Resume is available only
+   for a resumable run. **Disconnect** or refresh to clear the tab session.
+   Never enter provider credentials. Use synthetic or sanitized inputs.
+   Preserve the frozen evaluation index by testing ingestion on a copy.
+
+See the [walkthrough](reports/walkthrough.md), [frontend report](reports/frontend.md)
+and [browser evidence](reports/screenshots/). Bootstrap 5.3.8 and Inter
+are served locally with [MIT](frontend/vendor/bootstrap-LICENSE.txt)
+and [OFL](frontend/vendor/inter-LICENSE.txt) licenses.
 
 ## Install
 

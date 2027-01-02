@@ -3,12 +3,15 @@ import logging
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from time import monotonic
+from pathlib import Path
 from uuid import uuid4
 
 import psycopg
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from app.api.analytics import router as analytics_router
@@ -30,6 +33,7 @@ from app.rag.memory import Conversations
 from app.security import RateLimits, authenticate
 
 logger = logging.getLogger("yoho.audit")
+FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 
 
 def create_app(settings: Settings | None = None, *, database=None, clock=monotonic, model_root=ROOT):
@@ -79,6 +83,12 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
     app.include_router(knowledge_router)
     app.include_router(agent_router)
 
+    @app.get("/", include_in_schema=False)
+    async def dashboard():
+        return FileResponse(FRONTEND / "index.html")
+
+    app.mount("/static", StaticFiles(directory=FRONTEND), name="dashboard_assets")
+
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
         return failure(request, exc.status_code)
@@ -89,8 +99,19 @@ def create_app(settings: Settings | None = None, *, database=None, clock=monoton
 
     @app.middleware("http")
     async def protect(request: Request, call_next):
-        started = monotonic()
         request_id = request.state.request_id = uuid4()
+        path = request.scope["path"]
+        if request.method in ("GET","HEAD") and (path == "/" or path.startswith("/static/")):
+            response = await call_next(request)
+            response.headers.update({
+                "Cache-Control": "no-store",
+                "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; "
+                    "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "no-referrer",
+            })
+            return response
+        started = monotonic()
         actor = authenticate(request.headers.getlist("x-api-key"), app.state.settings)
         request.state.actor = actor
         address = request.client.host if request.client else "unknown"

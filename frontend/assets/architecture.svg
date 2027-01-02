@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" fill="none">
+<defs>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="76" height="40"><path d="M0 0 76 40M0 40 76 0" stroke="#a8b2ff" stroke-opacity=".16"/></pattern>
+ <radialGradient id="halo"><stop stop-color="#4f46e5" stop-opacity=".64"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lid" x2="1" y2=".7"><stop stop-color="#aaaaff"/><stop offset=".5" stop-color="#7269ff"/><stop offset="1" stop-color="#3435cd"/></linearGradient>
+ <linearGradient id="face"><stop stop-color="#3130a9"/><stop offset=".5" stop-color="#8c84ff"/><stop offset=".501" stop-color="#5952eb"/><stop offset="1" stop-color="#181955"/></linearGradient>
+ <g id="tile" stroke="#a5adff" stroke-width="1.5"><path fill="url(#face)" d="M-123 0v20q0 5 8 9L-10 84q10 6 20 0l105-55q8-4 8-9V0Z"/><path fill="url(#lid)" d="M-115-8Q-130 0-115 8L-10 63Q0 68 10 63L115 8Q130 0 115-8L10-63Q0-68-10-63Z"/></g>
+ <g id="node"><circle r="12" fill="#6667f5" opacity=".32"/><circle r="5" stroke="#abb4ff" stroke-width="2" fill="white"/></g>
+</defs>
+<ellipse cx="310" cy="206" rx="297" ry="164" fill="url(#halo)"/>
+<rect width="620" height="370" fill="url(#grid)"/>
+<g stroke="#979bff" stroke-width="2"><path d="m32 156 93 49 86-45m200 90 83 44 103-54M190 42l105 55M210 254l-109 57M400 134l110-58m-37 119 90-47M331 277l124 65"/><path d="M56 89l445 234M101 270 515 53" stroke-dasharray="5 10"/></g>
+<use href="#node" x="32" y="156"/><use href="#node" x="101" y="311"/><use href="#node" x="510" y="76"/><use href="#node" x="494" y="294"/><use href="#node" x="190" y="42"/><use href="#node" x="563" y="148"/>
+<g transform="translate(310 225)"><use href="#tile" opacity=".62"/><use href="#tile" y="-49" opacity=".85"/><use href="#tile" y="-98"/>
+<path d="m0-136 12 28 49 10-49 9L0-60l-14-29-47-9 47-10z" fill="white"/><path d="M44-136v19m-16-9h32" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

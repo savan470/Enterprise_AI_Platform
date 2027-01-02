@@ -1,0 +1,39 @@
+{
+  "provider": "fixtures",
+  "viewports": [
+    1440,
+    1280,
+    768,
+    390
+  ],
+  "console_errors": [
+    "http",
+    "http"
+  ],
+  "http_errors": [
+    401,
+    409
+  ],
+  "failures": [],
+  "browser": "159.0.8154.113",
+  "stream_checks": {
+    "split": true,
+    "batched": true,
+    "rejected": 4
+  },
+  "metrics": [
+    "11,415",
+    "\u00a38,911,407.90",
+    "24,274",
+    "1,470"
+  ],
+  "charts": 5,
+  "cancelled": true,
+  "storage_empty": true,
+  "status_conflict_recovered": true,
+  "chart_zoom": true,
+  "crm_version": 1,
+  "outbox": 0,
+  "rejections": 1,
+  "live_chat": false
+}
