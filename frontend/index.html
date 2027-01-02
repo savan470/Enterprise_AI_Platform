@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise AI Platform</title>
+  <link rel="icon" href="/static/assets/mark.svg">
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/vendor/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<section id="connect">
+  <div class="intro">
+    <div class="brand"><img src="/static/assets/mark.svg" alt=""> Enterprise AI Platform</div>
+    <div class="intro-body">
+      <img class="architecture" src="/static/assets/architecture.svg" alt="">
+      <h1>Customer intelligence<br>and operations</h1>
+      <p>Explore customer data, find policy evidence and review proposed actions in one place.</p>
+    </div>
+  </div>
+  <div class="auth">
+    <form id="login" autocomplete="off">
+      <h2>Connect to workspace</h2>
+      <p>Choose your role and enter your application API key.</p>
+      <fieldset>
+        <legend>Access role</legend>
+        <div class="role-picker">
+          <label><input type="radio" name="role" value="operator" checked>Operator</label>
+          <label><input type="radio" name="role" value="reviewer">Reviewer</label>
+        </div>
+      </fieldset>
+      <label for="credential">API key</label>
+      <input class="form-control" id="credential" placeholder="Enter your API key" type="password"
+        maxlength="512" required autocomplete="off" spellcheck="false">
+      <div id="login-error" role="alert"></div>
+      <button class="btn btn-primary" id="connect-btn" type="submit">Connect to platform</button>
+      <div class="privacy"><svg class="icon" aria-hidden="true"><use href="/static/assets/icons.svg#lock"/></svg>
+        <span>Your key stays in this tab’s memory. Refreshing the page disconnects your session.</span></div>
+    </form>
+    <noscript>Enable JavaScript to connect to the platform.</noscript>
+  </div>
+</section>
+<div id="workspace" hidden>
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+  <button hidden id="shade" aria-label="Close navigation"></button>
+  <aside id="sidebar" aria-label="Workspace navigation">
+    <div class="brand"><img src="/static/assets/mark.svg" alt=""><span>Enterprise AI<br><small>Platform</small></span></div>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <div id="utility"></div>
+  </aside>
+  <div class="main-area">
+    <header id="topbar"></header>
+    <main id="content" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="notifications" role="status" aria-live="polite"></div>
+</body>
+</html>

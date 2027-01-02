@@ -1,0 +1,18 @@
+{
+  "provider": "fixtures",
+  "viewports": [],
+  "console_errors": [],
+  "http_errors": [],
+  "failures": [
+    "net::ERR_ABORTED"
+  ],
+  "browser": "159.0.8154.113",
+  "exact_fallback": true,
+  "stop": true,
+  "manual_retry": true,
+  "reauthentication": true,
+  "crm_version": 0,
+  "outbox": 0,
+  "rejections": 0,
+  "live_chat": false
+}

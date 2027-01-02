@@ -1,4 +1,5 @@
 from secrets import token_urlsafe
+from contextlib import contextmanager
 from uuid import uuid4
 
 import psycopg
@@ -50,6 +51,12 @@ def operator(settings):
 
 @pytest.fixture
 def isolated_db():
+    with temporary_database() as db:
+        yield db
+
+
+@contextmanager
+def temporary_database():
     """Create and drop only a newly allocated, random test database."""
     try:
         admin = MigrationSettings().migration_database_url

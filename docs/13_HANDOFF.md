@@ -1,8 +1,31 @@
-# Phase 6 handoff · 2027-01-02 local
+# Phase 7 handoff · 2027-01-02 local
 
-PR #6 merged at 71130e7. Keep the local implementation on
-`feat/6-operations`. Migration 004 is current. The single free-tier
-agent check and 20 golden answers already exist. No regeneration.
+[PR #7](https://github.com/savan470/Enterprise_AI_Platform/pull/7)
+merged at `df5a0a6`. The operations branch remains at `9fb4d90`.
+R27 and R28 are verified on local `feat/7-dashboard`. Resolve the commit
+with `git log -1 --format=%H feat/7-dashboard -- frontend/index.html`.
+Migration 004 and the existing API contracts remain current.
+
+Follow [startup and sign-in](../README.md#dashboard-quick-start) and the
+[walkthrough](../reports/walkthrough.md). The temporary browser workers
+are stopped. Keep one service worker. Stop it before isolated browser
+reproduction. Use the [offline commands](../reports/frontend.md) and
+[release checks](../reports/release.md). All 24 Phase 7 tests and 253
+total tests passed with 97% app coverage. Chrome covered all 15 routes.
+A single live chat used 823 tokens. Do not repeat it. The PDF and planner
+tests used fixtures. Check [limitations](12_KNOWN_ISSUES.md) before demo.
+
+Next, review the local changes and obtain authorization before pushing
+or opening a PR. After integration and separate Phase 8 authorization,
+verify the frozen inputs and judge quota, complete R29–R32 including
+RAGAS, release regression evidence, repository review and rehearsal.
+Preserve the 20 answers, data, trained models, Qdrant and PostgreSQL.
+R14 remains partial. Phase 8 has not started.
+
+## Phase 6 history
+
+PR #6 merged at 71130e7. Phase 6 used `feat/6-operations`.
+The single free-tier agent check and 20 golden answers already exist.
 [Agent report](../reports/agent.md) · [review checks](../reports/hitl_verification.md)
 · [verification](../reports/release.md). Resolve the local commit with
 `git log -1 --format=%H feat/6-operations -- app/agent/controller.py`.
@@ -23,8 +46,7 @@ python -m pytest -q
 python -m pytest -q --cov=app --cov-report=term-missing
 ```
 
-Review local R23–R26 evidence before authorizing publication. No
-Phase 6 push or PR has been made. Phase 7 is unstarted.
+Phase 6 publication and integration are recorded above.
 
 ## Phase 5 history
 

@@ -89,3 +89,13 @@ They did not prevent any tests or notebook cells from running.
 |R25|The seven-attempt measurement uses isolated data and simulated reviewer requests. Shared operator and reviewer roles cannot identify different people with the same key. Rejected or expired proposals require a new run. Inspect receipts on an uncertain response. No real delivery or CRM integration.|
 |R26|Heuristics can miss obfuscated injection or unlabelled PII. Keep synthetic inputs. Uncertain usage can consume budget. Remaining free quota is unknown. No paid fallback.|
 |Tests|An initial validation loop reached 429 and the first full collection found an overlapping Phase 2 module name. Isolated the inputs and renamed the new file. The existing TestClient warning remains.|
+
+## Phase 7 · 2027-01-02 local
+
+|Area|Observed constraint and recovery|
+|---|---|
+|Browser|Verified Chrome at four widths. Other engines, physical phones and assistive technology remain unverified. The file walkthrough exercised PDF analysis and TXT ingestion.|
+|Data|Analytics omits transaction count and health has no independent NLP status. Forecasting supports November 2011. Shared keys represent roles. Use one worker and separate tabs.|
+|Providers|Only one live chat ran. PDF extraction by the provider and agent planning used fixtures. Remaining free quota is unknown. Do not repeat the live test or write into the frozen index.|
+|Recovery|An unrelated installed scripts package interfered with the host test driver. Use Python with `-s`. A fixture explanation failed evidence checks with 502. Corrected the fixture. A hidden duplicate status confused a test locator. Targeted the visible status and opened details explicitly. Final walkthrough passed.|
+|Checks|Expected negative paths generated 401, 409 and a separate intentional Stop cancellation. No unexpected browser errors. The existing TestClient deprecation warning remains. R14 is still partial.|
